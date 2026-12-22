@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Tipo | jogo (modificação) |
-| Autor da modificação | Fausto |
+| Autor da modificação | Edson Kadoya |
 | Obra original | Demon Attack (Atari 2600, 1982) |
 | Versão | fix |
 | Plataforma | MSX2+ |
@@ -13,7 +13,7 @@
 
 ## Sobre
 
-Fausto disponibiliza uma correção para o seu port de 'Demon Attack' (chamado aqui como 'Invasion to Earth') para o MSX, que foi criado com uso de IA e anteriormente tinha um problema corrigido via Chat GPT.
+Port de Demon Attack (Atari 2600, 1982) para MSX, chamado 'Invasion to Earth', feito por Edson Kadoya com auxílio de IA. Fausto ajudou a corrigir um problema e postou a versão corrigida no grupo.
 
 ## Arquivos e links
 

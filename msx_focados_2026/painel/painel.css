@@ -29,6 +29,9 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 
 .carregar { background: var(--panel); border: 1px dashed var(--axis); border-radius: var(--radius); padding: 24px; margin: 0 0 16px; }
 .carregar p { margin: 0 0 14px; max-width: 70ch; line-height: 1.5; }
 body.arrastando .carregar, body.arrastando .msx { outline: 2px dashed var(--s0); outline-offset: 6px; }
+.nav { margin: 0 0 14px; font-size: 13px; }
+.nav a { color: var(--muted); text-underline-offset: 3px; }
+.nav a:hover { color: var(--fg); }
 code { font-size: 12px; background: var(--hover); padding: 1px 5px; border-radius: 4px; }
 
 .filterbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; position: relative; z-index: 5; }

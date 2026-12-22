@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lançamentos brasileiros para MSX</title>
+<!--
+  Painel dos lançamentos brasileiros do catálogo de MSX.
+  Fica dentro do acervo (acervo/painel/) e lê ../dados/catalogo.json,
+  gerado por gerar_acervo.py.
+
+  Abrir com um servidor local, na pasta do acervo:
+      python3 -m http.server 8000 -d acervo
+  e ir a http://localhost:8000/painel/
+  Aberto direto do disco (file://), o navegador não deixa ler o JSON sozinho:
+  use o botão "Abrir JSON" ou arraste o arquivo para a página.
+
+  Bibliotecas: d3 v7 (licença ISC, em vendor/). A classificação manual fica em classificacao.js.
+-->
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<main class="msx">
+  <header>
+    <p class="nav"><a href="../">← Acervo completo do grupo</a></p>
+    <h1>Lançamentos brasileiros para MSX em <span data-k="ano">—</span></h1>
+    <p class="lede" id="lede">Carregando o catálogo…</p>
+    <p class="src" id="fonte"></p>
+    <div class="aviso" id="aviso" hidden></div>
+  </header>
+
+  <div class="carregar" id="carregar" hidden>
+    <p>Não consegui ler <code>../dados/catalogo.json</code> sozinho. Isso acontece quando a página é aberta direto do disco. Abra o arquivo abaixo, arraste-o para esta página ou sirva a pasta com <code>python3 -m http.server</code>.</p>
+    <label class="btn primario">Abrir JSON<input type="file" id="arquivo" accept=".json,application/json" hidden></label>
+  </div>
+
+  <div id="conteudo" hidden>
+    <div class="filterbar" role="group" aria-label="Filtros">
+      <span class="fl">Filtrar a página:</span>
+      <details class="combo" data-param="categorias">
+        <summary aria-label="Categoria">Categoria: <span data-label="categorias">todas</span></summary>
+        <div class="panel" data-opcoes="categorias"></div>
+      </details>
+      <details class="combo" data-param="tipos">
+        <summary aria-label="Tipo">Tipo: <span data-label="tipos">todos</span></summary>
+        <div class="panel" data-opcoes="tipos"></div>
+      </details>
+      <button type="button" class="btn" id="limpar" hidden>Limpar filtros</button>
+      <span class="spacer"></span>
+      <label class="btn">Abrir outro JSON<input type="file" id="arquivo2" accept=".json,application/json" hidden></label>
+    </div>
+
+    <section class="tiles" aria-label="Números do período">
+      <div class="card tile"><div class="l">Programas lançados</div><div class="v" data-k="total">—</div><div class="d" data-k="periodo">—</div></div>
+      <div class="card tile"><div class="l">Obras novas</div><div class="v" data-k="novo">—</div><div class="d">originais ou nova versão</div></div>
+      <div class="card tile"><div class="l">Derivadas</div><div class="v" data-k="derivados">—</div><div class="d">port, adaptação, restauração ou tradução</div></div>
+      <div class="card tile"><div class="l">Jogos</div><div class="v" data-k="jogos">—</div><div class="d">o resto: aplicativos, utilitários e demos</div></div>
+      <div class="card tile"><div class="l">Aplicativos e utilitários</div><div class="v" data-k="apps">—</div><div class="d">editores, conversores, emuladores…</div></div>
+      <div class="card tile"><div class="l">Média por semana</div><div class="v" data-k="media_semana">—</div><div class="d"><span data-k="semanas_zero">—</span> das <span data-k="semanas">—</span> semanas sem nenhum</div></div>
+    </section>
+
+    <div class="stack">
+      <section class="card" id="por-mes">
+        <h2>Por mês, por categoria</h2>
+        <p class="cap">Lançamentos por mês, empilhados por categoria. O número sobre a coluna é o total do mês.</p>
+        <ul class="legend" data-legenda="categorias"></ul>
+        <div class="chart" data-chart="mes"></div>
+      </section>
+
+      <section class="card" id="por-semana">
+        <h2>Por semana</h2>
+        <p class="cap">Lançamentos por semana ISO (segunda a domingo). As linhas tracejadas são a média de cada metade do período. Aponte uma coluna para ver os títulos.</p>
+        <div class="chart curto" data-chart="semana"></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card" id="acumulado">
+          <h2>Acumulado no ano, por categoria</h2>
+          <p class="cap">Total de lançamentos de cada categoria até cada data.</p>
+          <div class="chart" data-chart="acumulado"></div>
+        </section>
+        <section class="card" id="categoria-tipo">
+          <h2>Jogos ou aplicativos, por categoria</h2>
+          <p class="cap">Quantos títulos de cada categoria são jogos, aplicativos/utilitários ou demos.</p>
+          <ul class="legend" data-legenda="tipos"></ul>
+          <div class="chart curto" data-chart="cattipo"></div>
+        </section>
+      </div>
+
+      <section class="card" id="titulos">
+        <div class="table-head">
+          <h2>Todos os títulos</h2>
+          <input type="search" id="busca" placeholder="Buscar título, autor ou obra…" aria-label="Buscar na tabela">
+          <span class="count" id="contagem">—</span>
+          <button type="button" class="btn" id="csv">Baixar CSV</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr>
+              <th data-col="data" aria-sort="ascending"><button type="button">Data</button></th>
+              <th data-col="titulo"><button type="button">Título</button></th>
+              <th data-col="autor"><button type="button">Autor</button></th>
+              <th data-col="categoria"><button type="button">Categoria</button></th>
+              <th data-col="tipo"><button type="button">Tipo</button></th>
+              <th data-col="obra_original"><button type="button">Obra original</button></th>
+            </tr></thead>
+            <tbody id="tabela"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <details class="metodo">
+      <summary>Como os números são feitos, e as ressalvas</summary>
+      <ul>
+        <li><b>Quem entra:</b> títulos que o catálogo marca como de autor brasileiro e como lançados no ano (seções catálogo, modificações e novas versões). Projetos em andamento e posts descartados ficam de fora. Títulos listados em <code>juntar</code>, no <code>classificacao.js</code>, contam uma vez só.</li>
+        <li><b>Novo:</b> obra original, ou nova versão de uma obra original. <b>Port/remake:</b> jogo de outra plataforma levado ou recriado no MSX. <b>Adaptação/patch:</b> mudança num programa de MSX que já existia (som, rolagem, flicker, correções, forks). <b>Restauração:</b> trabalhos do Grupo Restauro. <b>Tradução:</b> textos passados para o português ou o inglês.</li>
+        <li>A nacionalidade, a situação e o tipo vêm do catálogo, que é gerado por um modelo de IA a partir das mensagens e tem erros. A divisão das modificações em subcategorias é manual, no <code>classificacao.js</code>.</li>
+        <li>O período vai de 1º de janeiro até o post mais recente do catálogo. As semanas são semanas ISO; a média por semana divide pelo número de semanas do período.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<div class="tip" id="tip" role="status"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="classificacao.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

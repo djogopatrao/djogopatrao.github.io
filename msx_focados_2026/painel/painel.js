@@ -1,5 +1,5 @@
 /* Painel dos lançamentos brasileiros para MSX.
- * Lê o acervo (acervo/dados/catalogo.json), aplica a classificação de
+ * Lê o acervo (../dados/catalogo.json, ao lado do index.html do acervo), aplica a classificação de
  * classificacao.js e desenha números, gráficos (d3) e a tabela.
  */
 (function () {
@@ -11,7 +11,7 @@
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const DIA = 864e5;
-  const CAMINHO_PADRAO = '../acervo/dados/catalogo.json';
+  const CAMINHO_PADRAO = '../dados/catalogo.json';
 
   // Cores: o total usa s0; as categorias, s1–s5; os tipos, s6 e s7 (demo em cinza).
   const corCat = (c) => `var(--s${1 + CATS.indexOf(c)})`;

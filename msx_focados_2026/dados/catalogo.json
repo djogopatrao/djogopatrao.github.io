@@ -9353,7 +9353,7 @@
     "publicado_em": "2026-11-05 07:13",
     "quando": "05/11/2026 07:13",
     "postado_por": "Juan Castro",
-    "resumo": "Jogo de duelo espacial exclusivo para 2 jogadores, desenvolvido inteiramente por Juan Castro (mecânica, regras, arte e texto), com codificação auxiliada por IA. O autor busca testadores para validar a diversão do jogo antes de enviá-lo ao MSXdev.",
+    "resumo": "Jogo de duelo espacial para 2 jogadores, desenvolvido inteiramente por Juan Castro com mecânicas, arte e regras criadas organicamente, embora a codificação tenha sido auxiliada por IA. O autor busca testadores para validar a diversão da experiência.",
     "links": [],
     "arquivos": [
       {
@@ -9380,7 +9380,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-11-05-skyfighter",
-    "nota_revisao": "O autor Juan Castro (brasileiro) postou um arquivo de teste (playtest) de seu jogo original Skyfighter para MSX e declarou que ainda está buscando testadores antes de enviar ao MSXdev, caracterizando o projeto como em desenvolvimento."
+    "nota_revisao": "O autor Juan Castro (brasileiro) postou um arquivo de teste (.zip) de seu jogo original 'Skyfighter' para MSX e solicitou testadores, indicando que o projeto está em fase de desenvolvimento."
   },
   {
     "titulo": "Orion Wave",
@@ -9457,14 +9457,14 @@
     "secao": "estrangeiros",
     "tipo": "demo",
     "modificacao": true,
-    "autor": "ricbit Champion",
+    "autor": "ricbit",
     "obra_original": "Ys III: Wanderers from Ys, Falcom, 1989",
     "versao": "demo (V9990 port)",
-    "plataforma": "MSX1, MSX2, V9990",
+    "plataforma": "MSX2",
     "publicado_em": "2026-11-06 15:55",
     "quando": "06/11/2026 15:55",
     "postado_por": "Cacá",
-    "resumo": "Uma demo de port do jogo Ys 3 para a arquitetura V9990, contendo as três primeiras cenas com scroll parallax em 5 camadas e velocidade aumentada. A versão inclui tradução para inglês, português e espanhol e foi testada em hardware como Hotbit + PowerGraph.",
+    "resumo": "Uma demo de um port do jogo Ys 3 para a V9990, contendo as três primeiras cenas, scroll parallax em 5 camadas e velocidade aumentada. Inclui tradução para inglês, português e espanhol.",
     "links": [
       "https://www.msx.org/forum/msx-talk/software/ys-3-for-9990"
     ],
@@ -9486,7 +9486,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-11-06-ys-3",
-    "nota_revisao": "O post original do autor ricbit Champion no MSX Resource Center descreve explicitamente a obra como uma 'demo' em desenvolvimento ('WIP', 'slow work'), confirmando que é uma modificação (port) de um jogo existente e não um lançamento completo."
+    "nota_revisao": "O post original do autor ricbit no MSX Resource Center descreve explicitamente a obra como uma 'demo' em desenvolvimento ('WIP', 'slow work'), confirmando que é um port (modificação) e não o divulgador Carlos Couto quem fez o programa."
   },
   {
     "titulo": "Double Dragon Enhanced",
@@ -9570,11 +9570,11 @@
     "autor": "DiHalt Studio",
     "obra_original": "Barbarian, Psygnosis, 1987",
     "versao": "v1.0 (V9990 port)",
-    "plataforma": "MSX2+",
+    "plataforma": "MSX2+, turbo R",
     "publicado_em": "2026-11-06 23:51",
     "quando": "06/11/2026 23:51",
     "postado_por": "Maurício Braga",
-    "resumo": "Porta não oficial do clássico Barbarian para MSX com suporte à V9990, apresentando gráficos coloridos, rolagem suave e ícones controlados por mouse. O projeto é uma homenagem de 2026 que adapta o jogo original para rodar em máquinas com 64 KB RAM.",
+    "resumo": "Porta não oficial do clássico Barbarian para MSX com suporte à placa V9990, apresentando gráficos coloridos, scroll suave e ícones controlados por mouse. O projeto é um tributo criado em 2026 que adapta o jogo original para rodar em máquinas com 64 KB de RAM.",
     "links": [
       "https://github.com/DiHaltStudio/barbarian-psygnosis-v9990/releases",
       "https://github.com/DiHaltStudio/barbarian-psygnosis-v9990"
@@ -9597,7 +9597,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-11-06-barbarian",
-    "nota_revisao": "O projeto é uma portação não oficial lançada em 2026 com arquivo de ROM disponível nos releases do GitHub, configurando-se como modificação de um jogo existente."
+    "nota_revisao": "O repositório GitHub confirma que se trata de uma portação não oficial lançada em 2026 com arquivo ROM disponível para download, sendo a modificação feita por DiHalt Studio e divulgada por Maurício Braga."
   },
   {
     "titulo": "Robocop 2",
@@ -9607,11 +9607,11 @@
     "autor": "Rodrgmg",
     "obra_original": "Robocop 2, Ocean, 1990",
     "versao": "v1.0.0",
-    "plataforma": "MSX2, MSX2+, Turbo R",
+    "plataforma": "MSX2/MSX2+/Turbo-R",
     "publicado_em": "2026-11-07 10:42",
     "quando": "07/11/2026 10:42",
     "postado_por": "Cacá",
-    "resumo": "Portação completa do jogo Robocop 2 (original da Amiga/Ocean de 1990) para o MSX, incluindo todos os níveis, fases bônus e finais. A versão 1.0.0 traz gráficos reutilizados dentro das limitações do hardware, telas de briefing, tabelas de recorde e suporte a SCC/MSX-MUSIC.",
+    "resumo": "Portação completa do jogo Robocop 2 (original de 1990 da Ocean) do Amiga para o MSX2, MSX2+ e Turbo-R. A versão 1.0.0 inclui todos os três níveis, fases bônus, finais e tabelas de recorde, reutilizando a lógica e gráficos originais dentro das limitações do hardware.",
     "links": [
       "https://rodrgmg.itch.io/robocop-2-msx2"
     ],
@@ -9633,7 +9633,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-11-07-robocop-2",
-    "nota_revisao": "O link do itch.io confirma que se trata de uma portação completa (v1.0.0) feita por Rodrgmg, mas o autor não é brasileiro pois Carlos Couto apenas divulgou e a nacionalidade de Rodrgmg não é evidenciada."
+    "nota_revisao": "O link do itch.io confirma que é uma portação completa (v1.0.0) de Robocop 2 feita por Rodrgmg, mas o nome e a ausência de dados explícitos no perfil não permitem confirmar se o autor é brasileiro."
   },
   {
     "titulo": "openMSX",
@@ -9753,7 +9753,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-11-12-anaza-kaleidoscope-special",
-    "nota_revisao": "O autor confirma que o projeto está em desenvolvimento ('ainda está trabalhando nisso') e compartilhou um arquivo de teste (ROM) com uma implementação parcial do scroll suave."
+    "nota_revisao": "O autor confirma que o projeto está em desenvolvimento ('ainda está trabalhando nisso') e anexou um arquivo de teste (ROM) com uma implementação parcial do scroll suave."
   },
   {
     "titulo": "PRNNET",
@@ -11847,7 +11847,7 @@
     "publicado_em": "2026-12-12 12:07",
     "quando": "12/12/2026 12:07",
     "postado_por": "Diogo",
-    "resumo": "Ferramenta web criada por um desenvolvedor brasileiro para converter imagens PNG em telas MSX1 (SC2), incluindo geração de sprites e ajustes de paleta. Permite análise de VRAM, reamostragem e exportação de dados para edição de pixel art.",
+    "resumo": "Ferramenta web criada por um desenvolvedor brasileiro para converter imagens PNG em telas MSX1 (formato SC2), incluindo geração de sprites e ajustes de paleta. O editor permite manipulação de camadas, análise de VRAM e exportação de dados para uso em jogos.",
     "links": [
       "https://djogopatrao.github.io/png2sc2-ultimate/"
     ],
@@ -11869,7 +11869,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-12-12-png2sc2-ultimate",
-    "nota_revisao": "O autor @djogopatrao divulgou e confirmou a disponibilidade de uma ferramenta web original para conversão de imagens MSX1, com link funcional e descrição detalhada das funções."
+    "nota_revisao": "O autor @djogopatrao divulgou uma ferramenta web completa e funcional para conversão de imagens MSX1, confirmando ser o criador brasileiro do software."
   },
   {
     "titulo": "Adonis",
@@ -11877,13 +11877,13 @@
     "tipo": "jogo",
     "modificacao": true,
     "autor": "Leandro Correia",
-    "obra_original": "Adonis, Someya, MSX Magazine (ano desconhecido)",
+    "obra_original": "Adonis, Someya, MSX Magazine (data desconhecida)",
     "versao": "fixada",
     "plataforma": "MSX1",
     "publicado_em": "2026-12-13 23:18",
     "quando": "13/12/2026 23:18",
     "postado_por": "Leandro Correia",
-    "resumo": "Leandro Correia disponibiliza uma correção para o jogo Adonis, que travava na fase 2 devido a um erro de dados na ROM original. A modificação permite jogar até a fase 3 sem bugs e torna o título totalmente jogável.",
+    "resumo": "Leandro Correia disponibiliza uma correção para o jogo Adonis, que travava na fase 2 devido a um erro de dados na ROM original. A modificação permite jogar até a fase 3 sem bugs, tornando o título jogável novamente.",
     "links": [],
     "arquivos": [
       {
@@ -11915,7 +11915,7 @@
       }
     ],
     "pasta": "titulos/2026-12-13-adonis",
-    "nota_revisao": "Leandro Correia disponibilizou um arquivo ROM corrigido (Adonis_fix.rom) que resolve um bug de travamento no jogo original Adonis, confirmando-se como uma modificação lançada por um autor brasileiro."
+    "nota_revisao": "Leandro Correia disponibilizou um arquivo ROM corrigido (Adonis_fix.rom) para o jogo Adonis da MSX Magazine, que estava com bug de travamento na fase 2, confirmando a autoria e o lançamento da modificação."
   },
   {
     "titulo": "Muffie's Block Match",
@@ -12041,17 +12041,17 @@
   },
   {
     "titulo": "XFTP",
-    "secao": "novas_versoes",
+    "secao": "catalogo",
     "tipo": "utilitario",
     "modificacao": false,
-    "autor": "Damned Angel",
+    "autor": "Danilo Angelo (Damned Angel)",
     "obra_original": "",
     "versao": "1.1.0",
-    "plataforma": "MSX-DOS 2 / Nextor",
+    "plataforma": "MSX-DOS 2 / Nextor (com adaptador TCP/IP UNAPI)",
     "publicado_em": "2026-12-16 08:47",
     "quando": "16/12/2026 08:47",
     "postado_por": "Danilo",
-    "resumo": "Atualização para a versão 1.1.0 do XFTP, um utilitário de linha de comando para MSX que baixa arquivos de servidores FTP automaticamente com base em máscaras configuradas por pasta. Novidades incluem comandos para testar configurações, visualizar detalhes sem conectar e simular transferências.",
+    "resumo": "Utilitário de linha de comando para MSX que sincroniza automaticamente diretórios locais com servidores FTP, baixando arquivos baseados em máscaras configuradas. A versão 1.1.0 adiciona comandos para testar configurações, visualizar detalhes sem conexão e simular transferências antes da execução.",
     "links": [
       "https://github.com/DamnedAngel/xftp/releases/tag/v1.1.0"
     ],
@@ -12060,8 +12060,8 @@
     "ia": "não informado",
     "ia_evidencia": "",
     "facetas": {
-      "autor": "estrangeiro ou não confirmado",
-      "status": "nova versão",
+      "autor": "brasileiro",
+      "status": "publicado",
       "origem": "original",
       "tipo": "utilitário",
       "disponibilidade": [
@@ -12073,7 +12073,7 @@
     },
     "outros_posts": [],
     "pasta": "titulos/2026-12-16-xftp",
-    "nota_revisao": "O utilitário XFTP versão 1.1.0 foi lançado oficialmente no GitHub com link de download, sendo uma ferramenta original criada por Damned Angel para MSX-DOS/Nextor."
+    "nota_revisao": "O utilitário XFTP foi lançado oficialmente como versão 1.1.0 em dezembro de 2026 pelo autor Danilo Angelo (Damned Angel), que também é o remetente da mensagem no grupo."
   },
   {
     "titulo": "Mr. Ghost",
@@ -12609,11 +12609,21 @@
     "postado_por": "Fausto",
     "resumo": "Port de Demon Attack (Atari 2600, 1982) para MSX, chamado 'Invasion to Earth', feito por Edson Kadoya com auxílio de IA. Fausto ajudou a corrigir um problema e postou a versão corrigida no grupo.",
     "links": [],
-    "arquivos": [],
-    "nao_recuperados": [
-      "invasion-to-earth-fix.asm",
-      "invasion-to-earth-fix.rom"
+    "arquivos": [
+      {
+        "nome": "invasion-to-earth-fix.asm",
+        "bytes": 57579,
+        "postado": "21/12/2026",
+        "url": ""
+      },
+      {
+        "nome": "invasion-to-earth-fix.rom",
+        "bytes": 16384,
+        "postado": "21/12/2026",
+        "url": ""
+      }
     ],
+    "nao_recuperados": [],
     "ia": "ChatGPT",
     "ia_evidencia": "Pedi pro Chat GPT corrigir o problema e deu certo.",
     "facetas": {
@@ -12622,7 +12632,7 @@
       "origem": "modificação, port ou tradução",
       "tipo": "jogo",
       "disponibilidade": [
-        "faltando arquivo"
+        "com arquivo"
       ],
       "ia": [
         "utilizado",
@@ -12637,5 +12647,51 @@
     ],
     "pasta": "titulos/2026-12-21-invasion-to-earth",
     "nota_revisao": "O autor Fausto disponibilizou arquivos ROM e ASM corrigidos de um port de Demon Attack para MSX feito com IA, confirmando o lançamento da modificação."
+  },
+  {
+    "titulo": "DDLC",
+    "secao": "modificacoes",
+    "tipo": "jogo",
+    "modificacao": true,
+    "autor": "Eduardo",
+    "obra_original": "Doki Doki Literature Club!, Team Salvato, 2017",
+    "versao": "",
+    "plataforma": "MSX2",
+    "publicado_em": "2026-12-22 12:54",
+    "quando": "22/12/2026 12:54",
+    "postado_por": "Eduardo",
+    "resumo": "Port do jogo visual novel DDLC para MSX2 com suporte a HD. O port inclui sistema de salvamento (SALVO.DAT), carregamento rápido e saída segura, adaptando o jogo original para o hardware MSX.",
+    "links": [],
+    "arquivos": [
+      {
+        "nome": "DDLC.zip",
+        "bytes": 3008723,
+        "postado": "22/12/2026",
+        "url": ""
+      }
+    ],
+    "nao_recuperados": [],
+    "ia": "não informado",
+    "ia_evidencia": "",
+    "facetas": {
+      "autor": "brasileiro",
+      "status": "publicado",
+      "origem": "modificação, port ou tradução",
+      "tipo": "jogo",
+      "disponibilidade": [
+        "com arquivo"
+      ],
+      "ia": [
+        "não informado"
+      ]
+    },
+    "outros_posts": [
+      {
+        "quando": "22/12/2026 12:54",
+        "quem": "Eduardo"
+      }
+    ],
+    "pasta": "titulos/2026-12-22-ddlc",
+    "nota_revisao": "O autor Eduardo postou o arquivo ZIP do port e instruções de uso, confirmando que é uma modificação lançada para MSX2."
   }
 ]

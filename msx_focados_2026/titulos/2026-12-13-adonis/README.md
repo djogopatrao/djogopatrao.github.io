@@ -4,7 +4,7 @@
 |---|---|
 | Tipo | jogo (modificação) |
 | Autor da modificação | Leandro Correia |
-| Obra original | Adonis, Someya, MSX Magazine (ano desconhecido) |
+| Obra original | Adonis, Someya, MSX Magazine (data desconhecida) |
 | Versão | fixada |
 | Plataforma | MSX1 |
 | IA | não informado |
@@ -13,7 +13,7 @@
 
 ## Sobre
 
-Leandro Correia disponibiliza uma correção para o jogo Adonis, que travava na fase 2 devido a um erro de dados na ROM original. A modificação permite jogar até a fase 3 sem bugs e torna o título totalmente jogável.
+Leandro Correia disponibiliza uma correção para o jogo Adonis, que travava na fase 2 devido a um erro de dados na ROM original. A modificação permite jogar até a fase 3 sem bugs, tornando o título jogável novamente.
 
 ## Arquivos e links
 

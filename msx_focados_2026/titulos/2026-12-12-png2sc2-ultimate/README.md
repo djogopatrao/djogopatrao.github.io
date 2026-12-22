@@ -11,7 +11,7 @@
 
 ## Sobre
 
-Ferramenta web criada por um desenvolvedor brasileiro para converter imagens PNG em telas MSX1 (SC2), incluindo geração de sprites e ajustes de paleta. Permite análise de VRAM, reamostragem e exportação de dados para edição de pixel art.
+Ferramenta web criada por um desenvolvedor brasileiro para converter imagens PNG em telas MSX1 (formato SC2), incluindo geração de sprites e ajustes de paleta. O editor permite manipulação de camadas, análise de VRAM e exportação de dados para uso em jogos.
 
 ## Arquivos e links
 

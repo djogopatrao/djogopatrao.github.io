@@ -15,7 +15,7 @@ window.CLASSIFICACAO = {
     'Space Panic', 'Nemesis Stage 3 (Moai Stage)', 'Pong', 'Astrosmash', 'SimCity',
     'Tartarugas!', 'Karateka', 'MSXDOOM', 'Wolfenstein 3D', 'Super Sprint',
     'Prince of Persia', 'Senhor das Trevas', 'Cube Maze 3D', 'Video Chess', 'NEXAR',
-    'New Rally-X', 'Frostbite', 'Invasion to Earth',
+    'New Rally-X', 'Frostbite', 'Invasion to Earth', 'DDLC',
   ],
   restauracao: [
     "Wizard's Lair", 'Rambo II', '007 Living Daylights', 'Alcazar', 'Galaga', 'Merlin',

@@ -11,7 +11,7 @@
 
 ## Sobre
 
-Jogo de duelo espacial exclusivo para 2 jogadores, desenvolvido inteiramente por Juan Castro (mecânica, regras, arte e texto), com codificação auxiliada por IA. O autor busca testadores para validar a diversão do jogo antes de enviá-lo ao MSXdev.
+Jogo de duelo espacial para 2 jogadores, desenvolvido inteiramente por Juan Castro com mecânicas, arte e regras criadas organicamente, embora a codificação tenha sido auxiliada por IA. O autor busca testadores para validar a diversão da experiência.
 
 ## Arquivos e links
 

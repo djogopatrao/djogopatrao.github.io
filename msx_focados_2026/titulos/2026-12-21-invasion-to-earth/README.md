@@ -17,8 +17,8 @@ Port de Demon Attack (Atari 2600, 1982) para MSX, chamado 'Invasion to Earth', f
 
 ## Arquivos e links
 
-- `invasion-to-earth-fix.asm` (só no acervo local, não está online) (56.2 KB, postado em 21/12/2026)
-- `invasion-to-earth-fix.rom` (só no acervo local, não está online) (16.0 KB, postado em 21/12/2026)
+- [invasion-to-earth-fix.asm](https://drive.google.com/uc?export=download&id=11pkdYWT9gbM4XqwuYYp8mk7V3RTT3MCZ) (56.2 KB, postado em 21/12/2026)
+- [invasion-to-earth-fix.rom](https://drive.google.com/uc?export=download&id=1zmzy4swZGhAfMw8hysbBRpsU_Qi-fsRL) (16.0 KB, postado em 21/12/2026)
 
 ## Posts no grupo
 

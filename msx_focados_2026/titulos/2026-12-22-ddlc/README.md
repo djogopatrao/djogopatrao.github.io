@@ -16,7 +16,7 @@ Port do jogo visual novel DDLC para MSX2 com suporte a HD. O port inclui sistema
 
 ## Arquivos e links
 
-- `DDLC.zip` (só no acervo local, não está online) (2.9 MB, postado em 22/12/2026)
+- [DDLC.zip](https://drive.google.com/uc?export=download&id=1C1WgUnAEkbIOO19DExmF7oSeVjOUtRjh) (2.9 MB, postado em 22/12/2026)
 
 ## Posts no grupo
 

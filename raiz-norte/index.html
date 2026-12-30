@@ -256,6 +256,173 @@
       transform: scale(1.1);
       box-shadow: 0 0 0 3px #FCF8EA, 0 4px 0 #1C1917;
     }
+
+    /* === Quebra-Cabeça 4x4 === */
+    .pz-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      background: #1C1917;
+      border: 3px solid #1C1917;
+      border-radius: 14px;
+      padding: 4px;
+      max-width: 480px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      box-shadow: 5px 5px 0 #1C1917;
+      transition: gap 0.25s ease, padding 0.25s ease;
+    }
+    .pz-board.is-solved {
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .pz-piece {
+      position: relative;
+      background-repeat: no-repeat;
+      background-size: 400% 400%;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, outline-color 0.15s ease;
+      user-select: none;
+    }
+    .pz-board.is-solved .pz-piece {
+      border-radius: 0;
+      outline: none !important;
+      cursor: default;
+    }
+    .pz-piece:hover {
+      transform: scale(0.97);
+    }
+    .pz-piece.is-selected {
+      outline: 3px solid #F7C600;
+      outline-offset: -3px;
+      z-index: 3;
+      transform: scale(0.94);
+    }
+    .pz-piece.is-right {
+      outline: 2px solid rgba(16, 185, 129, 0.75);
+      outline-offset: -2px;
+    }
+    .pz-piece-num {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      background: rgba(28, 25, 23, 0.78);
+      color: #FCF8EA;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .pz-board.is-solved .pz-piece-num {
+      display: none;
+    }
+
+    /* === Jogo da Memória === */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .mem-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .mem-card {
+      aspect-ratio: 3 / 4;
+      perspective: 700px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mem-card.is-flipped .mem-inner,
+    .mem-card.is-matched .mem-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      border: 2.5px solid #1C1917;
+      box-shadow: 3px 3px 0 #1C1917;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .mem-back {
+      background-color: #1B4D3E;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(247,198,0,0.22) 10px, rgba(247,198,0,0.22) 14px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(181,43,29,0.22) 10px, rgba(181,43,29,0.22) 14px);
+    }
+    .mem-front {
+      background: #FCF8EA;
+      transform: rotateY(180deg);
+      gap: 4px;
+    }
+    .mem-card.is-matched .mem-front {
+      background: #ECFDF5;
+      border-color: #1B4D3E;
+      box-shadow: 0 0 0 2px #10B981, 3px 3px 0 #1C1917;
+    }
+    .mem-front svg {
+      width: 78%;
+      height: auto;
+      max-height: 70%;
+    }
+    .mem-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      color: #1C1917;
+      text-align: center;
+      line-height: 1.1;
+    }
+    @media (min-width: 640px) {
+      .mem-label { font-size: 11px; }
+    }
+
+    /* === Sublinhado Pontilhado para Termos Regionais === */
+    .rn-term {
+      border-bottom: 2px dotted #B52B1D;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 2px;
+      padding: 0 1px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .rn-term:hover, .rn-term:focus-visible {
+      background-color: rgba(247, 198, 0, 0.38);
+      color: #1C1917;
+      outline: none;
+    }
+    .rn-term-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .rn-term-img-box svg {
+      width: 130px;
+      height: 130px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -534,6 +701,8 @@
         <div class="flex flex-wrap gap-2">
           <button type="button" data-game-tab="crossword" id="tabBtnCrossword" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-marajo text-creme">📝 Palavras Cruzadas</button>
           <button type="button" data-game-tab="checkers" id="tabBtnCheckers" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-creme-card text-tinta">♛ Damas (2 Jogadores)</button>
+          <button type="button" data-game-tab="puzzle" id="tabBtnPuzzle" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-creme-card text-tinta">🧩 Quebra-Cabeça (16 peças)</button>
+          <button type="button" data-game-tab="memory" id="tabBtnMemory" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-creme-card text-tinta">🃏 Jogo da Memória</button>
         </div>
       </div>
 
@@ -623,6 +792,94 @@
           </div>
         </div>
       </div>
+
+      <!-- SUB-ABA: QUEBRA-CABEÇA (16 PEÇAS) -->
+      <div id="gamePanelPuzzle" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 card-ink p-4 sm:p-5 bg-creme-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="pzCurrentCat" class="text-[11px] font-extrabold uppercase tracking-wider text-marajo">Turismo</div>
+                <h3 id="pzCurrentTitle" class="font-display font-black text-xl text-tinta truncate">Ver-o-Peso · Belém</h3>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-extrabold">
+                <span id="pzMovesBadge" class="px-2.5 py-1 rounded-full bg-tucupi border border-tinta text-tinta">Movimentos: 0</span>
+                <span id="pzRightBadge" class="px-2.5 py-1 rounded-full bg-floresta text-creme">0 / 16</span>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div id="pzBoard" class="pz-board" role="grid" aria-label="Tabuleiro de quebra-cabeça 4x4"></div>
+              <div id="pzPreviewOverlay" class="hidden absolute inset-0 max-w-[480px] aspect-square mx-auto rounded-2xl border-3 border-tinta overflow-hidden shadow-ink z-10 pointer-events-none">
+                <img id="pzPreviewImg" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" id="pzBtnShuffle" class="btn-ink px-3.5 py-1.5 rounded-xl bg-marajo text-creme text-xs font-extrabold">🔀 Embaralhar</button>
+              <button type="button" id="pzBtnPeek" class="btn-ink px-3.5 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold">👁 Ver imagem</button>
+              <button type="button" id="pzBtnSolve" class="btn-ink px-3.5 py-1.5 rounded-xl bg-creme text-tinta text-xs font-extrabold">✓ Resolver</button>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-tinta bg-creme text-xs font-extrabold text-tinta cursor-pointer">
+                <input type="checkbox" id="pzNumbersToggle" checked class="accent-[#1B4D3E] w-3.5 h-3.5" />
+                <span id="pzNumbersLabel">Números</span>
+              </label>
+            </div>
+
+            <!-- Cartão de Vitória / Descrição ao completar -->
+            <div id="pzSolvedCard" class="hidden rounded-2xl border-2 border-tinta bg-tucupi/25 p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span id="pzSolvedBadge" class="inline-block px-2 py-0.5 rounded-full bg-floresta text-creme text-[10px] font-extrabold uppercase tracking-wider mb-1">🎉 Quebra-cabeça completo!</span>
+                  <h4 id="pzSolvedTitle" class="font-display font-black text-lg text-tinta"></h4>
+                </div>
+              </div>
+              <p id="pzSolvedDesc" class="text-sm text-tinta/90 leading-relaxed"></p>
+              <div id="pzSolvedActions" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="card-ink p-4 sm:p-5 bg-creme-card space-y-3">
+              <h3 id="pzPickerTitle" class="font-display font-black text-lg text-tinta border-b-2 border-tucupi pb-2">Escolha uma imagem</h3>
+              <p id="pzPickerHint" class="text-xs text-tinta/75 leading-relaxed">Clique em duas peças para trocar de lugar (ou arraste e solte). Monte as 16 peças para revelar a história e os links!</p>
+              <div id="pzCatFilters" class="flex flex-wrap gap-1.5">
+                <button type="button" data-pz-filter="all" class="btn-ink px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-floresta text-creme">Todas (12)</button>
+                <button type="button" data-pz-filter="turismo" class="btn-ink px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-creme text-tinta">Turismo (6)</button>
+                <button type="button" data-pz-filter="cardapio" class="btn-ink px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-creme text-tinta">Cardápio & Dicionário (6)</button>
+              </div>
+              <div id="pzPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA: JOGO DA MEMÓRIA -->
+      <div id="gamePanelMemory" class="hidden space-y-5">
+        <div class="card-ink p-4 sm:p-6 bg-creme-card space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-tucupi pb-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+              <span id="memPairsBadge" class="px-3 py-1.5 rounded-full bg-floresta text-creme">Pares: 0 / 10</span>
+              <span id="memMovesBadge" class="px-3 py-1.5 rounded-full bg-tucupi border border-tinta text-tinta">Jogadas: 0</span>
+              <span id="memTimeBadge" class="px-3 py-1.5 rounded-full bg-creme border border-tinta text-tinta">⏱ 00:00</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="memLevelSelect" class="btn-ink px-2.5 py-1.5 rounded-xl bg-creme text-tinta text-xs font-extrabold cursor-pointer" aria-label="Quantidade de pares">
+                <option value="6">6 pares (12 cartas)</option>
+                <option value="8">8 pares (16 cartas)</option>
+                <option value="10" selected>10 pares (20 cartas)</option>
+              </select>
+              <button type="button" id="memBtnReset" class="btn-ink px-3.5 py-1.5 rounded-xl bg-marajo text-creme text-xs font-extrabold">↺ Nova Partida</button>
+            </div>
+          </div>
+
+          <div id="memGrid" class="mem-grid cols-5" role="grid" aria-label="Tabuleiro do Jogo da Memória"></div>
+
+          <div id="memWinBanner" class="hidden rounded-2xl border-2 border-tinta bg-floresta text-creme p-4 text-center space-y-2">
+            <div id="memWinTitle" class="font-display font-black text-xl text-tucupi">🎉 Parabéns! Você encontrou todos os pares!</div>
+            <div id="memWinStats" class="text-sm font-semibold"></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -662,6 +919,28 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <a id="wmWikiLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-extrabold text-marajo underline hover:text-tinta">Wikipédia ↗</a>
           <button type="button" id="wmOkBtn" class="btn-ink px-3.5 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold ms-auto">Entendi!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Popup de Termo Regional / Dicionário -->
+  <div id="termPopupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-tinta/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="tpTitle">
+    <div class="card-ink max-w-md w-full overflow-hidden bg-creme-card">
+      <div class="flex items-center justify-between px-4 py-3 bg-floresta text-creme border-b-2 border-tinta">
+        <div>
+          <span id="tpCat" class="text-[10px] font-extrabold uppercase tracking-wider text-tucupi">Cultura</span>
+          <h3 id="tpTitle" class="font-display font-black text-lg text-creme">Termo</h3>
+        </div>
+        <button type="button" id="closeTpBtn" class="btn-ink px-2.5 py-1 rounded-lg bg-creme-card text-tinta text-xs font-extrabold">✕</button>
+      </div>
+      <div id="tpMedia" class="rn-term-img-box h-44 bg-creme flex items-center justify-center border-b-2 border-tinta overflow-hidden"></div>
+      <div class="p-4 space-y-3">
+        <p id="tpDesc" class="text-sm text-tinta/90 leading-relaxed"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" id="tpGoDictBtn" class="btn-ink px-3.5 py-1.5 rounded-xl bg-floresta text-creme text-xs font-extrabold">📖 Ver no Dicionário →</button>
+          <button type="button" id="tpBackBtn" class="btn-ink px-3.5 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold">Voltar</button>
         </div>
       </div>
     </div>
@@ -1139,7 +1418,27 @@
       { term: 'Filhote', cat: 'Peixes', targetCat: 'peixes', wikiUrl: 'https://pt.wikipedia.org/wiki/Brachyplatystoma_filamentosum', commonsUrl: 'https://commons.wikimedia.org/wiki/File:FMIB_52350_Brachyplatystoma_goeldii.jpeg', def: 'Calma, não é um peixinho pequeno — pelo contrário! É o nome paraense da piraíba jovem, um peixe nobre de carne branca, firme e sem espinhas chatas.' },
       { term: 'Pirarucu', cat: 'Peixes', targetCat: 'peixes', wikiUrl: 'https://pt.wikipedia.org/wiki/Pirarucu', commonsUrl: 'https://commons.wikimedia.org/wiki/File:Arapaima_-_Shark_Reef_Aquarium_at_Mandalay_Bay.jpg', def: 'Gigante dos rios amazônicos conhecido como o "bacalhau da Amazônia". No Raiz Norte, o lombo passa por dois cozimentos antes de chegar à mesa.' },
       { term: 'Caranguejo Toc Toc', cat: 'Peixes', targetCat: 'peixes', wikiUrl: 'https://pt.wikipedia.org/wiki/Caranguejo-u%C3%A7%C3%A1', commonsUrl: 'https://commons.wikimedia.org/wiki/Category%3AUcides_cordatus', def: 'Recebe esse nome pelo som da martelada na casca para saborear a carne. Servido no tucupi com jambu ou no leite de coco.' },
-      { term: 'Papa-Chibé', cat: 'Cultura', targetCat: 'dicionario', wikiUrl: 'https://pt.wikipedia.org/wiki/Chib%C3%A9', commonsUrl: '', def: 'Apelido carinhoso de quem é natural do Pará (e de quem já ama a comida do Norte!). Chibé é uma mistura tradicional de água com farinha de mandioca.' }
+      { term: 'Papa-Chibé', cat: 'Cultura', targetCat: 'dicionario', wikiUrl: 'https://pt.wikipedia.org/wiki/Chib%C3%A9', commonsUrl: '', def: 'Apelido carinhoso de quem é natural do Pará (e de quem já ama a comida do Norte!). Chibé é uma mistura tradicional de água com farinha de mandioca.' },
+      { term: "Tacacá", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Tacac%C3%A1", commonsUrl: '', def: "Ícone da culinária de rua de Belém: caldo quente de tucupi amarelo na cuia com goma de tapioca, jambu e camarão seco." },
+      { term: "Tambaqui", cat: "Peixes", targetCat: "peixes", wikiUrl: "https://pt.wikipedia.org/wiki/Tambaqui", commonsUrl: '', def: "Peixe amazônico de carne suculenta e sabor marcante. A costela frita bem crocante é um dos grandes sucessos do Raiz Norte." },
+      { term: "Dourada", cat: "Peixes", targetCat: "peixes", wikiUrl: "https://pt.wikipedia.org/wiki/Brachyplatystoma_rousseauxii", commonsUrl: '', def: "Peixe nobre dos rios amazônicos de pele prateada/dourada e carne delicada — perfeita em tiras à passarinho." },
+      { term: "Vatapá", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Vatap%C3%A1", commonsUrl: '', def: "No Pará, o vatapá é um creme bem encorpado de camarão, farinha de trigo, leite de coco, azeite de dendê e cheiro-verde." },
+      { term: "Caruru", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Caruru", commonsUrl: '', def: "Prato tradicional feito com creme de quiabo e camarões secos ou frescos, servido quentinho com arroz branco." },
+      { term: "Moqueca do Marajó", cat: "Culinária", targetCat: "peixes", wikiUrl: "https://pt.wikipedia.org/wiki/Moqueca", commonsUrl: '', def: "Nossa estrela familiar: filhote, pirarucu e camarões cozidos lentamente em leite de coco com temperos de jardim." },
+      { term: "Pato no Tucupi", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Pato_no_tucupi", commonsUrl: '', def: "Clássico absoluto das festas paraenses: coxas de pato assadas e mergulhadas no molho aromático de tucupi com jambu." },
+      { term: "Arroz Paraense", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Tucupi", commonsUrl: '', def: "Arroz de camarões preparado no tucupi aromático com jambu, finalizado com o caldo dourado regado na hora." },
+      { term: "Baião de 2", cat: "Culinária", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Bai%C3%A3o_de_dois", commonsUrl: '', def: "Combinação afetiva de arroz e feijão de corda bem temperados, servida com charque acebolado, peixe frito ou tambaqui." },
+      { term: "Charque", cat: "Ingredientes", targetCat: "especialidades", wikiUrl: "https://pt.wikipedia.org/wiki/Charque", commonsUrl: '', def: "Carne bovina salgada e seca ao sol. Frita e acebolada, é par perfeito do açaí do grosso com farinha bragantina." },
+      { term: "Farinha de Tapioca", cat: "Ingredientes", targetCat: "doces", wikiUrl: "https://pt.wikipedia.org/wiki/Tapioca", commonsUrl: '', def: "Bolinhas crocantes de goma de mandioca hidratada — indispensáveis na tigela de açaí puro de Belém." },
+      { term: "Castanha-do-Pará", cat: "Ingredientes", targetCat: "doces", wikiUrl: "https://pt.wikipedia.org/wiki/Castanha-do-par%C3%A1", commonsUrl: '', def: "Tesouro nutricional da Amazônia, amanteigado e crocante. Brilha nos sorvetes artesanais AMÔ puros e com chocolate 50%." },
+      { term: "Graviola", cat: "Frutas", targetCat: "bebidas", wikiUrl: "https://pt.wikipedia.org/wiki/Graviola", commonsUrl: '', def: "Fruta tropical de polpa branca, cremosa e levemente cítrica, muito refrescante em suco gelado." },
+      { term: "Carimbó", cat: "Cultura", targetCat: "dicionario", wikiUrl: "https://pt.wikipedia.org/wiki/Carimb%C3%B3", commonsUrl: '', def: "Ritmo e dança folclórica do Pará, patrimônio cultural brasileiro marcado pelos tambores curimbós e pelas saias rodadas." },
+      { term: "Círio de Nazaré", cat: "Cultura", targetCat: "dicionario", wikiUrl: "https://pt.wikipedia.org/wiki/C%C3%ADrio_de_Nazar%C3%A9", commonsUrl: '', def: "Uma das maiores manifestações religiosas do mundo, celebrada em outubro em Belém — e também no almoço de domingo!" },
+      { term: "Égua!", cat: "Cultura", targetCat: "dicionario", wikiUrl: "https://pt.wikipedia.org/wiki/Dialeto_paraense", commonsUrl: '', def: "A expressão paraense mais versátil de todas: serve para espanto, surpresa, admiração ou apenas para dar ênfase." },
+      { term: "Bubuia", cat: "Cultura", targetCat: "dicionario", wikiUrl: "https://pt.wikipedia.org/wiki/Dialeto_paraense", commonsUrl: '', def: "Expressão de origem indígena: 'ir de bubuia' é boiar na correnteza do rio, relaxar ou aproveitar o embalo sem pressa." },
+      { term: "Chibé", cat: "Cultura", targetCat: "dicionario", wikiUrl: "https://pt.wikipedia.org/wiki/Chib%C3%A9", commonsUrl: '', def: "Mistura tradicional de farinha de mandioca com água fria (às vezes com sal) — deu origem ao apelido Papa-Chibé." },
+      { term: "Guaraná Tuchaua", cat: "Bebidas", targetCat: "bebidas", wikiUrl: "https://pt.wikipedia.org/wiki/Tuchaua", commonsUrl: '', def: "Clássico refrigerante regional do Norte do Brasil, geladinho para acompanhar pasteizinhos, tacacá ou peixes fritos." },
+      { term: "Cajuína", cat: "Bebidas", targetCat: "bebidas", wikiUrl: "https://pt.wikipedia.org/wiki/Caju%C3%ADna", commonsUrl: '', def: "Bebida dourada, aromática e tradicional feita de suco de caju clarificado — disponível em versão suco e refrigerante." }
     ];
 
     const AMO_FLAVORS = [
@@ -1157,7 +1456,7 @@
     const I18N_UI = {"pt": {"dir": "ltr", "langName": "Português", "brandSub": "Gastronomia Paraense · Campinas/SP", "navMapa": "Mapa Interativo", "navCardapio": "Cardápio", "navDicionario": "Dicionário Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Sorvetes AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guia para curiosos de QR Code", "heroTitle": "Do Ver-o-Peso direto para Campinas: clique no mapa e descubra o Pará no prato.", "heroBody": "Aviso importante antes de começar: <strong>bacuri não é peixe</strong>, jambu faz a boca tremer (e isso é ótimo) e açaí de verdade não leva leite condensado em cima do peixe. Explore as rotas amazônicas no mapa, abra fotos reais da nossa cozinha e navegue pelo cardápio completo.", "heroCtaMenu": "Ver Cardápio Completo", "heroCtaDict": "Dicionário Papa-Chibé", "mapTitle": "Mapa das Raízes Amazônicas", "mapSub": "Clique nos pinos coloridos para abrir histórias, fotos e pratos do cardápio.", "btnBrazil": "Rota Brasil", "btnPara": "Zoom Pará", "legPara": "Polos no Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Rota dos sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Olhar de viajante", "tourTitle": "Fotos Turísticas da Rota", "tourHint": "Clique em um cartão para focar o ponto no mapa ou abrir no Google Maps.", "focusMap": "Focar no mapa", "modeTourist": "Turismo", "modeDish": "Prato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origem no Pará", "ourRest": "Nosso Restaurante", "funFactTitle": "Curiosidade Papa-Chibé", "highlightsTitle": "Destaques no cardápio", "openMenu": "${escapeHtml(t('openMenu'))}", "seeDict": "Ver \"{term}\" no Dicionário", "seeAmo": "${escapeHtml(t('seeAmo'))}", "quick1Top": "7 seções", "quick1Title": "Cardápio Completo", "quick1Desc": "Aperitivos, entradas, especialidades, peixes, tapiocas, doces, AMÔ e bebidas com preços reais.", "quick2Top": "14 verbetes", "quick2Title": "Dicionário Papa-Chibé", "quick2Desc": "Explicações divertidas para não pagar mico pedindo filé de bacuri achando que é peixe.", "quick3Top": "6 fotos reais", "quick3Title": "Galeria da Cozinha", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí do grosso, pasteizinhos e guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Sorvetes AMÔ", "quick4Desc": "Receitas autorais amazônicas sem conservantes — e com mandioca no lugar da gordura hidrogenada!", "menuEyebrow": "Mesa posta no Raiz Norte", "menuTitle": "Cardápio Completo", "menuSub": "Todos os tópicos e preços exatamente como no cardápio da casa em Campinas/SP.", "menuSearch": "Buscar prato, ingrediente ou bebida...", "menuAll": "Tudo", "viewPhoto": "Ver foto", "menuEmpty": "Nenhum prato encontrado para \"{q}\". Tente limpar a busca!", "dictEyebrow": "Tradução simultânea do Norte", "dictTitle": "Dicionário Papa-Chibé", "dictSub": "Curiosidades bem-humoradas sobre os ingredientes, frutas, peixes e costumes do Pará.", "dictSearch": "Buscar verbete (ex: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Peixes", "Cultura": "Cultura"}, "whereTry": "Onde provar →", "alreadyHome": "Você já está em casa!", "dictEmpty": "Nenhum verbete encontrado para \"{q}\".", "galEyebrow": "Direto da nossa cozinha", "galTitle": "Fotos Reais dos Pratos", "galSub": "Clique em qualquer foto para ampliar e ir direto ao prato correspondente no cardápio.", "enlarge": "Ampliar", "amoBadge": "Sorvetes Autorais · Chef Josi", "amoTitle": "AMÔ: a Amazônia no pote (e sem química escondida)", "amoP1": "<strong>AMÔ</strong> é nossa marca de sorvetes com sabores amazônicos. Com receitas autorais desenvolvidas pela <strong>Chef Josi</strong>, os sorvetes AMÔ são produzidos artesanalmente, com frutas ou sementes e leite integral.", "amoP2": "Não adicionamos saborizantes, estabilizantes, abrilhantadores nem conservantes — e abolimos o uso de gordura vegetal hidrogenada como emulsificante, substituindo por... <strong>mandioca</strong>. Muito mais saudável, não é?", "amoChips": ["Sem conservantes", "Sem gordura hidrogenada", "Emulsificante de mandioca", "Leite integral"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Taça", "amoColTub": "Pote", "amoCta": "Ver Doces & Açaí no Cardápio", "acaiCardTitle": "Açaí do Grosso — Como se toma no Norte", "acaiCardBody": "No Raiz Norte, nosso açaí é o chamado <strong>Açaí do Grosso</strong>: fruta pura, encorpada, acompanhada de farinha de tapioca ou farinha bragantina. Pode pedir puro de Belém (R$ 38) ou batido com banana (R$ 40) — e, para os corajosos, acompanhando charque, filhote, dourada, tambaqui ou pirarucu!", "tastingCardTitle": "Menu Degustação \"Conhecendo o Pará\"", "tastingCardBody": "Primeira vez no Pará (ou indeciso crônico)? Nosso menu degustação reúne <strong>entradas + 5 monoporções de pratos tradicionais + sobremesa + suco regional</strong>. Sai R$ 250 para 1 pessoa ou R$ 420 para 2 pessoas.", "close": "Fechar ✕", "modalGoMenu": "Ver no Cardápio →", "modalWiki": "Ver fonte no Wikimedia Commons ↗", "modalMaps": "Abrir localização no Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Cardápio & Cultura do Pará", "footerRight": "Sorvetes autorais <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ", "navJogos": "Jogos"}, "en": {"dir": "ltr", "langName": "English", "brandSub": "Amazonian Cuisine from Pará · Campinas/SP", "navMapa": "Interactive Map", "navCardapio": "Menu", "navDicionario": "Papa-Chibé Dictionary", "navGaleria": "Photos", "navAmo": "AMÔ Ice Cream", "menuBtn": "Menu ☰", "heroBadge": "QR Code Guide for the Curious", "heroTitle": "From Ver-o-Peso straight to Campinas: tap the map and taste Pará on your plate.", "heroBody": "Heads-up before we start: <strong>bacuri is not a fish</strong>, jambu makes your mouth tingle (in the best way), and real Amazonian açaí does not get drowned in condensed milk over fried fish. Explore our Amazonian routes on the map, open real kitchen photos, and browse the full menu.", "heroCtaMenu": "View Full Menu", "heroCtaDict": "Papa-Chibé Dictionary", "mapTitle": "Map of Amazonian Roots", "mapSub": "Click the pins to explore stories, photos, and dishes from the menu.", "btnBrazil": "Brazil Route", "btnPara": "Pará Zoom", "legPara": "Hubs in Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Flavor route", "stopsLabel": "Stops:", "tourEyebrow": "Traveler's view", "tourTitle": "Tourist Photos Along the Route", "tourHint": "Tap a postcard to focus on the map or open it in Google Maps.", "focusMap": "Focus on map", "modeTourist": "Landmark", "modeDish": "Dish", "zoomPhoto": "Enlarge photo 🔍", "originPara": "Origin in Pará", "ourRest": "Our Restaurant", "funFactTitle": "Papa-Chibé Fun Fact", "highlightsTitle": "Menu highlights", "openMenu": "Open in Menu →", "seeDict": "See \"{term}\" in Dictionary", "seeAmo": "Discover AMÔ Ice Cream", "quick1Top": "7 sections", "quick1Title": "Full Menu", "quick1Desc": "Cocktails, starters, specialties, Amazonian fish, tapiocas, desserts, AMÔ ice cream, and drinks with real prices.", "quick2Top": "14 entries", "quick2Title": "Papa-Chibé Dictionary", "quick2Desc": "Witty explanations so you never accidentally order bacuri thinking it's a fillet of fish.", "quick3Top": "6 real photos", "quick3Title": "Kitchen Gallery", "quick3Desc": "Tacacá, maniçoba, arroz paraense, thick pure açaí, shrimp pastries, and Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "AMÔ Ice Cream", "quick4Desc": "Signature Amazonian flavors with no preservatives — using cassava instead of hydrogenated fat!", "menuEyebrow": "Table set at Raiz Norte", "menuTitle": "Full Menu", "menuSub": "All sections and prices straight from our restaurant menu in Campinas/SP.", "menuSearch": "Search dish, ingredient, or drink...", "menuAll": "All", "viewPhoto": "View photo", "menuEmpty": "No dishes found for \"{q}\". Try clearing the search!", "dictEyebrow": "Simultaneous translation from the North", "dictTitle": "Papa-Chibé Dictionary", "dictSub": "Lighthearted curiosities about the ingredients, fruits, fish, and traditions of Pará.", "dictSearch": "Search entry (e.g. bacuri, jambu)...", "dictAll": "All", "dictCats": {"Todas": "All", "Ingredientes": "Ingredients", "Frutas": "Fruits", "Peixes": "Fish", "Cultura": "Culture"}, "whereTry": "Where to try →", "alreadyHome": "You're already home!", "dictEmpty": "No entries found for \"{q}\".", "galEyebrow": "Straight from our kitchen", "galTitle": "Real Dish Photos", "galSub": "Tap any photo to enlarge it and jump straight to the dish on the menu.", "enlarge": "Enlarge", "amoBadge": "Signature Ice Cream · Chef Josi", "amoTitle": "AMÔ: the Amazon in a scoop (with zero hidden chemicals)", "amoP1": "<strong>AMÔ</strong> is our house-made Amazonian ice cream brand. Crafted from original recipes by <strong>Chef Josi</strong> using whole milk and real fruit or seeds.", "amoP2": "We add no artificial flavorings, stabilizers, brighteners, or preservatives — and we replaced hydrogenated vegetable fat with... <strong>cassava</strong>. Much healthier, right?", "amoChips": ["No preservatives", "No hydrogenated fat", "Cassava emulsifier", "Whole milk"], "amoFlavorsTitle": "AMÔ Flavors", "amoColFlavor": "Flavor", "amoColCup": "Cup", "amoColTub": "Tub", "amoCta": "See Desserts & Açaí on Menu", "acaiCardTitle": "Açaí do Grosso — The Northern Way", "acaiCardBody": "At Raiz Norte we serve <strong>Açaí do Grosso</strong>: pure, thick fruit accompanied by tapioca flour or toasted Bragantina cassava flour. Enjoy it pure from Belém (R$ 38) or blended with banana (R$ 40) — or, for the bold, alongside cured beef or Amazonian fish!", "tastingCardTitle": "\"Discovering Pará\" Tasting Menu", "tastingCardBody": "First time trying Pará cuisine (or chronically indecisive)? Our tasting menu includes <strong>starters + 5 mini portions of traditional dishes + dessert + regional juice</strong>. R$ 250 for 1 person or R$ 420 for 2.", "close": "Close ✕", "modalGoMenu": "View on Menu →", "modalWiki": "View source on Wikimedia Commons ↗", "modalMaps": "Open location in Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture of Pará", "footerRight": "Signature <strong>AMÔ</strong> ice cream by Chef Josi", "paraLabel": "PARÁ", "navJogos": "Games"}, "es": {"dir": "ltr", "langName": "Español", "brandSub": "Gastronomía de Pará · Campinas/SP", "navMapa": "Mapa Interactivo", "navCardapio": "Carta", "navDicionario": "Diccionario Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Helados AMÔ", "menuBtn": "Menú ☰", "heroBadge": "Guía QR para curiosos", "heroTitle": "Del Ver-o-Peso directo a Campinas: toca el mapa y descubre Pará en tu plato.", "heroBody": "Aviso importante antes de empezar: <strong>el bacuri no es un pescado</strong>, el jambu hace hormiguear la boca (¡y eso encanta!) y el açaí auténtico no lleva leche condensada sobre el pescado. Explora las rutas amazónicas en el mapa, mira fotos reales y recorre la carta completa.", "heroCtaMenu": "Ver Carta Completa", "heroCtaDict": "Diccionario Papa-Chibé", "mapTitle": "Mapa de las Raíces Amazónicas", "mapSub": "Haz clic en los pines para abrir historias, fotos y platos de la carta.", "btnBrazil": "Ruta Brasil", "btnPara": "Zoom Pará", "legPara": "Polos en Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Ruta de sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Mirada de viajero", "tourTitle": "Fotos Turísticas de la Ruta", "tourHint": "Toca una postal para enfocar el punto en el mapa o abrirlo en Google Maps.", "focusMap": "Ver en el mapa", "modeTourist": "Turismo", "modeDish": "Plato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origen en Pará", "ourRest": "Nuestro Restaurante", "funFactTitle": "Curiosidad Papa-Chibé", "highlightsTitle": "Destacados de la carta", "openMenu": "Abrir en la Carta →", "seeDict": "Ver \"{term}\" en el Diccionario", "seeAmo": "Conocer Helados AMÔ", "quick1Top": "7 secciones", "quick1Title": "Carta Completa", "quick1Desc": "Cócteles, entradas, especialidades, pescados, tapiocas, postres, AMÔ y bebidas con precios reales.", "quick2Top": "14 términos", "quick2Title": "Diccionario Papa-Chibé", "quick2Desc": "Explicaciones divertidas para no pedir bacuri creyendo que es pescado.", "quick3Top": "6 fotos reales", "quick3Title": "Galería de Cocina", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí espeso, empanadillas y guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Helados AMÔ", "quick4Desc": "Recetas amazónicas de autor sin conservantes — ¡con yuca en lugar de grasa hidrogenada!", "menuEyebrow": "Mesa servida en Raiz Norte", "menuTitle": "Carta Completa", "menuSub": "Todas las secciones y precios tal como en nuestra carta en Campinas/SP.", "menuSearch": "Buscar plato, ingrediente o bebida...", "menuAll": "Todo", "viewPhoto": "Ver foto", "menuEmpty": "No se encontraron platos para \"{q}\". ¡Prueba limpiando la búsqueda!", "dictEyebrow": "Traducción simultánea del Norte", "dictTitle": "Diccionario Papa-Chibé", "dictSub": "Curiosidades con humor sobre ingredientes, frutas, pescados y costumbres de Pará.", "dictSearch": "Buscar término (ej: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Pescados", "Cultura": "Cultura"}, "whereTry": "Dónde probarlo →", "alreadyHome": "¡Ya estás en casa!", "dictEmpty": "No se encontraron términos para \"{q}\".", "galEyebrow": "Directo de nuestra cocina", "galTitle": "Fotos Reales de los Platos", "galSub": "Haz clic en cualquier foto para ampliarla e ir directo al plato en la carta.", "enlarge": "Ampliar", "amoBadge": "Helados de Autor · Chef Josi", "amoTitle": "AMÔ: la Amazonía en copa (sin química oculta)", "amoP1": "<strong>AMÔ</strong> es nuestra marca de helados de sabores amazónicos. Con recetas originales de la <strong>Chef Josi</strong>, elaborados artesanalmente con frutas o semillas y leche entera.", "amoP2": "No añadimos saborizantes, estabilizantes, abrillantadores ni conservantes — y sustituimos la grasa vegetal hidrogenada por... <strong>yuca</strong>. Mucho más saludable, ¿verdad?", "amoChips": ["Sin conservantes", "Sin grasa hidrogenada", "Emulsionante de yuca", "Leche entera"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Copa", "amoColTub": "Tarrina", "amoCta": "Ver Postres y Açaí en la Carta", "acaiCardTitle": "Açaí do Grosso — Como en el Norte", "acaiCardBody": "En Raiz Norte servimos <strong>Açaí do Grosso</strong>: fruta pura y espesa con harina de tapioca o farinha bragantina. Pídelo puro de Belém (R$ 38) o batido con plátano (R$ 40) — ¡o con charque y pescado frito!", "tastingCardTitle": "Menú Degustación \"Conociendo Pará\"", "tastingCardBody": "¿Primera vez en Pará (o indeciso crónico)? Incluye <strong>entradas + 5 miniporciones tradicionales + postre + zumo regional</strong>. R$ 250 para 1 persona o R$ 420 para 2.", "close": "Cerrar ✕", "modalGoMenu": "Ver en la Carta →", "modalWiki": "Ver fuente en Wikimedia Commons ↗", "modalMaps": "Abrir ubicación en Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Carta y Cultura de Pará", "footerRight": "Helados de autor <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ", "navJogos": "Juegos"}, "fr": {"dir": "ltr", "langName": "Français", "brandSub": "Gastronomie du Pará · Campinas/SP", "navMapa": "Carte Interactive", "navCardapio": "Menu", "navDicionario": "Dictionnaire Papa-Chibé", "navGaleria": "Photos", "navAmo": "Glaces AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guide QR pour curieux", "heroTitle": "Du marché Ver-o-Peso à Campinas : cliquez sur la carte et goûtez le Pará.", "heroBody": "Petit avertissement avant de commencer : <strong>le bacuri n'est pas un poisson</strong>, le jambu fait picoter la langue (et c'est délicieux) et le vrai açaí ne se noie pas dans le lait concentré sur du poisson. Explorez la carte, les vraies photos de notre cuisine et tout le menu.", "heroCtaMenu": "Voir le Menu Complet", "heroCtaDict": "Dictionnaire Papa-Chibé", "mapTitle": "Carte des Racines Amazoniennes", "mapSub": "Cliquez sur les repères pour découvrir histoires, photos et plats.", "btnBrazil": "Route Brésil", "btnPara": "Zoom Pará", "legPara": "Pôles du Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Route des saveurs", "stopsLabel": "Étapes :", "tourEyebrow": "Regard de voyageur", "tourTitle": "Photos Touristiques de la Route", "tourHint": "Cliquez sur une carte postale pour centrer la carte ou ouvrir Google Maps.", "focusMap": "Centrer sur la carte", "modeTourist": "Tourisme", "modeDish": "Plat", "zoomPhoto": "Agrandir 🔍", "originPara": "Origine au Pará", "ourRest": "Notre Restaurant", "funFactTitle": "Curiosité Papa-Chibé", "highlightsTitle": "Incontournables au menu", "openMenu": "Ouvrir dans le Menu →", "seeDict": "Voir « {term} » au Dictionnaire", "seeAmo": "Découvrir les Glaces AMÔ", "quick1Top": "7 sections", "quick1Title": "Menu Complet", "quick1Desc": "Apéritifs, entrées, spécialités, poissons, tapiocas, desserts, AMÔ et boissons avec prix réels.", "quick2Top": "14 entrées", "quick2Title": "Dictionnaire Papa-Chibé", "quick2Desc": "Explications amusantes pour ne pas commander du bacuri en pensant que c'est du poisson.", "quick3Top": "6 vraies photos", "quick3Title": "Galerie de Cuisine", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí pur, beignets de crevettes et Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Glaces AMÔ", "quick4Desc": "Recettes amazoniennes sans conservateurs — avec du manioc à la place des graisses hydrogénées !", "menuEyebrow": "À table chez Raiz Norte", "menuTitle": "Menu Complet", "menuSub": "Toutes les rubriques et les prix tels que sur notre carte à Campinas/SP.", "menuSearch": "Rechercher un plat, ingrédient ou boisson...", "menuAll": "Tout", "viewPhoto": "Voir photo", "menuEmpty": "Aucun plat trouvé pour « {q} ». Essayez d'effacer la recherche !", "dictEyebrow": "Traduction simultanée du Nord", "dictTitle": "Dictionnaire Papa-Chibé", "dictSub": "Anecdotes pleines d'humour sur les ingrédients, fruits, poissons et coutumes du Pará.", "dictSearch": "Rechercher (ex : bacuri, jambu)...", "dictAll": "Toutes", "dictCats": {"Todas": "Toutes", "Ingredientes": "Ingrédients", "Frutas": "Fruits", "Peixes": "Poissons", "Cultura": "Culture"}, "whereTry": "Où goûter →", "alreadyHome": "Vous êtes déjà chez vous !", "dictEmpty": "Aucune entrée trouvée pour « {q} ».", "galEyebrow": "Directement de notre cuisine", "galTitle": "Vraies Photos des Plats", "galSub": "Cliquez sur une photo pour l'agrandir et accéder au plat dans le menu.", "enlarge": "Agrandir", "amoBadge": "Glaces Artisanales · Chef Josi", "amoTitle": "AMÔ : l'Amazonie en pot (sans chimie cachée)", "amoP1": "<strong>AMÔ</strong> est notre marque de glaces aux saveurs amazoniennes, créée par la <strong>Chef Josi</strong> avec des fruits ou graines et du lait entier.", "amoP2": "Sans arômes artificiels, stabilisants ni conservateurs — nous avons remplacé la graisse végétale hydrogénée par du... <strong>manioc</strong> !", "amoChips": ["Sans conservateurs", "Sans graisse hydrogénée", "Émulsifiant de manioc", "Lait entier"], "amoFlavorsTitle": "Parfums AMÔ", "amoColFlavor": "Parfum", "amoColCup": "Coupe", "amoColTub": "Pot", "amoCta": "Voir Desserts & Açaí", "acaiCardTitle": "Açaí do Grosso — Comme dans le Nord", "acaiCardBody": "Chez Raiz Norte, notre <strong>Açaí do Grosso</strong> est pur et épais, servi avec de la farine de tapioca ou bragantina. Pur de Belém (R$ 38) ou mixé à la banane (R$ 40) — ou avec du bœuf séché et du poisson frit !", "tastingCardTitle": "Menu Dégustation « Découvrir le Pará »", "tastingCardBody": "Première fois au Pará ? Comprend <strong>entrées + 5 mini-portions traditionnelles + dessert + jus régional</strong>. R$ 250 pour 1 personne ou R$ 420 pour 2.", "close": "Fermer ✕", "modalGoMenu": "Voir dans le Menu →", "modalWiki": "Voir la source sur Wikimedia Commons ↗", "modalMaps": "Ouvrir dans Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture du Pará", "footerRight": "Glaces artisanales <strong>AMÔ</strong> par Chef Josi", "paraLabel": "PARÁ", "navJogos": "Jeux"}, "ar": {"dir": "rtl", "langName": "العربية", "brandSub": "مطبخ بارا الأمازوني · كامبيناس/ساو باولو", "navMapa": "الخريطة التفاعلية", "navCardapio": "قائمة الطعام", "navDicionario": "قاموس بابا-شيبي", "navGaleria": "الصور", "navAmo": "آيس كريم AMÔ", "menuBtn": "القائمة ☰", "heroBadge": "دليل رمز QR للفضوليين", "heroTitle": "من سوق فير-أو-بيزو إلى كامبيناس: اضغط على الخريطة وتذوّق بارا.", "heroBody": "تنبيه لطيف قبل أن نبدأ: <strong>الباكوري ليس سمكاً</strong>، وعشبة الجامبو تجعل الفم ينمّل (وهذا رائع!)، والأسائي الأصلي لا يُغرق بالحليب المكثف فوق السمك. استكشف مسارات الأمازون على الخريطة وشاهد صور مطبخنا الحقيقية.", "heroCtaMenu": "عرض القائمة الكاملة", "heroCtaDict": "قاموس بابا-شيبي", "mapTitle": "خريطة الجذور الأمازونية", "mapSub": "اضغط على الدبابيس لاكتشاف القصص والصور والأطباق.", "btnBrazil": "مسار البرازيل", "btnPara": "تكبير بارا", "legPara": "مراكز في بارا", "legCampinas": "رايز نورتي · كامبيناس", "legRoute": "مسار النكهات", "stopsLabel": "المحطات:", "tourEyebrow": "نظرة مسافر", "tourTitle": "صور سياحية من المسار", "tourHint": "اضغط على أي بطاقة للتركيز على الخريطة أو فتح Google Maps.", "focusMap": "عرض على الخريطة", "modeTourist": "سياحة", "modeDish": "طبق", "zoomPhoto": "تكبير الصورة 🔍", "originPara": "الأصل في بارا", "ourRest": "مطعمنا", "funFactTitle": "معلومة طريفة", "highlightsTitle": "أبرز الأطباق", "openMenu": "فتح في القائمة ←", "seeDict": "عرض «{term}» في القاموس", "seeAmo": "تعرّف على آيس كريم AMÔ", "quick1Top": "7 أقسام", "quick1Title": "القائمة الكاملة", "quick1Desc": "مقبلات، أطباق رئيسية، أسماك الأمازون، تابيوكا، حلويات ومشروبات بالأسعار الحقيقية.", "quick2Top": "14 مصطلحاً", "quick2Title": "قاموس بابا-شيبي", "quick2Desc": "شروحات طريفة حتى لا تطلب فاكهة الباكوري ظناً أنها سمك!", "quick3Top": "6 صور حقيقية", "quick3Title": "معرض المطبخ", "quick3Desc": "تاكاكا، مانيسوبا، أرز بارا، أسائي سميك، فطائر روبيان وتوشاوا.", "quick4Top": "الشيف جوزي", "quick4Title": "آيس كريم AMÔ", "quick4Desc": "نكهات أمازونية طبيعية بدون مواد حافظة وبمادة الكسافا بدلاً من الدهون المهدرجة!", "menuEyebrow": "المائدة جاهزة في رايز نورتي", "menuTitle": "قائمة الطعام الكاملة", "menuSub": "جميع الأقسام والأسعار كما في قائمة مطعمنا في كامبيناس.", "menuSearch": "ابحث عن طبق أو مكوّن أو مشروب...", "menuAll": "الكل", "viewPhoto": "عرض الصورة", "menuEmpty": "لم يتم العثور على أطباق لـ «{q}».", "dictEyebrow": "ترجمة طريفة من الشمال", "dictTitle": "قاموس بابا-شيبي", "dictSub": "حقائق ممتعة عن مكونات وفواكه وأسماك وتقاليد ولاية بارا.", "dictSearch": "ابحث عن مصطلح...", "dictAll": "الكل", "dictCats": {"Todas": "الكل", "Ingredientes": "مكونات", "Frutas": "فواكه", "Peixes": "أسماك", "Cultura": "ثقافة"}, "whereTry": "أين تتذوقه ←", "alreadyHome": "أنت في بيتك بالفعل!", "dictEmpty": "لم يتم العثور على نتائج لـ «{q}».", "galEyebrow": "مباشرة من مطبخنا", "galTitle": "صور الأطباق الحقيقية", "galSub": "اضغط على أي صورة لتكبيرها والانتقال إلى الطبق في القائمة.", "enlarge": "تكبير", "amoBadge": "آيس كريم مبتكر · الشيف جوزي", "amoTitle": "AMÔ: الأمازون في كوب (بدون إضافات صناعية)", "amoP1": "<strong>AMÔ</strong> هي علامتنا للآيس كريم الأمازوني المصنوع يدوياً بوصفات <strong>الشيف جوزي</strong> من الفواكه أو البذور والحليب الكامل.", "amoP2": "لا نضيف منكهات أو مثبتات أو مواد حافظة، واستبدلنا الدهون النباتية المهدرجة بـ <strong>الكسافا (المنيهوت)</strong>.", "amoChips": ["بدون مواد حافظة", "بدون دهون مهدرجة", "مستحلب الكسافا", "حليب كامل"], "amoFlavorsTitle": "نكهات AMÔ", "amoColFlavor": "النكهة", "amoColCup": "كوب", "amoColTub": "علبة", "amoCta": "عرض الحلويات والأسائي", "acaiCardTitle": "أسائي دو غروسو — على طريقة الشمال", "acaiCardBody": "نقدّم <strong>الأسائي الصافي الكثيف</strong> مع دقيق التابيوكا أو دقيق براغانتينا، سادة من بيليم (38 ريال) أو مع الموز (40 ريال).", "tastingCardTitle": "قائمة التذوّق «اكتشف بارا»", "tastingCardBody": "تشمل <strong>مقبلات + 5 حصص صغيرة من الأطباق التقليدية + حلوى + عصير إقليمي</strong>. 250 ريال لشخص أو 420 ريال لشخصين.", "close": "إغلاق ✕", "modalGoMenu": "عرض في القائمة ←", "modalWiki": "المصدر على ويكيميديا كومنز ↗", "modalMaps": "فتح الموقع في Google Maps ↗", "footerLeft": "<strong>رايز نورتي لمطبخ بارا</strong> · كامبيناس/ساو باولو", "footerRight": "آيس كريم <strong>AMÔ</strong> من إبداع الشيف جوزي", "paraLabel": "بارا", "navJogos": "ألعاب"}, "zh": {"dir": "ltr", "langName": "中文", "brandSub": "帕拉州亚马逊风味 · 坎皮纳斯/SP", "navMapa": "互动地图", "navCardapio": "菜单", "navDicionario": "Papa-Chibé 词典", "navGaleria": "美食照片", "navAmo": "AMÔ 冰淇淋", "menuBtn": "菜单 ☰", "heroBadge": "扫码好奇者指南", "heroTitle": "从贝伦 Ver-o-Peso 市场直达坎皮纳斯：点击地图，品味舌尖上的帕拉。", "heroBody": "开吃前的小提醒：<strong>Bacuri（巴库里）不是鱼，而是水果！</strong>Jambu 会让嘴巴微微发麻（超级过瘾），正宗的亚马逊阿萨伊也不会浇炼乳配炸鱼。点击地图探索亚马逊风味路线、实拍美食与完整菜单。", "heroCtaMenu": "查看完整菜单", "heroCtaDict": "Papa-Chibé 词典", "mapTitle": "亚马逊根源美食地图", "mapSub": "点击地图图钉，查看当地故事、实拍照片与对应菜品。", "btnBrazil": "巴西路线", "btnPara": "聚焦帕拉州", "legPara": "帕拉州产地", "legCampinas": "Raiz Norte · 坎皮纳斯", "legRoute": "风味路线", "stopsLabel": "站点：", "tourEyebrow": "旅行者视角", "tourTitle": "沿途旅游风光照片", "tourHint": "点击明信片在地图中定位，或在 Google Maps 中打开。", "focusMap": "在地图上查看", "modeTourist": "风光", "modeDish": "菜品", "zoomPhoto": "查看大图 🔍", "originPara": "源自帕拉州", "ourRest": "本店位置", "funFactTitle": "Papa-Chibé 趣味冷知识", "highlightsTitle": "菜单精选", "openMenu": "前往菜单 →", "seeDict": "在词典中查看「{term}」", "seeAmo": "了解 AMÔ 冰淇淋", "quick1Top": "7大分类", "quick1Title": "完整菜单", "quick1Desc": "鸡尾酒、前菜、特色主菜、亚马逊河鱼、木薯饼、甜品与饮品实价。", "quick2Top": "14个词条", "quick2Title": "Papa-Chibé 词典", "quick2Desc": "幽默有趣的食材科普，再也不会把巴库里水果误点成鱼排。", "quick3Top": "6张实拍", "quick3Title": "厨房美食相册", "quick3Desc": "塔卡卡、马尼索巴、帕拉虾仁饭、原浆阿萨伊、炸虾饺与 Tuchaua 瓜拉纳。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ 冰淇淋", "quick4Desc": "无防腐剂手工亚马逊风味冰淇淋——用木薯替代氢化植物油！", "menuEyebrow": "Raiz Norte 餐桌", "menuTitle": "完整菜单", "menuSub": "完整保留坎皮纳斯本店的菜品分类与价格（巴西雷亚尔 R$）。", "menuSearch": "搜索菜品、食材或饮品...", "menuAll": "全部", "viewPhoto": "看实拍", "menuEmpty": "未找到包含「{q}」的菜品，请试试清空搜索。", "dictEyebrow": "来自巴西北部的趣味翻译", "dictTitle": "Papa-Chibé 词典", "dictSub": "幽默解读帕拉州的特色食材、热带水果、河鱼与饮食文化。", "dictSearch": "搜索词条（如 bacuri, jambu）...", "dictAll": "全部", "dictCats": {"Todas": "全部", "Ingredientes": "食材", "Frutas": "水果", "Peixes": "河鱼", "Cultura": "文化"}, "whereTry": "去哪品尝 →", "alreadyHome": "你已经到家啦！", "dictEmpty": "未找到与「{q}」相关的词条。", "galEyebrow": "厨房直拍", "galTitle": "菜品实拍照片", "galSub": "点击任意照片查看大图，并一键跳转到对应菜品。", "enlarge": "放大", "amoBadge": "手工原创冰淇淋 · Chef Josi", "amoTitle": "AMÔ：装进杯里的亚马逊（零隐藏添加剂）", "amoP1": "<strong>AMÔ</strong> 是我们的亚马逊风味手工冰淇淋品牌，由 <strong>Chef Josi</strong> 原创研发，采用天然水果/种子与全脂牛奶制作。", "amoP2": "零香精、零稳定剂、零防腐剂，并用<strong>木薯</strong>替代氢化植物油作为乳化剂，更健康美味。", "amoChips": ["无防腐剂", "无氢化植物油", "木薯乳化剂", "全脂牛奶"], "amoFlavorsTitle": "AMÔ 口味", "amoColFlavor": "口味", "amoColCup": "杯装", "amoColTub": "盒装", "amoCta": "查看甜品与阿萨伊", "acaiCardTitle": "Açaí do Grosso — 帕拉正宗吃法", "acaiCardBody": "我们提供纯正浓稠的 <strong>Açaí do Grosso</strong>，配木薯粉或布拉干萨木薯脆粉。可选贝伦纯原浆（R$ 38）或香蕉奶昔版（R$ 40），也能豪气搭配咸牛肉或炸鱼！", "tastingCardTitle": "「探索帕拉」品鉴套餐", "tastingCardBody": "包含<strong>前菜 + 5道传统小份招牌菜 + 甜品 + 区域果汁</strong>。单人 R$ 250，双人 R$ 420。", "close": "关闭 ✕", "modalGoMenu": "前往菜单 →", "modalWiki": "查看维基共享资源来源 ↗", "modalMaps": "在 Google Maps 中打开 ↗", "footerLeft": "<strong>Raiz Norte 帕拉风味餐厅</strong> · 坎皮纳斯/SP", "footerRight": "Chef Josi 原创 <strong>AMÔ</strong> 冰淇淋", "paraLabel": "帕拉州", "navJogos": "互动游戏"}, "ja": {"dir": "ltr", "langName": "日本語", "brandSub": "パラー州アマゾン料理 · カンピーナス/SP", "navMapa": "インタラクティブ地図", "navCardapio": "メニュー", "navDicionario": "パパ・シベ辞典", "navGaleria": "写真", "navAmo": "AMÔ アイス", "menuBtn": "メニュー ☰", "heroBadge": "QRコード好奇心ガイド", "heroTitle": "ヴェロ・ペーゾ市場からカンピーナスへ。地図をタップしてパラーの味を発見しよう。", "heroBody": "まずは大事な注意事項：<strong>バクリ（bacuri）は魚ではなくフルーツです！</strong>ジャンブーは口がしびれる不思議なハーブ（でも最高にクセになります）。本場のアサイーは魚にかけて練乳は入れません。地図や実物写真、フルメニューをお楽しみください。", "heroCtaMenu": "全メニューを見る", "heroCtaDict": "パパ・シベ辞典", "mapTitle": "アマゾンのルーツ地図", "mapSub": "ピンをクリックして、ストーリー・写真・メニューをチェック。", "btnBrazil": "ブラジル全体", "btnPara": "パラー州拡大", "legPara": "パラー州の産地", "legCampinas": "Raiz Norte · カンピーナス", "legRoute": "味のルート", "stopsLabel": "スポット：", "tourEyebrow": "旅人の視点", "tourTitle": "ルートの観光写真", "tourHint": "カードをクリックすると地図にフォーカス、または Google Maps で開けます。", "focusMap": "地図で表示", "modeTourist": "観光地", "modeDish": "料理", "zoomPhoto": "拡大表示 🔍", "originPara": "パラー州の産地", "ourRest": "当店（カンピーナス）", "funFactTitle": "パパ・シベ豆知識", "highlightsTitle": "おすすめメニュー", "openMenu": "メニューで見る →", "seeDict": "辞典で「{term}」を見る", "seeAmo": "AMÔ アイスを見る", "quick1Top": "7カテゴリー", "quick1Title": "フルメニュー", "quick1Desc": "カクテル、前菜、名物料理、川魚、タピオカ、デザート、飲み物の実価格。", "quick2Top": "14項目", "quick2Title": "パパ・シベ辞典", "quick2Desc": "バクリを魚だと思って注文しないためのユーモア解説。", "quick3Top": "実写6枚", "quick3Title": "料理ギャラリー", "quick3Desc": "タカカ、マニソバ、パラー風ライス、濃厚アサイー、海老パイ、トゥシャウア。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ アイス", "quick4Desc": "保存料不使用、水素添加油脂の代わりにキャッサバを使ったアマゾン発ジェラート！", "menuEyebrow": "Raiz Norte の食卓", "menuTitle": "フルメニュー", "menuSub": "カンピーナス本店のカテゴリーと価格（R$）をそのまま収録。", "menuSearch": "料理・食材・飲み物を検索...", "menuAll": "すべて", "viewPhoto": "写真を見る", "menuEmpty": "「{q}」に一致する料理が見つかりません。", "dictEyebrow": "ブラジル北部からの楽しい解説", "dictTitle": "パパ・シベ辞典", "dictSub": "パラー州の食材・果物・魚・文化をユーモアたっぷりに紹介。", "dictSearch": "用語を検索（例：bacuri, jambu）...", "dictAll": "すべて", "dictCats": {"Todas": "すべて", "Ingredientes": "食材", "Frutas": "フルーツ", "Peixes": "川魚", "Cultura": "文化"}, "whereTry": "どこで味わう →", "alreadyHome": "ここがホームです！", "dictEmpty": "「{q}」の項目が見つかりません。", "galEyebrow": "キッチン直送", "galTitle": "料理の実物写真", "galSub": "写真をクリックして拡大し、メニューの該当料理へ移動できます。", "enlarge": "拡大", "amoBadge": "オリジナルアイス · Chef Josi", "amoTitle": "AMÔ：アマゾンをそのままカップに（添加物ゼロ）", "amoP1": "<strong>AMÔ</strong> は <strong>Chef Josi</strong> によるアマゾン風味の手作りアイスクリーム。本物のフルーツ・種と全乳だけを使用しています。", "amoP2": "香料・安定剤・保存料は一切不使用。水素添加植物油の代わりに<strong>キャッサバ（マンディオカ）</strong>を乳化剤に使っています。", "amoChips": ["保存料不使用", "水素添加油脂ゼロ", "キャッサバ乳化剤", "全乳使用"], "amoFlavorsTitle": "AMÔ フレーバー", "amoColFlavor": "フレーバー", "amoColCup": "カップ", "amoColTub": "ポット", "amoCta": "デザート＆アサイーを見る", "acaiCardTitle": "アサイー・ド・グロッソ（北部の本場流）", "acaiCardBody": "濃厚でピュアな <strong>Açaí do Grosso</strong> をタピオカ粉やブラガンチーナ粉とともに。ベレン純アサイー（R$ 38）やバナナ入り（R$ 40）、塩漬け肉や揚げ魚との組み合わせも名物です。", "tastingCardTitle": "テイスティング「パラーを知る」", "tastingCardBody": "<strong>前菜＋伝統料理5種のミニポーション＋デザート＋地域ジュース</strong>のセット。1名様 R$ 250 / 2名様 R$ 420。", "close": "閉じる ✕", "modalGoMenu": "メニューで見る →", "modalWiki": "Wikimedia Commons で出典を見る ↗", "modalMaps": "Google Maps で場所を開く ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · カンピーナス/SP", "footerRight": "Chef Josi による <strong>AMÔ</strong> アイス", "paraLabel": "パラー州", "navJogos": "ゲーム"}, "hi": {"dir": "ltr", "langName": "हिन्दी", "brandSub": "पारा (अमेज़न) व्यंजन · कैम्पिनास/SP", "navMapa": "इंटरैक्टिव मैप", "navCardapio": "मेनू", "navDicionario": "पापा-शिबे शब्दकोश", "navGaleria": "फ़ोटो", "navAmo": "AMÔ आइसक्रीम", "menuBtn": "मेनू ☰", "heroBadge": "क्यूआर कोड जिज्ञासु गाइड", "heroTitle": "वेरो-ओ-पेसो बाज़ार से सीधे कैम्पिनास तक: मैप पर टैप करें और पारा का स्वाद जानें।", "heroBody": "शुरू करने से पहले ज़रूरी बात: <strong>बकुरी (Bacuri) मछली नहीं, एक फल है!</strong> जाम्बू (Jambu) से जीभ में मज़ेदार झनझनाहट होती है और असली असाई मछली पर कंडेंस्ड मिल्क के बिना परोसा जाता है। मैप, असली फ़ोटो और पूरा मेनू देखें।", "heroCtaMenu": "पूरा मेनू देखें", "heroCtaDict": "पापा-शिबे शब्दकोश", "mapTitle": "अमेज़न जड़ों का मैप", "mapSub": "कहानियाँ, फ़ोटो और मेनू के व्यंजन देखने के लिए पिन पर क्लिक करें।", "btnBrazil": "ब्राज़ील रूट", "btnPara": "पारा ज़ूम", "legPara": "पारा के केंद्र", "legCampinas": "Raiz Norte · कैम्पिनास", "legRoute": "स्वाद का सफ़र", "stopsLabel": "पड़ाव:", "tourEyebrow": "यात्री की नज़र से", "tourTitle": "रास्ते की पर्यटन फ़ोटो", "tourHint": "मैप पर फ़ोकस करने या Google Maps में खोलने के लिए किसी भी कार्ड पर क्लिक करें।", "focusMap": "मैप पर देखें", "modeTourist": "पर्यटन", "modeDish": "व्यंजन", "zoomPhoto": "फ़ोटो बड़ा करें 🔍", "originPara": "पारा का मूल स्थान", "ourRest": "हमारा रेस्तराँ", "funFactTitle": "मज़ेदार तथ्य", "highlightsTitle": "मेनू की ख़ास बातें", "openMenu": "मेनू में देखें →", "seeDict": "शब्दकोश में \"{term}\" देखें", "seeAmo": "AMÔ आइसक्रीम जानें", "quick1Top": "7 श्रेणियाँ", "quick1Title": "पूरा मेनू", "quick1Desc": "पेय, स्टार्टर, मुख्य व्यंजन, अमेज़न मछलियाँ, टैपिओका, मिठाइयाँ और असली दाम।", "quick2Top": "14 शब्द", "quick2Title": "पापा-शिबे शब्दकोश", "quick2Desc": "मज़ेदार व्याख्या ताकि आप बकुरी फल को मछली समझकर ऑर्डर न करें।", "quick3Top": "6 असली फ़ोटो", "quick3Title": "रसोई गैलरी", "quick3Desc": "ताकाका, मानीसोबा, पारा चावल, गाढ़ा असाई, झींगा पेस्ट्री और तुशाउआ।", "quick4Top": "Chef Josi", "quick4Title": "AMÔ आइसक्रीम", "quick4Desc": "बिना प्रिज़र्वेटिव, हाइड्रोजनेटेड फ़ैट की जगह कसावा से बनी अमेज़न आइसक्रीम!", "menuEyebrow": "Raiz Norte की मेज़ पर", "menuTitle": "पूरा मेनू", "menuSub": "कैम्पिनास रेस्तराँ के असली दाम (R$) और सभी श्रेणियाँ।", "menuSearch": "व्यंजन, सामग्री या पेय खोजें...", "menuAll": "सभी", "viewPhoto": "फ़ोटो देखें", "menuEmpty": "\"{q}\" के लिए कोई व्यंजन नहीं मिला।", "dictEyebrow": "उत्तर ब्राज़ील की मज़ेदार व्याख्या", "dictTitle": "पापा-शिबे शब्दकोश", "dictSub": "पारा की सामग्री, फलों, मछलियों और परंपराओं की दिलचस्प बातें।", "dictSearch": "शब्द खोजें (जैसे bacuri, jambu)...", "dictAll": "सभी", "dictCats": {"Todas": "सभी", "Ingredientes": "सामग्री", "Frutas": "फल", "Peixes": "मछली", "Cultura": "संस्कृति"}, "whereTry": "कहाँ चखें →", "alreadyHome": "आप पहले से घर पर हैं!", "dictEmpty": "\"{q}\" के लिए कोई परिणाम नहीं मिला।", "galEyebrow": "सीधे हमारी रसोई से", "galTitle": "व्यंजनों की असली फ़ोटो", "galSub": "बड़ा करने और मेनू पर जाने के लिए किसी भी फ़ोटो पर क्लिक करें।", "enlarge": "बड़ा करें", "amoBadge": "हस्तनिर्मित आइसक्रीम · Chef Josi", "amoTitle": "AMÔ: कप में अमेज़न (बिना छिपे केमिकल)", "amoP1": "<strong>AMÔ</strong> हमारी हस्तनिर्मित अमेज़न आइसक्रीम है, जिसे <strong>Chef Josi</strong> ने असली फलों/बीजों और फुल-क्रीम दूध से तैयार किया है।", "amoP2": "इसमें कोई कृत्रिम स्वाद या प्रिज़र्वेटिव नहीं है — और हमने हाइड्रोजनेटेड वसा की जगह <strong>कसावा</strong> का उपयोग किया है।", "amoChips": ["बिना प्रिज़र्वेटिव", "बिना हाइड्रोजनेटेड वसा", "कसावा इमल्सीफायर", "फुल-क्रीम दूध"], "amoFlavorsTitle": "AMÔ स्वाद", "amoColFlavor": "स्वाद", "amoColCup": "कप", "amoColTub": "पॉट", "amoCta": "मेनू में मिठाइयाँ और असाई देखें", "acaiCardTitle": "Açaí do Grosso — उत्तरी अंदाज़", "acaiCardBody": "हम शुद्ध, गाढ़ा <strong>असाई</strong> टैपिओका या ब्रागंतिना आटे के साथ परोसते हैं — शुद्ध बेलेम (R$ 38) या केले के साथ (R$ 40)।", "tastingCardTitle": "\"पारा को जानें\" टेस्टिंग मेनू", "tastingCardBody": "<strong>स्टार्टर + 5 पारंपरिक छोटे व्यंजन + मिठाई + क्षेत्रीय जूस</strong>। 1 व्यक्ति R$ 250 या 2 व्यक्ति R$ 420।", "close": "बंद करें ✕", "modalGoMenu": "मेनू में देखें →", "modalWiki": "Wikimedia Commons पर स्रोत देखें ↗", "modalMaps": "Google Maps में खोलें ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · कैम्पिनास/SP", "footerRight": "Chef Josi द्वारा <strong>AMÔ</strong> आइसक्रीम", "paraLabel": "पारा", "navJogos": "खेल"}};
     const I18N_STOPS = {"en": {"belem": {"subtitle": "Ver-o-Peso · Capital of Tucupi", "description": "Gateway to Pará's cuisine, where vibrant markets gather Amazonian herbs, flours, dried shrimp, gourds, and pure thick açaí.", "funFact": "In Belém, sipping piping-hot tacacá in the late afternoon (even in 32 °C heat!) is pure heritage. Yellow tucupi with fresh jambu is the secret.", "tourTitle": "Ver-o-Peso Market · Belém", "tourCaption": "Architectural icon on Guajará Bay, heart of Amazonian herbs, fish, pure açaí, and tacacá."}, "marajo": {"subtitle": "Fresh waters, mangroves & coconut milk", "description": "The world's largest fluvial island inspires our fish and crab dishes simmered in coconut milk with garden herbs and plantains.", "funFact": "Why is the crab called 'Toc Toc'? Because you tap its shell to reach the sweet meat inside! Table manners optional; joy mandatory.", "tourTitle": "Barra Velha Beach · Soure (Marajó)", "tourCaption": "Magical meeting of mangroves, soft sand, and Amazonian breeze on Marajó Island."}, "braganca": {"subtitle": "Home of Bragantina Flour", "description": "From northeastern Pará comes the artisan toasted cassava flour that turns savory açaí and baião de dois into pure crunch.", "funFact": "Bragantina flour is so beloved in Pará it practically has its own fan club. Golden, crisp, and perfect with cured beef and açaí.", "tourTitle": "São Benedito Church · Bragança", "tourCaption": "Historic heart of Bragança, homeland of famous Bragantina flour and Marujada culture."}, "abaetetuba": {"subtitle": "Jambu Cachaça & Forest Fruits", "description": "The Lower Tocantins inspires our aromatic cocktails: gin with cupuaçu, bacuri or taperebá with cumaru, plus Amazonian caipirinhas.", "funFact": "Abaetetuba is famed for craft cachaça. Infuse it with jambu and you get a gentle electric tingle and an instant smile.", "tourTitle": "Abaetetuba Waterfront · Lower Tocantins", "tourCaption": "Riverfront life among boats and waterways, known for forest fruits and craft cachaça."}, "santarem": {"subtitle": "Meeting of Rivers & Giant Fish", "description": "Between the Tapajós and the Amazon swim the legendary river fish featured with thick açaí or plantain purée on our menu.", "funFact": "Pirarucu is called the 'cod of the Amazon' and can exceed 2 meters. We slow-cook our loin twice so it stays tender inside and golden outside.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Crystal-clear Tapajós waters, white sand beaches, and home to giant Amazonian river fish."}, "campinas": {"subtitle": "Raiz Norte Amazonian Kitchen", "description": "Our Campinas house brings all five Pará regions to one table: classic Northern recipes, real photos, and Chef Josi's AMÔ ice cream.", "funFact": "We brought the authentic flavors of Pará straight to Campinas — and crafted Amazonian ice cream using cassava instead of hydrogenated fat!", "tourTitle": "Metropolitan Cathedral · Campinas/SP", "tourCaption": "Landmark of the city that welcomes Raiz Norte and signature AMÔ ice creams."}}, "es": {"belem": {"subtitle": "Ver-o-Peso · Capital del Tucupi", "description": "Puerta de entrada a la cocina de Pará, con mercados llenos de hierbas, harinas, camarones secos y el auténtico açaí espeso.", "funFact": "En Belém, tomar tacacá caliente por la tarde (¡incluso con 32 °C!) es patrimonio afectivo. El secreto es el tucupi amarillo con jambu fresco.", "tourTitle": "Mercado Ver-o-Peso · Belém", "tourCaption": "Ícono arquitectónico frente a la bahía de Guajará, corazón de hierbas, pescados, açaí y tacacá."}, "marajo": {"subtitle": "Aguas dulces, manglares y leche de coco", "description": "La mayor isla fluviomarina del mundo inspira nuestros pescados y cangrejos en leche de coco con plátano macho.", "funFact": "¿Por qué el cangrejo se llama 'Toc Toc'? Porque hay que golpear el caparazón para sacar la carne. ¡Alegría obligatoria!", "tourTitle": "Playa de Barra Velha · Soure (Marajó)", "tourCaption": "Encuentro mágico de manglares, arena clara y brisa amazónica en la isla de Marajó."}, "braganca": {"subtitle": "Tierra de la Farinha Bragantina", "description": "Del nordeste de Pará llega la harina de yuca artesanal que da el toque crujiente al charque con açaí y a la maniçoba.", "funFact": "La harina bragantina es tan famosa en Pará que tiene casi club de fans. Dorada, crujiente e irresistible.", "tourTitle": "Iglesia de São Benedito · Bragança", "tourCaption": "Centro histórico de Bragança, tierra de la famosa harina bragantina y la cultura marujada."}, "abaetetuba": {"subtitle": "Cachaça de Jambu y Frutas", "description": "El Bajo Tocantins inspira nuestros cócteles aromáticos: ginebra con cupuaçu, bacuri o taperebá con cumaru.", "funFact": "Abaetetuba es célebre por su cachaça artesanal. Mézclala con jambu y brinda con un divertido hormigueo.", "tourTitle": "Costanera de Abaetetuba", "tourCaption": "Paisaje ribereño entre barcos y ríos, famoso por sus frutas y su cachaça artesanal."}, "santarem": {"subtitle": "Encuentro de Ríos y Peces Gigantes", "description": "Entre el Tapajós y el Amazonas nacen los grandes peces de río que servimos con açaí espeso o puré de plátano.", "funFact": "El pirarucu es el 'bacalao del Amazonas' y supera los 2 metros. Lo preparamos en doble cocción.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Aguas cristalinas del río Tapajós y playas de arena blanca en plena Amazonía."}, "campinas": {"subtitle": "Raiz Norte Gastronomía de Pará", "description": "Nuestra casa en Campinas reúne todo Pará en una sola mesa: platos fieles al Norte y helados artesanales AMÔ.", "funFact": "¡Trajimos los sabores de Pará a Campinas y creamos helados amazónicos con yuca en lugar de grasa hidrogenada!", "tourTitle": "Catedral Metropolitana · Campinas/SP", "tourCaption": "Postal emblemática de la ciudad que acoge a Raiz Norte y los helados AMÔ."}}, "fr": {"belem": {"subtitle": "Ver-o-Peso · Capitale du Tucupi", "description": "Porte d'entrée de la cuisine du Pará : marchés aux herbes, farines, crevettes séchées et pur açaí épais.", "funFact": "À Belém, boire un tacacá brûlant l'après-midi (même par 32 °C !) est une tradition sacrée.", "tourTitle": "Marché Ver-o-Peso · Belém", "tourCaption": "Icône architecturale au bord de la baie de Guajará, cœur des épices, poissons et açaí."}, "marajo": {"subtitle": "Eaux douces, mangroves & lait de coco", "description": "La plus grande île fluvio-marine du monde inspire nos poissons et crabes au lait de coco.", "funFact": "Pourquoi le crabe s'appelle « Toc Toc » ? Parce qu'on frappe sa carapace pour atteindre la chair !", "tourTitle": "Plage de Barra Velha · Soure (Marajó)", "tourCaption": "Rencontre magique de mangroves, sable fin et brise amazonienne à Marajó."}, "braganca": {"subtitle": "Terre de la Farine Bragantina", "description": "Du nord-est du Pará vient la farine de manioc toastée qui sublime l'açaí salé et le baião de dois.", "funFact": "La farine bragantina est si célèbre au Pará qu'elle a presque son propre fan-club !", "tourTitle": "Église São Benedito · Bragança", "tourCaption": "Cœur historique de Bragança, patrie de la farine bragantina et de la Marujada."}, "abaetetuba": {"subtitle": "Cachaça de Jambu & Fruits", "description": "Le Bas-Tocantins inspire nos cocktails : gin au cupuaçu, bacuri ou taperebá au cumaru.", "funFact": "Abaetetuba est connue pour sa cachaça artisanale — avec du jambu, le toast fait sourire et picoter !", "tourTitle": "Quais d'Abaetetuba", "tourCaption": "Paysage fluvial entre barques, fruits amazoniens et cachaça artisanale."}, "santarem": {"subtitle": "Confluent & Poissons Géants", "description": "Entre le Tapajós et l'Amazone nagent les poissons nobles servis avec açaí ou purée de banane plantain.", "funFact": "Le pirarucu, « morue d'Amazonie », dépasse 2 mètres. Chez nous, il est cuit en deux temps.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Eaux cristallines du Tapajós et plages de sable blanc au cœur de l'Amazonie."}, "campinas": {"subtitle": "Raiz Norte Gastronomie du Pará", "description": "Notre restaurant à Campinas réunit toutes ces régions : recettes authentiques et glaces AMÔ.", "funFact": "Nos glaces amazoniennes utilisent du manioc à la place des graisses hydrogénées !", "tourTitle": "Cathédrale Métropolitaine · Campinas/SP", "tourCaption": "Emblème de la ville qui accueille Raiz Norte et les glaces AMÔ."}}, "ar": {"belem": {"subtitle": "فير-أو-بيزو · عاصمة التوكوبي", "description": "بوابة مطبخ بارا حيث الأسواق الغنية بالأعشاب والدقيق والروبيان المجفف والأسائي الأصلي.", "funFact": "في بيليم، شرب التاكاكا الساخن عصراً حتى في حرارة 32 درجة هو تقليد شعبي محبوب!", "tourTitle": "سوق فير-أو-بيزو · بيليم", "tourCaption": "معلم معماري على خليج غواجارا وقلب التوابل والأسماك والأسائي."}, "marajo": {"subtitle": "مياه عذبة وحليب جوز الهند", "description": "أكبر جزيرة نهرية-بحرية في العالم تلهم أطباق السمك والسلطعون بحليب جوز الهند.", "funFact": "يُسمى السلطعون «توك توك» بسبب صوت الطرق على صدفته للوصول إلى اللحم!", "tourTitle": "شاطئ بارا فيليا · ماراخو", "tourCaption": "التقاء ساحر بين أشجار المانغروف والرمال الناعمة ونسيم الأمازون."}, "braganca": {"subtitle": "موطن دقيق براغانتينا", "description": "من شمال شرق بارا يأتي دقيق الكسافا المحمص الذي يمنح القرمشة للأسائي المالح.", "funFact": "دقيق براغانتينا شهير جداً في بارا ورفيق دائم للحم المجفف مع الأسائي.", "tourTitle": "كنيسة ساو بينيديتو · براغانسا", "tourCaption": "المركز التاريخي لموطن دقيق براغانتينا الشهير."}, "abaetetuba": {"subtitle": "كاشاسا الجامبو والفواكه الاستوائية", "description": "منطقة توكانتينس السفلى تلهم مشروباتنا العطرية بفاكهة الكوبواسو والباكوري والكومارو.", "funFact": "تمزج الكاشاسا الحرفية مع الجامبو لإحساس منعش وخفيف في الفم.", "tourTitle": "واجهة أبائيتيتوبا النهرية", "tourCaption": "مشهد نهري جميل بين القوارب وفواكه الغابة."}, "santarem": {"subtitle": "ملتقى الأنهار والأسماك العملاقة", "description": "بين نهري تاباجوس والأمازون تأتي أسماكنا النهرية المميزة مع الأسائي أو مهروس الموز.", "funFact": "تُلقّب سمكة البيراروكو بـ «قدّ الأمازون» وقد يتجاوز طولها مترين!", "tourTitle": "ألتير دو تشاو · سانتاريم", "tourCaption": "مياه تاباجوس الصافية وشواطئ الرمال البيضاء."}, "campinas": {"subtitle": "مطعم رايز نورتي", "description": "يجمع مطعمنا في كامبيناس جميع مناطق بارا على مائدة واحدة مع آيس كريم AMÔ.", "funFact": "صنعنا آيس كريم أمازونياً طبيعياً باستخدام الكسافا بدلاً من الدهون المهدرجة!", "tourTitle": "كاتدرائية كامبيناس", "tourCaption": "معلم المدينة التي تحتضن مطعم رايز نورتي وآيس كريم AMÔ."}}, "zh": {"belem": {"subtitle": "Ver-o-Peso 市场 · 图库皮之都", "description": "帕拉美食门户，汇集亚马逊香草、木薯粉、干虾仁与浓稠原浆阿萨伊。", "funFact": "在贝伦，即使 32 °C 酷暑，下午喝一碗热腾腾的塔卡卡也是灵魂仪式！", "tourTitle": "Ver-o-Peso 市场 · 贝伦", "tourCaption": "瓜雅拉湾边的建筑地标，帕拉香料、鲜鱼、阿萨伊与塔卡卡的核心。"}, "marajo": {"subtitle": "淡水红树林与椰奶风味", "description": "世界最大河海岛屿启发了我们的椰奶炖鱼与椰奶螃蟹。", "funFact": "为什么叫「Toc Toc」螃蟹？因为吃肉前要先敲开蟹壳！", "tourTitle": "Barra Velha 海滩 · 马拉若岛", "tourCaption": "红树林、细白沙滩与亚马逊微风交织的绝美海岸。"}, "braganca": {"subtitle": "布拉干萨木薯粉之乡", "description": "手工烘焙的脆香木薯粉，是咸味阿萨伊与马尼索巴的灵魂搭档。", "funFact": "布拉干萨木薯粉在帕拉名气大到几乎拥有自己的粉丝团。", "tourTitle": "圣本笃教堂 · 布拉干萨", "tourCaption": "以著名木薯粉与 Marujada 文化闻名的历史古城。"}, "abaetetuba": {"subtitle": "Jambu 甘蔗酒与森林鲜果", "description": "启发了本店古朴阿苏、巴库里、塔佩雷巴配零陵香豆的特调鸡尾酒。", "funFact": "手工卡莎萨浸泡 Jambu 后，小酌一口舌尖微微发麻，瞬间笑出声。", "tourTitle": "阿巴埃特图巴河岸", "tourCaption": "船只往来的河畔风光，盛产热带鲜果与手工卡莎萨。"}, "santarem": {"subtitle": "两江交汇与巨型河鱼", "description": "塔帕若斯河与亚马逊河孕育了本店招牌的巨骨舌鱼、大鲶鱼与坦巴基鱼。", "funFact": "巨骨舌鱼被称为「亚马逊鳕鱼」，体长可超 2 米，本店采用双段慢烹。", "tourTitle": "Alter do Chão · 圣塔伦", "tourCaption": "清澈的塔帕若斯河水与白沙滩，亚马逊河鱼的摇篮。"}, "campinas": {"subtitle": "Raiz Norte 帕拉风味餐厅", "description": "把帕拉五大产区的经典味道汇集到坎皮纳斯餐桌，并带来 AMÔ 冰淇淋。", "funFact": "我们用木薯替代氢化植物油，打造出更健康的亚马逊风味冰淇淋！", "tourTitle": "坎皮纳斯大教堂", "tourCaption": "这座城市迎来了 Raiz Norte 餐厅与原创 AMÔ 冰淇淋。"}}, "ja": {"belem": {"subtitle": "ヴェロ・ペーゾ市場 · トゥクピの都", "description": "ハーブ、粉類、干し海老、濃厚アサイーが集まるパラー料理の玄関口。", "funFact": "ベレンでは32℃の暑さでも午後に熱々のタカカを飲むのが伝統です！", "tourTitle": "ヴェロ・ペーゾ市場 · ベレン", "tourCaption": "グアジャラ湾の象徴的な市場。香草・魚・アサイー・タカカの中心地。"}, "marajo": {"subtitle": "マングローブとココナッツミルク", "description": "世界最大の河川島がココナッツミルク煮の魚やカニ料理の源泉。", "funFact": "「トクトク蟹」の名は殻をトントン叩いて身を食べる音から！", "tourTitle": "バーハ・ヴェーリャ海岸 · マラジョ島", "tourCaption": "マングローブと白い砂浜、アマゾンの風が出会う島。"}, "braganca": {"subtitle": "ブラガンチーナ粉の故郷", "description": "香ばしい手作りキャッサバ粉が、塩味のアサイーやマニソバを引き立てます。", "funFact": "ブラガンチーナ粉はパラー州でファンクラブがあるほどの人気。", "tourTitle": "サン・ベネジット教会 · ブラガンサ", "tourCaption": "有名なキャッサバ粉と伝統文化マルジャーダの歴史ある街。"}, "abaetetuba": {"subtitle": "ジャンブー・カシャッサと果実", "description": "クプアス、バクリ、タペレバ＆クマルなど個性派カクテルの着想源。", "funFact": "クラフト・カシャッサにジャンブーを浸けると、ピリッと楽しい一杯に。", "tourTitle": "アバエテトゥバ川岸", "tourCaption": "小舟が行き交う水辺の風景と豊かな果実の産地。"}, "santarem": {"subtitle": "大河の合流点と巨大川魚", "description": "タパジョス川とアマゾン川の恵み、ピラルクやフィリョテをお届け。", "funFact": "「アマゾンのタラ」ピラルクは2m超。当店では二度火入れでふっくら。", "tourTitle": "アルテル・ド・シャオン · サンタレン", "tourCaption": "透き通るタパジョス川と白い砂浜が広がる絶景地。"}, "campinas": {"subtitle": "Raiz Norte パラー料理", "description": "パラー州各地の名物を一堂に集め、AMÔアイスも楽しめるカンピーナス本店。", "funFact": "水素添加油脂の代わりにキャッサバを使ったヘルシーなアマゾンアイス！", "tourTitle": "カンピーナス大聖堂", "tourCaption": "Raiz Norte と AMÔ アイスを迎えた街のランドマーク。"}}, "hi": {"belem": {"subtitle": "वेरो-ओ-पेसो · टुकुपी की राजधानी", "description": "पारा व्यंजनों का प्रवेश द्वार जहाँ जड़ी-बूटियाँ, आटा, सूखे झींगे और असली गाढ़ा असाई मिलता है।", "funFact": "बेलेम में 32°C गर्मी में भी शाम को गर्म ताकाका पीना दिल से जुड़ी परंपरा है।", "tourTitle": "वेरो-ओ-पेसो बाज़ार · बेलेम", "tourCaption": "गुआजारा खाड़ी किनारे स्थित ऐतिहासिक बाज़ार और अमेज़न स्वादों का केंद्र।"}, "marajo": {"subtitle": "मैंग्रोव और नारियल दूध", "description": "दुनिया का सबसे बड़ा नदी-समुद्री द्वीप हमारी नारियल दूध वाली मछली और केकड़े की प्रेरणा है।", "funFact": "इस केकड़े का नाम 'टोक-टोक' इसलिए है क्योंकि इसका खोल ठोंककर खाया जाता है!", "tourTitle": "बार्रा वेल्हा बीच · माराजो द्वीप", "tourCaption": "मैंग्रोव, सुनहरी रेत और अमेज़न हवा का जादुई संगम।"}, "braganca": {"subtitle": "ब्रागंतिना आटे की धरती", "description": "यहाँ का भुना कसावा आटा असाई और मानीसोबा को अनोखा कुरकुरापन देता है।", "funFact": "ब्रागंतिना आटा पारा में इतना प्रसिद्ध है कि इसका अपना फ़ैन क्लब जैसा है!", "tourTitle": "साओ बेनेडिटो चर्च · ब्रागंसा", "tourCaption": "प्रसिद्ध ब्रागंतिना आटे और संस्कृति का ऐतिहासिक केंद्र।"}, "abaetetuba": {"subtitle": "जाम्बू कशासा और जंगल के फल", "description": "यहाँ से हमारे कपुआसु, बकुरी और कुमरू कॉकटेल की प्रेरणा मिली है।", "funFact": "जाम्बू के साथ कशासा पीने पर जीभ में हल्की मज़ेदार झनझनाहट होती है।", "tourTitle": "अबाएतेतुबा रिवरफ़्रंट", "tourCaption": "नावों, नदियों और अमेज़न फलों से सजा खूबसूरत तट।"}, "santarem": {"subtitle": "नदियों का संगम और विशाल मछलियाँ", "description": "तापाजोस और अमेज़न नदियों की प्रसिद्ध मछलियाँ हमारे मेनू का गौरव हैं।", "funFact": "पिरारुकु को 'अमेज़न का कॉड' कहते हैं और यह 2 मीटर से लंबा हो सकता है।", "tourTitle": "अल्टर दो शाओ · सांतारेम", "tourCaption": "क्रिस्टल-साफ़ पानी और सफ़ेद रेत वाले तट।"}, "campinas": {"subtitle": "Raiz Norte पारा व्यंजन", "description": "कैम्पिनास में हमारा रेस्तराँ पूरे पारा को एक ही मेज़ पर लाता है।", "funFact": "हमने हाइड्रोजनेटेड वसा के बिना, कसावा से अमेज़न आइसक्रीम बनाई है!", "tourTitle": "मेट्रोपॉलिटन कैथेड्रल · कैम्पिनास", "tourCaption": "उस शहर की पहचान जो Raiz Norte और AMÔ का स्वागत करता है।"}}};
     const I18N_MENU_CATS = {"en": {"aperitivos": ["Aperitifs & Cocktails", "Drinks with Amazonian fruits, cumaru, and tingling jambu cachaça"], "entradas": ["Starters", "To wake up your appetite while your lips start to tingle"], "especialidades": ["Specialties from the North", "Unbeatable classics of Pará cuisine"], "peixes": ["Fish & Seafood", "Giants of the Amazon rivers and mouthwatering crabs"], "tapiocas": ["Tapiocas & Sides", "Generous fillings and extra accompaniments"], "doces": ["Açaí, Desserts & AMÔ Ice Cream", "Pure Açaí do Grosso, sweet tapiocas, and Chef Josi's signature ice cream"], "bebidas": ["Drinks", "Amazonian fruit juices, Pará beers, and regional sodas"]}, "es": {"aperitivos": ["Aperitivos", "Cócteles con frutas amazónicas, cumaru y cachaça de jambu"], "entradas": ["Entradas", "Para abrir el apetito mientras la lengua empieza a hormiguear"], "especialidades": ["Especialidades del Norte", "Los clásicos imbatibles de la cocina de Pará"], "peixes": ["Pescados y Mariscos", "Gigantes de los ríos amazónicos y cangrejos deliciosos"], "tapiocas": ["Tapiocas y Opciones", "Rellenos generosos y guarniciones extras"], "doces": ["Açaí, Postres y Helados AMÔ", "Açaí do Grosso, tapiocas dulces y helados de la Chef Josi"], "bebidas": ["Bebidas", "Zumos amazónicos, cervezas de Pará y refrescos regionales"]}, "fr": {"aperitivos": ["Apéritifs", "Cocktails aux fruits amazoniens, cumaru et cachaça de jambu"], "entradas": ["Entrées", "Pour ouvrir l'appétit pendant que la langue picote"], "especialidades": ["Spécialités du Nord", "Les classiques incontournables du Pará"], "peixes": ["Poissons & Fruits de Mer", "Géants des rivières amazoniennes et crabes savoureux"], "tapiocas": ["Tapiocas & Accompagnements", "Garnitures généreuses et extras au choix"], "doces": ["Açaí, Desserts & Glaces AMÔ", "Açaí do Grosso, tapiocas sucrés et glaces de la Chef Josi"], "bebidas": ["Boissons", "Jus amazoniens, bières du Pará et sodas régionaux"]}, "ar": {"aperitivos": ["المقبلات والمشروبات", "كوكتيلات بفواكه الأمازون والكومارو وكاشاسا الجامبو"], "entradas": ["المقبلات الساخنة", "لفتح الشهية ببداية لذيذة"], "especialidades": ["أطباق الشمال الخاصة", "كلاسيكيات مطبخ بارا الأصيل"], "peixes": ["الأسماك والمأكولات البحرية", "أسماك الأمازون العملاقة وسرطان البحر"], "tapiocas": ["التابيوكا والإضافات", "حشوات غنية وأطباق جانبية"], "doces": ["الأسائي والحلويات وآيس كريم AMÔ", "أسائي دو غروسو ووصفات الشيف جوزي"], "bebidas": ["المشروبات", "عصائر فواكه الأمازون ومشروبات إقليمية"]}, "zh": {"aperitivos": ["开胃酒与特调", "亚马逊热带鲜果、零陵香豆与微麻 Jambu 甘蔗酒"], "entradas": ["前菜小吃", "打开味蕾，先来一口微麻与酥脆"], "especialidades": ["北部特色招牌", "帕拉州不可错过的经典名菜"], "peixes": ["河鱼与海鲜", "亚马逊河巨鱼与鲜美螃蟹"], "tapiocas": ["木薯饼与配菜", "丰盛馅料与自选配菜"], "doces": ["阿萨伊、甜品与 AMÔ 冰淇淋", "纯正原浆阿萨伊与 Chef Josi 手工冰淇淋"], "bebidas": ["饮品", "亚马逊鲜果汁、帕拉啤酒与区域汽水"]}, "ja": {"aperitivos": ["食前酒・カクテル", "アマゾン果実、クマル、ジャンブーのカシャッサ"], "entradas": ["前菜", "しびれと香ばしさで食欲全開"], "especialidades": ["北部名物料理", "パラー州が誇る不朽のクラシック"], "peixes": ["川魚・シーフード", "アマゾン川の大物魚と絶品カニ料理"], "tapiocas": ["タピオカ＆サイド", "具だくさんのタピオカと追加おかず"], "doces": ["アサイー・デザート・AMÔ", "濃厚アサイーと Chef Josi の手作りアイス"], "bebidas": ["ドリンク", "アマゾン果汁、パラー産ビール、ご当地ソーダ"]}, "hi": {"aperitivos": ["ऐपरिटिफ़ और कॉकटेल", "अमेज़न फलों, कुमरू और जाम्बू कशासा के पेय"], "entradas": ["स्टार्टर", "स्वादिष्ट शुरुआत और हल्का झनझनाता अनुभव"], "especialidades": ["उत्तर के ख़ास व्यंजन", "पारा रसोई के बेजोड़ क्लासिक"], "peixes": ["मछली और सीफ़ूड", "अमेज़न नदी की विशाल मछलियाँ और केकड़े"], "tapiocas": ["टैपिओका और साइड्स", "भरपूर स्टफिंग और अतिरिक्त संगत"], "doces": ["असाई, मिठाइयाँ और AMÔ", "शुद्ध असाई और Chef Josi की आइसक्रीम"], "bebidas": ["पेय पदार्थ", "अमेज़न जूस, पारा बियर और क्षेत्रीय सोडा"]}};
-    const I18N_DICT = {"en": {"Bacuri": "Heads-up: bacuri is NOT a fish! It's an aromatic sweet-tart Amazonian fruit — amazing in gin, caipirinhas, juice, and AMÔ ice cream.", "Cumaru": "The 'Amazonian vanilla' — a dark, fragrant bean that perfumes our taperebá gin and gives AMÔ ice cream its unforgettable aroma.", "Tucupi": "Golden broth pressed from wild cassava and slow-boiled into pure liquid gold. The soul of tacacá, duck, chicken, and arroz paraense.", "Jambu": "The famous herb that makes your mouth tingle! Thanks to natural spilanthol, it gives a playful buzz on the lips and tongue.", "Maniva / Maniçoba": "Ground cassava leaves slow-cooked for 7 full days with cured meats. Often called Pará's 'feijoada without beans'.", "Açaí do Grosso": "Forget granola and condensed milk for a second. In Pará, real açaí is thick, pure, unsweetened fruit eaten with cassava flour — even alongside fried fish!", "Taperebá": "Known elsewhere in Brazil as cajá: bright, tangy, and ultra-refreshing in juices, cocktails, and ice cream.", "Cupuaçu": "A cousin of cacao with creamy, tart pulp and unmistakable tropical perfume. Great in cocktails and AMÔ ice cream.", "Muruci": "Tiny yellow Amazonian berry with a bold, sweet-tart aroma loved by curious palates.", "Farinha Bragantina": "Queen of Pará cassava flours, toasted in Bragança. Golden, crunchy, and essential beside charque with açaí.", "Filhote": "Don't worry, it's not a tiny fish — quite the opposite! It's the Pará name for young piraíba, prized for firm, boneless white meat.", "Pirarucu": "Amazon river giant nicknamed 'cod of the Amazon'. At Raiz Norte, the loin is cooked twice for perfect texture.", "Caranguejo Toc Toc": "Named after the tapping sound of cracking its shell to reach the sweet crab meat inside. Served in tucupi or coconut milk.", "Papa-Chibé": "Affectionate nickname for people from Pará (and anyone who loves Northern food!). Chibé is a traditional mix of water and cassava flour."}, "es": {"Bacuri": "Atención: ¡el bacuri NO es un pescado! Es una fruta amazónica perfumada y agridulce, deliciosa en cócteles, zumos y helado AMÔ.", "Cumaru": "La 'vainilla del Amazonas': una semilla aromática que perfuma el gin de taperebá y el helado artesanal AMÔ.", "Tucupi": "Caldo amarillo extraído de la yuca brava y cocido lentamente hasta convertirse en oro líquido.", "Jambu": "La famosa hierba que hace hormiguear la boca. Contiene espilantol natural — ¡es divertido y adictivo!", "Maniva / Maniçoba": "Hojas de yuca molidas y cocidas 7 días con carnes seleccionadas. La 'feijoada sin frijoles' de Pará.", "Açaí do Grosso": "Fruta pura, espesa y sin azúcar, servida con harina de tapioca o bragantina, ¡incluso con pescado frito o charque!", "Taperebá": "En otras regiones se llama cajá. Ácido, vibrante y refrescante en zumos, caipirinhas y helados.", "Cupuaçu": "Primo del cacao de pulpa cremosa y ácida con un aroma inconfundible.", "Muruci": "Pequeña fruta amarilla de perfume intenso y sabor agridulce que sorprende.", "Farinha Bragantina": "La reina de las harinas de yuca de Pará, crujiente y dorada, ideal junto al charque con açaí.", "Filhote": "No es un pez pequeño: es el nombre paraense de la piraíba joven, de carne blanca, firme y sin espinas molestas.", "Pirarucu": "Gigante amazónico llamado 'bacalao del Amazonas', preparado en doble cocción.", "Caranguejo Toc Toc": "Llamado así por el golpe en el caparazón para disfrutar su carne en tucupi o leche de coco.", "Papa-Chibé": "Apodo cariñoso de quien es de Pará (y de quien ama la comida del Norte)."}, "fr": {"Bacuri": "Attention : le bacuri n'est PAS un poisson ! C'est un fruit amazonien parfumé et acidulé, superbe en gin, jus et glace AMÔ.", "Cumaru": "La « vanille d'Amazonie » : une fève aromatique qui parfume notre gin et nos glaces AMÔ.", "Tucupi": "Bouillon doré extrait du manioc amer et longuement cuit pour devenir de l'or liquide.", "Jambu": "L'herbe célèbre qui fait picoter la bouche grâce au spilanthol naturel — ludique et addictif !", "Maniva / Maniçoba": "Feuilles de manioc broyées et mijotées 7 jours avec des viandes. La « feijoada sans haricots » du Pará.", "Açaí do Grosso": "Fruit pur, épais et sans sucre, servi avec de la farine de manioc — même avec du poisson frit !", "Taperebá": "Aussi appelé cajá : vif, acidulé et ultra-rafraîchissant.", "Cupuaçu": "Cousin du cacao à la pulpe crémeuse et parfumée.", "Muruci": "Petit fruit jaune au parfum intense et à la saveur aigre-douce.", "Farinha Bragantina": "La reine des farines de manioc du Pará : dorée, croquante, parfaite avec l'açaí.", "Filhote": "Contrairement au nom, c'est un grand poisson noble à chair blanche et ferme.", "Pirarucu": "Géant des rivières surnommé « morue d'Amazonie », cuit en deux temps chez Raiz Norte.", "Caranguejo Toc Toc": "Nommé d'après le bruit de la carapace qu'on casse pour savourer la chair.", "Papa-Chibé": "Surnom affectueux des habitants du Pará (et des amoureux de sa cuisine !)."}, "ar": {"Bacuri": "تنبيه: الباكوري ليس سمكاً! إنه فاكهة أمازونية عطرية حلوة-حامضة رائعة في العصائر وآيس كريم AMÔ.", "Cumaru": "فانيليا الأمازون: بذرة عطرية تمنح مشروباتنا وآيس كريم AMÔ رائحة لا تُنسى.", "Tucupi": "مرق ذهبي يُستخلص من الكسافا البرية ويُطهى طويلاً ليصبح قلب أطباق بارا.", "Jambu": "العشبة الشهيرة التي تسبب تنميلاً لطيفاً وممتعاً في الفم واللسان!", "Maniva / Maniçoba": "أوراق الكسافا المطحونة والمطهوة 7 أيام كاملة مع اللحوم المختارة.", "Açaí do Grosso": "فاكهة نقية سميكة بدون سكر تُقدّم مع دقيق التابيوكا أو براغانتينا.", "Taperebá": "فاكهة استوائية منعشة بطعم حامض-حلو في العصائر والكوكتيلات.", "Cupuaçu": "قريب الكاكاو، بلب كريمي ورائحة استوائية لا تُخطئها الحواس.", "Muruci": "ثمرة صفراء صغيرة ذات عطر قوي ونكهة فريدة.", "Farinha Bragantina": "ملكة دقيق الكسافا في بارا، ذهبية ومقرمشة.", "Filhote": "سمك نهري نبيل بلحم أبيض متماسك وقليل الشوك.", "Pirarucu": "عملاق أنهار الأمازون الملقب بـ «قدّ الأمازون».", "Caranguejo Toc Toc": "سُمي بذلك لصوت الطرق على صدفته للوصول إلى اللحم الشهي.", "Papa-Chibé": "لقب لطيف لأهل ولاية بارا ولمحبي مطبخ الشمال."}, "zh": {"Bacuri": "注意：巴库里不是鱼！而是一种香气浓郁、酸甜可口的亚马逊水果，适合鸡尾酒、果汁和 AMÔ 冰淇淋。", "Cumaru": "「亚马逊香草」——香气迷人的豆子，为本店特调金酒与 AMÔ 冰淇淋增添独特芬芳。", "Tucupi": "从木薯中压榨并慢煮而成的金色汤底，是塔卡卡、炖鸭和帕拉虾仁饭的灵魂。", "Jambu": "会让嘴巴微微发麻的神奇香草！天然活性成分带来有趣又上瘾的酥麻感。", "Maniva / Maniçoba": "木薯叶磨碎后与肉类慢炖整整 7 天，被称为帕拉版「没有黑豆的费约达」。", "Açaí do Grosso": "纯正浓稠无糖阿萨伊果浆，配木薯粉享用——还能配炸鱼或咸牛肉！", "Taperebá": "在巴西其他地区也叫 cajá，酸爽明快，做果汁和鸡尾酒超级解渴。", "Cupuaçu": "可可的近亲，果肉绵密酸甜，香气极具辨识度。", "Muruci": "小巧的黄色热带果，风味浓郁、酸甜迷人。", "Farinha Bragantina": "帕拉木薯粉中的皇后，金黄酥脆，咸味阿萨伊的最佳拍档。", "Filhote": "别被名字骗了，它可不是小鱼！肉质洁白紧实、刺少鲜嫩。", "Pirarucu": "被称为「亚马逊鳕鱼」的巨型河鱼，本店采用双段慢烹保留鲜嫩。", "Caranguejo Toc Toc": "因吃之前要「笃笃」敲开蟹壳而得名，有图库皮和椰奶两种做法。", "Papa-Chibé": "对帕拉州人（以及热爱北方美食的朋友）的亲切昵称！"}, "ja": {"Bacuri": "注意：バクリは魚ではありません！香り高く甘酸っぱいアマゾンのフルーツです。", "Cumaru": "「アマゾンのバニラ」。カクテルや AMÔ アイスに極上の香りを添えます。", "Tucupi": "キャッサバの絞り汁をじっくり煮詰めた黄金のスープ。タカカや鴨煮込みの魂。", "Jambu": "口がビリビリしびれる名物ハーブ！クセになる楽しい食感です。", "Maniva / Maniçoba": "キャッサバの葉を肉と7日間煮込んだ「豆なしフェジョアーダ」。", "Açaí do Grosso": "砂糖なしの濃厚ピュアなアサイー。タピオカ粉や揚げ魚と一緒にどうぞ！", "Taperebá": "別名カジャ。爽やかな酸味でジュースやカクテルに最高。", "Cupuaçu": "カカオの仲間。クリーミーで甘酸っぱい香りが特徴です。", "Muruci": "小さな黄色い果実ながら、個性的な香りと甘酸っぱさが魅力。", "Farinha Bragantina": "香ばしくサクサクなパラー最高峰のキャッサバ粉。", "Filhote": "小魚ではなく大型の高級川魚。身は白く引き締まり食べやすい。", "Pirarucu": "「アマゾンのタラ」と呼ばれる巨大魚。二度火入れで仕上げます。", "Caranguejo Toc Toc": "殻をトントン叩いて食べる音から命名されたカニ料理。", "Papa-Chibé": "パラー州出身者（と北部料理ファン）の愛称です！"}, "hi": {"Bacuri": "ध्यान दें: बकुरी मछली नहीं है! यह खट्टा-मीठा और सुगंधित अमेज़न फल है।", "Cumaru": "'अमेज़न की वैनिला' — इसकी ख़ुशबू हमारे कॉकटेल और AMÔ आइसक्रीम को ख़ास बनाती है।", "Tucupi": "कसावा से निकाला गया सुनहरा शोरबा, जो ताकाका और पारंपरिक व्यंजनों की आत्मा है।", "Jambu": "वह प्रसिद्ध जड़ी-बूटी जो मुँह में मज़ेदार झनझनाहट पैदा करती है!", "Maniva / Maniçoba": "पिसी हुई कसावा पत्तियाँ जिन्हें मांस के साथ पूरे 7 दिन पकाया जाता है।", "Açaí do Grosso": "शुद्ध, गाढ़ा और बिना चीनी वाला असाई — जिसे टैपिओका आटे और मछली तक के साथ खाते हैं!", "Taperebá": "तीखा, ताज़ा और चटपटा फल — जूस और कॉकटेल में लाजवाब।", "Cupuaçu": "कोको का चचेरा भाई — मलाईदार और ख़ुशबूदार गूदे वाला फल।", "Muruci": "छोटा पीला फल लेकिन गज़ब की महक और स्वाद।", "Farinha Bragantina": "पारा का मशहूर सुनहरा और कुरकुरा कसावा आटा।", "Filhote": "छोटी मछली नहीं, बल्कि सफ़ेद और ठोस मांस वाली बेहतरीन बड़ी मछली।", "Pirarucu": "'अमेज़न का कॉड' कहलाने वाली विशाल नदी मछली।", "Caranguejo Toc Toc": "खोल को ठोंककर खाने की आवाज़ से पड़ा इसका मज़ेदार नाम।", "Papa-Chibé": "पारा के लोगों और उत्तरी खाने के प्रेमियों का प्यारा उपनाम!"}};
+    const I18N_DICT = {"en": {"Bacuri": "Heads-up: bacuri is NOT a fish! It's an aromatic sweet-tart Amazonian fruit — amazing in gin, caipirinhas, juice, and AMÔ ice cream.", "Cumaru": "The 'Amazonian vanilla' — a dark, fragrant bean that perfumes our taperebá gin and gives AMÔ ice cream its unforgettable aroma.", "Tucupi": "Golden broth pressed from wild cassava and slow-boiled into pure liquid gold. The soul of tacacá, duck, chicken, and arroz paraense.", "Jambu": "The famous herb that makes your mouth tingle! Thanks to natural spilanthol, it gives a playful buzz on the lips and tongue.", "Maniva / Maniçoba": "Ground cassava leaves slow-cooked for 7 full days with cured meats. Often called Pará's 'feijoada without beans'.", "Açaí do Grosso": "Forget granola and condensed milk for a second. In Pará, real açaí is thick, pure, unsweetened fruit eaten with cassava flour — even alongside fried fish!", "Taperebá": "Known elsewhere in Brazil as cajá: bright, tangy, and ultra-refreshing in juices, cocktails, and ice cream.", "Cupuaçu": "A cousin of cacao with creamy, tart pulp and unmistakable tropical perfume. Great in cocktails and AMÔ ice cream.", "Muruci": "Tiny yellow Amazonian berry with a bold, sweet-tart aroma loved by curious palates.", "Farinha Bragantina": "Queen of Pará cassava flours, toasted in Bragança. Golden, crunchy, and essential beside charque with açaí.", "Filhote": "Don't worry, it's not a tiny fish — quite the opposite! It's the Pará name for young piraíba, prized for firm, boneless white meat.", "Pirarucu": "Amazon river giant nicknamed 'cod of the Amazon'. At Raiz Norte, the loin is cooked twice for perfect texture.", "Caranguejo Toc Toc": "Named after the tapping sound of cracking its shell to reach the sweet crab meat inside. Served in tucupi or coconut milk.", "Papa-Chibé": "Affectionate nickname for people from Pará (and anyone who loves Northern food!). Chibé is a traditional mix of water and cassava flour.", "Tacacá": "Belém's iconic street soup: hot golden tucupi broth in a gourd bowl with tapioca starch, jambu, and dried shrimp.", "Tambaqui": "Succulent Amazonian river fish; its crispy fried ribs are a Raiz Norte house favorite.", "Dourada": "Prized golden Amazonian river fish with delicate meat — ideal as crispy fried strips.", "Vatapá": "Pará's rich, creamy shrimp stew with coconut milk, palm oil, and northern herbs.", "Caruru": "Traditional okra stew cooked with shrimp, served steaming hot with white rice.", "Moqueca do Marajó": "Family-style Amazonian seafood stew with filhote, pirarucu, and shrimp in coconut milk.", "Pato no Tucupi": "Belém's celebratory classic: roasted duck legs simmered in aromatic tucupi broth with jambu.", "Arroz Paraense": "Shrimp rice cooked in aromatic tucupi broth with jambu, finished with warm golden broth tableside.", "Baião de 2": "Hearty rice and black-eyed peas, paired with cured beef, fried fish, or tambaqui.", "Charque": "Sun-dried cured beef, fried with onions — classic match for thick açaí and Bragantina flour.", "Farinha de Tapioca": "Crunchy puffed tapioca pearls — essential alongside pure Belém açaí.", "Castanha-do-Pará": "Amazonian Brazil nut, rich and buttery — featured in AMÔ artisanal ice creams.", "Graviola": "Creamy, lightly tart tropical fruit (soursop), delicious in chilled juice.", "Carimbó": "Traditional folk dance and rhythm from Pará, marked by drums and swirling skirts.", "Círio de Nazaré": "One of the world's largest religious processions, held every October in Belém.", "Égua!": "Pará's most versatile slang expression for surprise, awe, amazement, or emphasis!", "Bubuia": "Indigenous-origin expression: floating lazily downriver, relaxing, or catching a ride.", "Chibé": "Traditional mix of cassava flour and cold water — origin of the nickname Papa-Chibé.", "Guaraná Tuchaua": "Classic Northern Brazilian regional soda, served ice-cold with snacks and seafood.", "Cajuína": "Golden, aromatic Brazilian cashew-apple drink, served as juice or soda."}, "es": {"Bacuri": "Atención: ¡el bacuri NO es un pescado! Es una fruta amazónica perfumada y agridulce, deliciosa en cócteles, zumos y helado AMÔ.", "Cumaru": "La 'vainilla del Amazonas': una semilla aromática que perfuma el gin de taperebá y el helado artesanal AMÔ.", "Tucupi": "Caldo amarillo extraído de la yuca brava y cocido lentamente hasta convertirse en oro líquido.", "Jambu": "La famosa hierba que hace hormiguear la boca. Contiene espilantol natural — ¡es divertido y adictivo!", "Maniva / Maniçoba": "Hojas de yuca molidas y cocidas 7 días con carnes seleccionadas. La 'feijoada sin frijoles' de Pará.", "Açaí do Grosso": "Fruta pura, espesa y sin azúcar, servida con harina de tapioca o bragantina, ¡incluso con pescado frito o charque!", "Taperebá": "En otras regiones se llama cajá. Ácido, vibrante y refrescante en zumos, caipirinhas y helados.", "Cupuaçu": "Primo del cacao de pulpa cremosa y ácida con un aroma inconfundible.", "Muruci": "Pequeña fruta amarilla de perfume intenso y sabor agridulce que sorprende.", "Farinha Bragantina": "La reina de las harinas de yuca de Pará, crujiente y dorada, ideal junto al charque con açaí.", "Filhote": "No es un pez pequeño: es el nombre paraense de la piraíba joven, de carne blanca, firme y sin espinas molestas.", "Pirarucu": "Gigante amazónico llamado 'bacalao del Amazonas', preparado en doble cocción.", "Caranguejo Toc Toc": "Llamado así por el golpe en el caparazón para disfrutar su carne en tucupi o leche de coco.", "Papa-Chibé": "Apodo cariñoso de quien es de Pará (y de quien ama la comida del Norte)."}, "fr": {"Bacuri": "Attention : le bacuri n'est PAS un poisson ! C'est un fruit amazonien parfumé et acidulé, superbe en gin, jus et glace AMÔ.", "Cumaru": "La « vanille d'Amazonie » : une fève aromatique qui parfume notre gin et nos glaces AMÔ.", "Tucupi": "Bouillon doré extrait du manioc amer et longuement cuit pour devenir de l'or liquide.", "Jambu": "L'herbe célèbre qui fait picoter la bouche grâce au spilanthol naturel — ludique et addictif !", "Maniva / Maniçoba": "Feuilles de manioc broyées et mijotées 7 jours avec des viandes. La « feijoada sans haricots » du Pará.", "Açaí do Grosso": "Fruit pur, épais et sans sucre, servi avec de la farine de manioc — même avec du poisson frit !", "Taperebá": "Aussi appelé cajá : vif, acidulé et ultra-rafraîchissant.", "Cupuaçu": "Cousin du cacao à la pulpe crémeuse et parfumée.", "Muruci": "Petit fruit jaune au parfum intense et à la saveur aigre-douce.", "Farinha Bragantina": "La reine des farines de manioc du Pará : dorée, croquante, parfaite avec l'açaí.", "Filhote": "Contrairement au nom, c'est un grand poisson noble à chair blanche et ferme.", "Pirarucu": "Géant des rivières surnommé « morue d'Amazonie », cuit en deux temps chez Raiz Norte.", "Caranguejo Toc Toc": "Nommé d'après le bruit de la carapace qu'on casse pour savourer la chair.", "Papa-Chibé": "Surnom affectueux des habitants du Pará (et des amoureux de sa cuisine !)."}, "ar": {"Bacuri": "تنبيه: الباكوري ليس سمكاً! إنه فاكهة أمازونية عطرية حلوة-حامضة رائعة في العصائر وآيس كريم AMÔ.", "Cumaru": "فانيليا الأمازون: بذرة عطرية تمنح مشروباتنا وآيس كريم AMÔ رائحة لا تُنسى.", "Tucupi": "مرق ذهبي يُستخلص من الكسافا البرية ويُطهى طويلاً ليصبح قلب أطباق بارا.", "Jambu": "العشبة الشهيرة التي تسبب تنميلاً لطيفاً وممتعاً في الفم واللسان!", "Maniva / Maniçoba": "أوراق الكسافا المطحونة والمطهوة 7 أيام كاملة مع اللحوم المختارة.", "Açaí do Grosso": "فاكهة نقية سميكة بدون سكر تُقدّم مع دقيق التابيوكا أو براغانتينا.", "Taperebá": "فاكهة استوائية منعشة بطعم حامض-حلو في العصائر والكوكتيلات.", "Cupuaçu": "قريب الكاكاو، بلب كريمي ورائحة استوائية لا تُخطئها الحواس.", "Muruci": "ثمرة صفراء صغيرة ذات عطر قوي ونكهة فريدة.", "Farinha Bragantina": "ملكة دقيق الكسافا في بارا، ذهبية ومقرمشة.", "Filhote": "سمك نهري نبيل بلحم أبيض متماسك وقليل الشوك.", "Pirarucu": "عملاق أنهار الأمازون الملقب بـ «قدّ الأمازون».", "Caranguejo Toc Toc": "سُمي بذلك لصوت الطرق على صدفته للوصول إلى اللحم الشهي.", "Papa-Chibé": "لقب لطيف لأهل ولاية بارا ولمحبي مطبخ الشمال."}, "zh": {"Bacuri": "注意：巴库里不是鱼！而是一种香气浓郁、酸甜可口的亚马逊水果，适合鸡尾酒、果汁和 AMÔ 冰淇淋。", "Cumaru": "「亚马逊香草」——香气迷人的豆子，为本店特调金酒与 AMÔ 冰淇淋增添独特芬芳。", "Tucupi": "从木薯中压榨并慢煮而成的金色汤底，是塔卡卡、炖鸭和帕拉虾仁饭的灵魂。", "Jambu": "会让嘴巴微微发麻的神奇香草！天然活性成分带来有趣又上瘾的酥麻感。", "Maniva / Maniçoba": "木薯叶磨碎后与肉类慢炖整整 7 天，被称为帕拉版「没有黑豆的费约达」。", "Açaí do Grosso": "纯正浓稠无糖阿萨伊果浆，配木薯粉享用——还能配炸鱼或咸牛肉！", "Taperebá": "在巴西其他地区也叫 cajá，酸爽明快，做果汁和鸡尾酒超级解渴。", "Cupuaçu": "可可的近亲，果肉绵密酸甜，香气极具辨识度。", "Muruci": "小巧的黄色热带果，风味浓郁、酸甜迷人。", "Farinha Bragantina": "帕拉木薯粉中的皇后，金黄酥脆，咸味阿萨伊的最佳拍档。", "Filhote": "别被名字骗了，它可不是小鱼！肉质洁白紧实、刺少鲜嫩。", "Pirarucu": "被称为「亚马逊鳕鱼」的巨型河鱼，本店采用双段慢烹保留鲜嫩。", "Caranguejo Toc Toc": "因吃之前要「笃笃」敲开蟹壳而得名，有图库皮和椰奶两种做法。", "Papa-Chibé": "对帕拉州人（以及热爱北方美食的朋友）的亲切昵称！"}, "ja": {"Bacuri": "注意：バクリは魚ではありません！香り高く甘酸っぱいアマゾンのフルーツです。", "Cumaru": "「アマゾンのバニラ」。カクテルや AMÔ アイスに極上の香りを添えます。", "Tucupi": "キャッサバの絞り汁をじっくり煮詰めた黄金のスープ。タカカや鴨煮込みの魂。", "Jambu": "口がビリビリしびれる名物ハーブ！クセになる楽しい食感です。", "Maniva / Maniçoba": "キャッサバの葉を肉と7日間煮込んだ「豆なしフェジョアーダ」。", "Açaí do Grosso": "砂糖なしの濃厚ピュアなアサイー。タピオカ粉や揚げ魚と一緒にどうぞ！", "Taperebá": "別名カジャ。爽やかな酸味でジュースやカクテルに最高。", "Cupuaçu": "カカオの仲間。クリーミーで甘酸っぱい香りが特徴です。", "Muruci": "小さな黄色い果実ながら、個性的な香りと甘酸っぱさが魅力。", "Farinha Bragantina": "香ばしくサクサクなパラー最高峰のキャッサバ粉。", "Filhote": "小魚ではなく大型の高級川魚。身は白く引き締まり食べやすい。", "Pirarucu": "「アマゾンのタラ」と呼ばれる巨大魚。二度火入れで仕上げます。", "Caranguejo Toc Toc": "殻をトントン叩いて食べる音から命名されたカニ料理。", "Papa-Chibé": "パラー州出身者（と北部料理ファン）の愛称です！"}, "hi": {"Bacuri": "ध्यान दें: बकुरी मछली नहीं है! यह खट्टा-मीठा और सुगंधित अमेज़न फल है।", "Cumaru": "'अमेज़न की वैनिला' — इसकी ख़ुशबू हमारे कॉकटेल और AMÔ आइसक्रीम को ख़ास बनाती है।", "Tucupi": "कसावा से निकाला गया सुनहरा शोरबा, जो ताकाका और पारंपरिक व्यंजनों की आत्मा है।", "Jambu": "वह प्रसिद्ध जड़ी-बूटी जो मुँह में मज़ेदार झनझनाहट पैदा करती है!", "Maniva / Maniçoba": "पिसी हुई कसावा पत्तियाँ जिन्हें मांस के साथ पूरे 7 दिन पकाया जाता है।", "Açaí do Grosso": "शुद्ध, गाढ़ा और बिना चीनी वाला असाई — जिसे टैपिओका आटे और मछली तक के साथ खाते हैं!", "Taperebá": "तीखा, ताज़ा और चटपटा फल — जूस और कॉकटेल में लाजवाब।", "Cupuaçu": "कोको का चचेरा भाई — मलाईदार और ख़ुशबूदार गूदे वाला फल।", "Muruci": "छोटा पीला फल लेकिन गज़ब की महक और स्वाद।", "Farinha Bragantina": "पारा का मशहूर सुनहरा और कुरकुरा कसावा आटा।", "Filhote": "छोटी मछली नहीं, बल्कि सफ़ेद और ठोस मांस वाली बेहतरीन बड़ी मछली।", "Pirarucu": "'अमेज़न का कॉड' कहलाने वाली विशाल नदी मछली।", "Caranguejo Toc Toc": "खोल को ठोंककर खाने की आवाज़ से पड़ा इसका मज़ेदार नाम।", "Papa-Chibé": "पारा के लोगों और उत्तरी खाने के प्रेमियों का प्यारा उपनाम!"}};
     let currentLang = 'pt';
     const t = (key) => (I18N_UI[currentLang] && I18N_UI[currentLang][key]) || I18N_UI.pt[key] || key;
     const I18N_GROUPS = {"Com Gin": {"en": "With Gin", "es": "Con Ginebra", "fr": "Au Gin", "ar": "مع الجن", "zh": "金酒特调", "ja": "ジンカクテル", "hi": "जिन के साथ"}, "Com Cachaça de Jambu": {"en": "With Jambu Cachaça", "es": "Con Cachaça de Jambu", "fr": "À la Cachaça de Jambu", "ar": "مع كاشاسا جامبو", "zh": "金钮扣甘蔗酒", "ja": "ジャンブー・カシャッサ", "hi": "जम्बू कशासा के साथ"}, "Caipirinha de Frutas (Cachaça ou Vodca)": {"en": "Fruit Caipirinha (Cachaça or Vodka)", "es": "Caipiriña de Frutas (Cachaça o Vodka)", "fr": "Caïpirinha aux Fruits (Cachaça ou Vodka)", "ar": "كايبيرينيا الفواكه (كاشاسا أو فودكا)", "zh": "水果凯匹林纳（甘蔗酒或伏特加）", "ja": "フルーツ・カイピリーニャ（カシャッサまたはウォッカ）", "hi": "फल कैपिरीन्हा (कशासा या वोदका)"}, "Para Começar": {"en": "To Start", "es": "Para Empezar", "fr": "Pour Commencer", "ar": "للبداية", "zh": "开胃前菜", "ja": "まずは前菜", "hi": "शुरुआत के लिए"}, "Pratos Tradicionais": {"en": "Traditional Dishes", "es": "Platos Tradicionales", "fr": "Plats Traditionnels", "ar": "الأطباق التقليدية", "zh": "传统招牌菜", "ja": "伝統料理", "hi": "पारंपरिक व्यंजन"}, "Menu Degustação \"Conhecendo o Pará\"": {"en": "Tasting Menu \"Discovering Pará\"", "es": "Menú Degustación \"Conociendo Pará\"", "fr": "Menu Dégustation \"Découvrir le Pará\"", "ar": "قائمة التذوق \"اكتشاف بارا\"", "zh": "「探索帕拉」品鉴套餐", "ja": "テイスティングメニュー「パラ州を知る」", "hi": "टेस्टिंग मेनू \"पारा को जानें\""}, "Peixes da Amazônia": {"en": "Amazonian Fish", "es": "Pescados de la Amazonía", "fr": "Poissons d'Amazonie", "ar": "أسماك الأمازون", "zh": "亚马孙河鱼", "ja": "アマゾンの魚料理", "hi": "अमेज़न की मछलियाँ"}, "Caranguejos Toc Toc & Para Viagem": {"en": "Toc Toc Crabs & Takeaway", "es": "Cangrejos Toc Toc y Para Llevar", "fr": "Crabes Toc Toc & À Emporter", "ar": "سلطعون توك توك وللطلب الخارجي", "zh": "敲敲蟹与外带", "ja": "トクトク蟹＆テイクアウト", "hi": "टोक टोक केकड़े और टेकअवे"}, "Tapiocas Salgadas": {"en": "Savory Tapiocas", "es": "Tapiocas Saladas", "fr": "Tapiocas Salés", "ar": "تابيوكا مالحة", "zh": "咸味木薯饼", "ja": "おかずタピオカ", "hi": "नमकीन टैपिओका"}, "Opções & Acompanhamentos": {"en": "Options & Sides", "es": "Opciones y Acompañamientos", "fr": "Options & Accompagnements", "ar": "خيارات وأطباق جانبية", "zh": "主食与配菜", "ja": "オプション＆サイドメニュー", "hi": "विकल्प और साइड डिश"}, "Açaí do Pará (Açaí do Grosso)": {"en": "Pará Açaí (Thick Pure Açaí)", "es": "Açaí de Pará (Açaí Espeso)", "fr": "Açaí du Pará (Açaí Épais)", "ar": "أساي بارا (أساي كثيف)", "zh": "帕拉浓稠阿萨伊", "ja": "パラ州アサイー（濃厚アサイー）", "hi": "पारा असाई (गाढ़ा असाई)"}, "Tapiocas Doces & Doces": {"en": "Sweet Tapiocas & Desserts", "es": "Tapiocas Dulces y Postres", "fr": "Tapiocas Sucrés & Desserts", "ar": "تابيوكا حلوة وحلويات", "zh": "甜味木薯饼与甜点", "ja": "スイーツタピオカ＆デザート", "hi": "मीठे टैपिओका और मिठाइयाँ"}, "Sorvetes Autorais e Artesanais AMÔ (Taça / Pote)": {"en": "AMÔ Artisanal Signature Ice Creams (Cup / Tub)", "es": "Helados Artesanales de Autor AMÔ (Copa / Tarrina)", "fr": "Glaces Artisanales Signature AMÔ (Coupe / Pot)", "ar": "آيس كريم AMÔ الحرفي (كأس / علبة)", "zh": "AMÔ 原创手工冰淇淋（杯装 / 盒装）", "ja": "AMÔ クラフトジェラート（カップ／容器）", "hi": "AMÔ हस्तनिर्मित आइसक्रीम (कप / डिब्बा)"}, "Sucos de Frutas (Copo / Jarra 700 ml)": {"en": "Fruit Juices (Glass / 700 ml Pitcher)", "es": "Jugos de Frutas (Vaso / Jarra 700 ml)", "fr": "Jus de Fruits (Verre / Carafe 700 ml)", "ar": "عصائر الفواكه (كوب / إبريق 700 مل)", "zh": "鲜果汁（杯 / 700毫升壶）", "ja": "フルーツジュース（グラス／700mlピッチャー）", "hi": "फलों के रस (गिलास / 700 मिली जग)"}, "Cervejas": {"en": "Beers", "es": "Cervezas", "fr": "Bières", "ar": "البيرة", "zh": "啤酒", "ja": "ビール", "hi": "बीयर"}, "Refrigerantes Regionais": {"en": "Regional Sodas", "es": "Refrescos Regionales", "fr": "Sodas Régionaux", "ar": "مشروبات غازية إقليمية", "zh": "地区特色汽水", "ja": "ご当地炭酸飲料", "hi": "क्षेत्रीय सॉफ्ट ड्रिंक्स"}, "Refrigerantes, Água e Café": {"en": "Sodas, Water & Coffee", "es": "Refrescos, Agua y Café", "fr": "Sodas, Eau & Café", "ar": "مشروبات غازية ومياه وقهوة", "zh": "汽水、矿泉水与咖啡", "ja": "ソフトドリンク・水・コーヒー", "hi": "सॉफ्ट ड्रिंक, पानी और कॉफ़ी"}};
@@ -1192,6 +1491,7 @@
       document.querySelectorAll('[data-nav="amo"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navAmo; });
       document.querySelectorAll('[data-nav="jogos"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navJogos || 'Jogos'; });
       if (typeof applyGamesI18n === 'function') applyGamesI18n();
+      if (typeof applyAllTermLinks === 'function') setTimeout(applyAllTermLinks, 0);
       setTxt('#mobileMenuBtn', ui.menuBtn);
 
       // Hero
@@ -1603,6 +1903,7 @@
       panel.querySelectorAll('[data-goto-amo]').forEach(el => {
         el.addEventListener('click', () => navigate('amo'));
       });
+      if (typeof applyTermLinks === 'function') applyTermLinks(panel);
     }
 
     function openTouristModal(stopId) {
@@ -1749,6 +2050,7 @@
       container.querySelectorAll('[data-open-photo]').forEach(btn => {
         btn.addEventListener('click', () => openPhotoModal(btn.dataset.openPhoto));
       });
+      if (typeof applyTermLinks === 'function') applyTermLinks(container);
     }
 
     // Dicionário Papa-Chibé
@@ -1874,7 +2176,7 @@
     // ===================== JOGOS INTERATIVOS =====================
     const CW_SIZE = 13;
     const CW_WORDS = [{"num": 1, "dir": "H", "row": 0, "col": 0, "answer": "CARIMBO", "display": "Carimbó", "cat": "Cultura", "clue": "Dança e ritmo típico do Pará, patrimônio cultural brasileiro", "meaning": "Ritmo e dança folclórica paraense de raízes indígenas, africanas e portuguesas, marcada pelos tambores (curimbós) e pelas saias rodadas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Carimb%C3%B3"}, {"num": 1, "dir": "V", "row": 0, "col": 0, "answer": "CHIBE", "display": "Chibé", "cat": "Culinária", "clue": "Mistura de farinha de mandioca com água — deu origem ao apelido Papa-Chibé", "meaning": "Bebida/comida simples e refrescante feita de farinha de mandioca hidratada em água (às vezes com um toque de sal). Deu origem ao apelido carinhoso dos paraenses: Papa-Chibé.", "wikiUrl": "https://pt.wikipedia.org/wiki/Chib%C3%A9"}, {"num": 2, "dir": "V", "row": 0, "col": 10, "answer": "ACAI", "display": "Açaí", "cat": "Frutas", "clue": "Frutinha roxa tomada bem grossa e salgada no Pará", "meaning": "No Pará, o açaí do grosso é servido puro (sem xarope!), encorpado, acompanhando peixe frito, charque e farinha de tapioca ou bragantina.", "wikiUrl": "https://pt.wikipedia.org/wiki/A%C3%A7a%C3%AD"}, {"num": 3, "dir": "H", "row": 2, "col": 5, "answer": "TACACA", "display": "Tacacá", "cat": "Culinária", "clue": "Caldo quente na cuia com tucupi, goma, jambu e camarões", "meaning": "Ícone da culinária de rua de Belém: servido bem quente na cuia com caldo amarelo de tucupi, goma de tapioca, jambu (que formiga a boca!) e camarão seco.", "wikiUrl": "https://pt.wikipedia.org/wiki/Tacac%C3%A1"}, {"num": 4, "dir": "V", "row": 2, "col": 7, "answer": "CIRIO", "display": "Círio de Nazaré", "cat": "Cultura", "clue": "Grande procissão religiosa de Belém em outubro", "meaning": "Uma das maiores manifestações religiosas do mundo, realizada todo segundo domingo de outubro em Belém em homenagem a Nossa Senhora de Nazaré.", "wikiUrl": "https://pt.wikipedia.org/wiki/C%C3%ADrio_de_Nazar%C3%A9"}, {"num": 5, "dir": "H", "row": 3, "col": 0, "answer": "BELEM", "display": "Belém", "cat": "Geografia", "clue": "Capital do Pará, sede do famoso Mercado Ver-o-Peso", "meaning": "A 'Cidade das Mangueiras', porta de entrada da Amazônia Oriental e berço da gastronomia paraense, onde ficam o Ver-o-Peso e a Estação das Docas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Bel%C3%A9m"}, {"num": 6, "dir": "V", "row": 3, "col": 3, "answer": "EGUA", "display": "Égua!", "cat": "Gíria", "clue": "Expressão paraense curinga de espanto, surpresa ou ênfase", "meaning": "Talvez a gíria mais versátil do Pará! Pode expressar espanto ('Égua, tá chovendo!'), admiração ('Égua do prato bom!') ou apenas reforçar uma frase.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dialeto_paraense"}, {"num": 7, "dir": "V", "row": 5, "col": 5, "answer": "PIRARUCU", "display": "Pirarucu", "cat": "Peixes", "clue": "Um dos maiores peixes de água doce da Amazônia", "meaning": "Conhecido como o 'gigante das águas' (e às vezes o 'bacalhau da Amazônia'), tem carne firme e saborosa, muito presente em moquecas, bolinhos e assados.", "wikiUrl": "https://pt.wikipedia.org/wiki/Pirarucu"}, {"num": 8, "dir": "V", "row": 5, "col": 9, "answer": "JAMBU", "display": "Jambu", "cat": "Ingredientes", "clue": "Erva amazônica que dá um gostoso formigamento na boca", "meaning": "Erva típica do Norte que contém espilantol, causando uma leve e divertida dormência/formigamento nos lábios e na língua. Estrela do tacacá, pato no tucupi e cachaça de jambu.", "wikiUrl": "https://pt.wikipedia.org/wiki/Jambu"}, {"num": 9, "dir": "V", "row": 5, "col": 12, "answer": "MARAJO", "display": "Marajó", "cat": "Geografia", "clue": "Maior ilha fluviomarítima do mundo, terra dos búfalos", "meaning": "Famosa pela cerâmica marajoara milenar, pelos rebanhos de búfalos, pelo queijo do Marajó e pelas praias banhadas por rio e mar.", "wikiUrl": "https://pt.wikipedia.org/wiki/Ilha_de_Maraj%C3%B3"}, {"num": 10, "dir": "H", "row": 6, "col": 2, "answer": "MANICOBA", "display": "Maniçoba", "cat": "Culinária", "clue": "Prato típico de folhas de maniva cozidas por 7 dias", "meaning": "Apelidada de 'feijoada sem feijão' do Pará: leva folha de maniva moída e cozida por sete dias com carnes salgadas e defumadas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Mani%C3%A7oba"}, {"num": 10, "dir": "V", "row": 6, "col": 2, "answer": "MURUCI", "display": "Muruci", "cat": "Frutas", "clue": "Frutinha amarela azedinha muito usada em sucos no Pará", "meaning": "Fruta amazônica pequena, perfumada e marcante — faz sucesso em sucos gelados, sorvetes e batidas no Norte do Brasil.", "wikiUrl": "https://pt.wikipedia.org/wiki/Byrsonima_crassifolia"}, {"num": 11, "dir": "H", "row": 8, "col": 7, "answer": "BUBUIA", "display": "Bubuia", "cat": "Gíria", "clue": "Expressão paraense: boiar no rio ou ficar à deriva/tranquilo", "meaning": "De origem indígena, 'ir de bubuia' significa deixar-se levar pela correnteza do rio — e no dia a dia virou sinônimo de relaxar, ficar tranquilo ou pegar carona.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dialeto_paraense"}, {"num": 12, "dir": "H", "row": 9, "col": 1, "answer": "CUMARU", "display": "Cumaru", "cat": "Ingredientes", "clue": "Semente perfumada conhecida como a 'baunilha da Amazônia'", "meaning": "Semente aromática (fava tonka) com notas doces de baunilha, amêndoa e especiarias. Dá perfume inesquecível aos sorvetes AMÔ e drinks com gin.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dipteryx_odorata"}, {"num": 13, "dir": "H", "row": 11, "col": 5, "answer": "CUPUACU", "display": "Cupuaçu", "cat": "Frutas", "clue": "Fruta amazônica perfumada, prima do cacau", "meaning": "De polpa cremosa e ácido-adocicada, o cupuaçu é um dos grandes tesouros do Pará em sucos, doces, sorvetes, caipirinhas e gins.", "wikiUrl": "https://pt.wikipedia.org/wiki/Cupua%C3%A7u"}];
-    const I18N_GAMES = {"pt": {"eyebrow": "Passatempo Paraense", "title": "Jogos Interativos", "sub": "Divirta-se com palavras cruzadas cheias de cultura paraense ou desafie alguém numa partida de damas!", "tabCw": "📝 Palavras Cruzadas", "tabDm": "♛ Damas (2 Jogadores)", "across": "Horizontais (→)", "down": "Verticais (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Verificar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar tudo", "clear": "↺ Limpar", "startHint": "Clique em uma casa ou dica para começar!", "meaningBtn": "Significado", "wikiBtn": "Wikipédia ↗", "okBtn": "Entendi!", "winCw": "Égua, parabéns! Você completou todas as palavras cruzadas do Pará!", "turnRed": "● Vez das Vermelhas", "turnYellow": "● Vez das Amarelas", "mustContinue": "Continue a captura com a mesma peça!", "winRed": "🏆 Vermelhas venceram!", "winYellow": "🏆 Amarelas venceram!", "undo": "↶ Desfazer", "reset": "↺ Nova Partida", "mandatory": "Captura obrigatória", "scoreTitle": "Placar da Partida", "redLabel": "Vermelhas", "yellowLabel": "Amarelas", "captured": "Capturadas:", "rulesTitle": "Regras (Damas Brasileiras · 8×8)", "rules": ["Peças comuns andam na diagonal para frente, mas capturam para frente e para trás.", "Ao chegar à última linha, a peça vira Dama (♛) e pode voar livremente pelas diagonais.", "Capturas em sequência são encadeadas automaticamente com a mesma peça."]}, "en": {"eyebrow": "Pará Pastimes", "title": "Interactive Games", "sub": "Enjoy a crossword packed with Pará culture or challenge a friend to a 2-player game of Checkers!", "tabCw": "📝 Crossword", "tabDm": "♛ Checkers (2 Players)", "across": "Across (→)", "down": "Down (↓)", "dirH": "↔ Across", "dirV": "↕ Down", "check": "✓ Check", "revealLetter": "💡 Reveal letter", "revealAll": "👁 Reveal all", "clear": "↺ Clear", "startHint": "Click a square or clue to start!", "meaningBtn": "Meaning", "wikiBtn": "Wikipedia ↗", "okBtn": "Got it!", "winCw": "Égua, congrats! You solved the entire Pará crossword!", "turnRed": "● Red's Turn", "turnYellow": "● Yellow's Turn", "mustContinue": "Keep capturing with the same piece!", "winRed": "🏆 Red wins!", "winYellow": "🏆 Yellow wins!", "undo": "↶ Undo", "reset": "↺ New Game", "mandatory": "Mandatory capture", "scoreTitle": "Match Score", "redLabel": "Red", "yellowLabel": "Yellow", "captured": "Captured:", "rulesTitle": "Rules (Brazilian Checkers · 8×8)", "rules": ["Regular pieces move diagonally forward, and capture both forward and backward.", "Reaching the back row crowns a King (♛) that flies diagonally across open squares.", "Multi-jump captures chain automatically with the same piece."]}, "es": {"eyebrow": "Pasatiempos de Pará", "title": "Juegos Interactivos", "sub": "¡Diviértete con el crucigrama de la cultura paraense o reta a alguien a una partida de damas!", "tabCw": "📝 Crucigrama", "tabDm": "♛ Damas (2 Jugadores)", "across": "Horizontales (→)", "down": "Verticales (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Comprobar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar todo", "clear": "↺ Limpiar", "startHint": "¡Haz clic en una casilla o pista para empezar!", "meaningBtn": "Significado", "wikiBtn": "Wikipedia ↗", "okBtn": "¡Entendido!", "winCw": "¡Égua, felicidades! ¡Completaste el crucigrama de Pará!", "turnRed": "● Turno de las Rojas", "turnYellow": "● Turno de las Amarillas", "mustContinue": "¡Sigue capturando con la misma ficha!", "winRed": "🏆 ¡Ganan las Rojas!", "winYellow": "🏆 ¡Ganan las Amarillas!", "undo": "↶ Deshacer", "reset": "↺ Nueva Partida", "mandatory": "Captura obligatoria", "scoreTitle": "Marcador", "redLabel": "Rojas", "yellowLabel": "Amarillas", "captured": "Capturadas:", "rulesTitle": "Reglas (Damas Brasileñas · 8×8)", "rules": ["Las fichas avanzan en diagonal hacia adelante, pero capturan hacia adelante y atrás.", "Al llegar al final, la ficha se corona Dama (♛) y vuela por las diagonales.", "Las capturas múltiples se encadenan con la misma ficha."]}, "fr": {"eyebrow": "Loisirs du Pará", "title": "Jeux Interactifs", "sub": "Amusez-vous avec des mots croisés sur la culture du Pará ou défiez un ami aux dames !", "tabCw": "📝 Mots croisés", "tabDm": "♛ Dames (2 Joueurs)", "across": "Horizontal (→)", "down": "Vertical (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Vérifier", "revealLetter": "💡 Révéler lettre", "revealAll": "👁 Tout révéler", "clear": "↺ Effacer", "startHint": "Cliquez sur une case ou un indice pour commencer !", "meaningBtn": "Sens", "wikiBtn": "Wikipédia ↗", "okBtn": "Compris !", "winCw": "Égua, bravo ! Vous avez terminé les mots croisés du Pará !", "turnRed": "● Tour des Rouges", "turnYellow": "● Tour des Jaunes", "mustContinue": "Continuez la prise avec la même pièce !", "winRed": "🏆 Les Rouges gagnent !", "winYellow": "🏆 Les Jaunes gagnent !", "undo": "↶ Annuler", "reset": "↺ Nouvelle Partie", "mandatory": "Prise obligatoire", "scoreTitle": "Score", "redLabel": "Rouges", "yellowLabel": "Jaunes", "captured": "Prises :", "rulesTitle": "Règles (Dames Brésiliennes · 8×8)", "rules": ["Les pions avancent en diagonale mais prennent en avant et en arrière.", "En atteignant la dernière ligne, le pion devient Dame (♛) volante.", "Les prises multiples s'enchaînent avec la même pièce."]}, "ar": {"eyebrow": "ألعاب بارا", "title": "ألعاب تفاعلية", "sub": "استمتع بالكلمات المتقاطعة المستوحاة من ثقافة بارا أو تحدَّ صديقاً في لعبة الداما!", "tabCw": "📝 كلمات متقاطعة", "tabDm": "♛ الداما (لاعبان)", "across": "أفقي (→)", "down": "عمودي (↓)", "dirH": "↔ أفقي", "dirV": "↕ عمودي", "check": "✓ تحقق", "revealLetter": "💡 كشف حرف", "revealAll": "👁 كشف الكل", "clear": "↺ مسح", "startHint": "انقر على مربع أو تلميح للبدء!", "meaningBtn": "المعنى", "wikiBtn": "ويكيبيديا ↗", "okBtn": "فهمت!", "winCw": "مبروك! أكملت كلمات بارا المتقاطعة بالكامل!", "turnRed": "● دور الأحمر", "turnYellow": "● دور الأصفر", "mustContinue": "واصل الأسر بنفس القطعة!", "winRed": "🏆 فاز الأحمر!", "winYellow": "🏆 فاز الأصفر!", "undo": "↶ تراجع", "reset": "↺ لعبة جديدة", "mandatory": "الأسر إلزامي", "scoreTitle": "نتيجة المباراة", "redLabel": "الأحمر", "yellowLabel": "الأصفر", "captured": "المأسورة:", "rulesTitle": "القواعد (الداما البرازيلية · 8×8)", "rules": ["تتحرك القطع العادية قطرياً للأمام، وتأسر للأمام والخلف.", "عند الوصول للصف الأخير تصبح ملكة (♛) تطير بحرية عبر الأقطار.", "الأسر المتتالي يتم تلقائياً بنفس القطعة."]}, "zh": {"eyebrow": "帕拉趣味时光", "title": "互动小游戏", "sub": "挑战充满帕拉文化的填字游戏，或与朋友来一局双人跳棋（Damas）！", "tabCw": "📝 填字游戏", "tabDm": "♛ 双人跳棋 (Damas)", "across": "横向 (→)", "down": "纵向 (↓)", "dirH": "↔ 横向", "dirV": "↕ 纵向", "check": "✓ 检查", "revealLetter": "💡 提示字母", "revealAll": "👁 显示答案", "clear": "↺ 清空", "startHint": "点击格子或提示开始游戏！", "meaningBtn": "词义", "wikiBtn": "维基百科 ↗", "okBtn": "知道了！", "winCw": "恭喜！你完成了全部帕拉文化填字！", "turnRed": "● 红方回合", "turnYellow": "● 黄方回合", "mustContinue": "请用同一枚棋子继续连跳吃子！", "winRed": "🏆 红方获胜！", "winYellow": "🏆 黄方获胜！", "undo": "↶ 悔棋", "reset": "↺ 重新开始", "mandatory": "强制吃子", "scoreTitle": "当前比分", "redLabel": "红方", "yellowLabel": "黄方", "captured": "已吃：", "rulesTitle": "规则（巴西跳棋 · 8×8）", "rules": ["普通棋子只能向前斜走，但可以向前或向后吃子。", "到达对方底线后升级为王（♛），可沿对角线自由飞行。", "可连续吃子时，必须用同一枚棋子继续。"]}, "ja": {"eyebrow": "パラ州お楽しみコーナー", "title": "インタラクティブゲーム", "sub": "パラ州の文化が詰まったクロスワードや、2人対戦のチェッカー（Damas）を楽しもう！", "tabCw": "📝 クロスワード", "tabDm": "♛ チェッカー（2人用）", "across": "ヨコ (→)", "down": "タテ (↓)", "dirH": "↔ ヨコ", "dirV": "↕ タテ", "check": "✓ 答え合わせ", "revealLetter": "💡 1文字表示", "revealAll": "👁 すべて表示", "clear": "↺ クリア", "startHint": "マスまたはヒントをクリックして開始！", "meaningBtn": "意味", "wikiBtn": "Wikipedia ↗", "okBtn": "OK！", "winCw": "おめでとう！パラ州クロスワード完全クリア！", "turnRed": "● 赤の番", "turnYellow": "● 黄の番", "mustContinue": "同じ駒で連続して取ってください！", "winRed": "🏆 赤の勝ち！", "winYellow": "🏆 黄の勝ち！", "undo": "↶ 1手戻す", "reset": "↺ 新規ゲーム", "mandatory": "取れる時は必ず取る", "scoreTitle": "スコア", "redLabel": "赤", "yellowLabel": "黄", "captured": "獲得：", "rulesTitle": "ルール（ブラジル式チェッカー · 8×8）", "rules": ["通常の駒は斜め前に進みますが、前後どちらにも駒を取れます。", "相手陣の奥に着くとキング（♛）になり、斜めに自由に動けます。", "連続取りができる場合は同じ駒で続けます。"]}, "hi": {"eyebrow": "पारा मनोरंजन", "title": "इंटरएक्टिव खेल", "sub": "पारा संस्कृति से भरे क्रॉसवर्ड का मज़ा लें या दो खिलाड़ियों के चेकर्स (Damas) में चुनौती दें!", "tabCw": "📝 क्रॉसवर्ड", "tabDm": "♛ चेकर्स (2 खिलाड़ी)", "across": "आड़ा (→)", "down": "खड़ा (↓)", "dirH": "↔ आड़ा", "dirV": "↕ खड़ा", "check": "✓ जाँचें", "revealLetter": "💡 अक्षर दिखाएँ", "revealAll": "👁 सब दिखाएँ", "clear": "↺ साफ़ करें", "startHint": "शुरू करने के लिए किसी खाने या संकेत पर क्लिक करें!", "meaningBtn": "अर्थ", "wikiBtn": "विकिपीडिया ↗", "okBtn": "समझ गया!", "winCw": "बधाई! आपने पूरा पारा क्रॉसवर्ड हल कर लिया!", "turnRed": "● लाल की बारी", "turnYellow": "● पीले की बारी", "mustContinue": "उसी मोहरे से आगे पकड़ें!", "winRed": "🏆 लाल जीता!", "winYellow": "🏆 पीला जीता!", "undo": "↶ पूर्ववत", "reset": "↺ नया खेल", "mandatory": "अनिवार्य पकड़", "scoreTitle": "मैच स्कोर", "redLabel": "लाल", "yellowLabel": "पीला", "captured": "पकड़े गए:", "rulesTitle": "नियम (ब्राज़ीलियाई चेकर्स · 8×8)", "rules": ["सामान्य मोहरे तिरछे आगे चलते हैं, पर आगे और पीछे दोनों ओर पकड़ सकते हैं।", "आख़िरी पंक्ति पर पहुँचते ही मोहरा राजा (♛) बन जाता है और तिरछा दूर तक चलता है।", "लगातार पकड़ अपने आप उसी मोहरे से जारी रहती है।"]}};
+    const I18N_GAMES = {"pt": {"eyebrow": "Passatempo Paraense", "title": "Jogos Interativos", "sub": "Divirta-se com palavras cruzadas cheias de cultura paraense ou desafie alguém numa partida de damas!", "tabCw": "📝 Palavras Cruzadas", "tabDm": "♛ Damas (2 Jogadores)", "across": "Horizontais (→)", "down": "Verticais (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Verificar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar tudo", "clear": "↺ Limpar", "startHint": "Clique em uma casa ou dica para começar!", "meaningBtn": "Significado", "wikiBtn": "Wikipédia ↗", "okBtn": "Entendi!", "winCw": "Égua, parabéns! Você completou todas as palavras cruzadas do Pará!", "turnRed": "● Vez das Vermelhas", "turnYellow": "● Vez das Amarelas", "mustContinue": "Continue a captura com a mesma peça!", "winRed": "🏆 Vermelhas venceram!", "winYellow": "🏆 Amarelas venceram!", "undo": "↶ Desfazer", "reset": "↺ Nova Partida", "mandatory": "Captura obrigatória", "scoreTitle": "Placar da Partida", "redLabel": "Vermelhas", "yellowLabel": "Amarelas", "captured": "Capturadas:", "rulesTitle": "Regras (Damas Brasileiras · 8×8)", "rules": ["Peças comuns andam na diagonal para frente, mas capturam para frente e para trás.", "Ao chegar à última linha, a peça vira Dama (♛) e pode voar livremente pelas diagonais.", "Capturas em sequência são encadeadas automaticamente com a mesma peça."], "tabPz": "🧩 Quebra-Cabeça (16 peças)", "pzPickerTitle": "Escolha uma imagem", "pzPickerHint": "Clique em duas peças para trocar de lugar (ou arraste e solte). Monte as 16 peças para revelar a história e os links!", "pzFilterAll": "Todas (12)", "pzFilterTour": "Turismo (6)", "pzFilterMenu": "Cardápio & Dicionário (6)", "pzCatTour": "Turismo", "pzCatMenu": "Cardápio", "pzCatDict": "Dicionário", "pzMoves": "Movimentos:", "pzShuffle": "🔀 Embaralhar", "pzPeek": "👁 Ver imagem", "pzSolve": "✓ Resolver", "pzNumbers": "Números", "pzSolvedBadge": "🎉 Quebra-cabeça completo!", "pzGoMenu": "Ver no Cardápio →", "pzGoDict": "Ver no Dicionário →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 Jogo da Memória", "memPairs": "Pares:", "memMoves": "Jogadas:", "memWinTitle": "🎉 Égua, parabéns! Você achou todos os pares!", "memWinStats": "Você completou em {moves} jogadas e {time}.", "memLvl6": "6 pares (12 cartas)", "memLvl8": "8 pares (16 cartas)", "memLvl10": "10 pares (20 cartas)", "memLabels": {"acai": "Açaí", "cupuacu": "Cupuaçu", "bacuri": "Bacuri", "pirarucu": "Pirarucu", "tambaqui": "Tambaqui", "mapa_pa": "Mapa do Pará", "logo_rn": "Raiz Norte", "tacaca": "Tacacá", "camarao": "Camarão", "bufalo": "Búfalo"}}, "en": {"eyebrow": "Pará Pastimes", "title": "Interactive Games", "sub": "Enjoy a crossword packed with Pará culture or challenge a friend to a 2-player game of Checkers!", "tabCw": "📝 Crossword", "tabDm": "♛ Checkers (2 Players)", "across": "Across (→)", "down": "Down (↓)", "dirH": "↔ Across", "dirV": "↕ Down", "check": "✓ Check", "revealLetter": "💡 Reveal letter", "revealAll": "👁 Reveal all", "clear": "↺ Clear", "startHint": "Click a square or clue to start!", "meaningBtn": "Meaning", "wikiBtn": "Wikipedia ↗", "okBtn": "Got it!", "winCw": "Égua, congrats! You solved the entire Pará crossword!", "turnRed": "● Red's Turn", "turnYellow": "● Yellow's Turn", "mustContinue": "Keep capturing with the same piece!", "winRed": "🏆 Red wins!", "winYellow": "🏆 Yellow wins!", "undo": "↶ Undo", "reset": "↺ New Game", "mandatory": "Mandatory capture", "scoreTitle": "Match Score", "redLabel": "Red", "yellowLabel": "Yellow", "captured": "Captured:", "rulesTitle": "Rules (Brazilian Checkers · 8×8)", "rules": ["Regular pieces move diagonally forward, and capture both forward and backward.", "Reaching the back row crowns a King (♛) that flies diagonally across open squares.", "Multi-jump captures chain automatically with the same piece."], "tabPz": "🧩 Puzzle (16 pcs)", "pzPickerTitle": "Choose an image", "pzPickerHint": "Click two pieces to swap them (or drag and drop). Complete all 16 pieces to unlock the description and links!", "pzFilterAll": "All (12)", "pzFilterTour": "Tourism (6)", "pzFilterMenu": "Menu & Dictionary (6)", "pzCatTour": "Tourism", "pzCatMenu": "Menu", "pzCatDict": "Dictionary", "pzMoves": "Moves:", "pzShuffle": "🔀 Shuffle", "pzPeek": "👁 Peek", "pzSolve": "✓ Solve", "pzNumbers": "Numbers", "pzSolvedBadge": "🎉 Puzzle complete!", "pzGoMenu": "View in Menu →", "pzGoDict": "View in Dictionary →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 Memory Game", "memPairs": "Pairs:", "memMoves": "Moves:", "memWinTitle": "🎉 Congrats! You found all pairs!", "memWinStats": "Completed in {moves} moves and {time}.", "memLvl6": "6 pairs (12 cards)", "memLvl8": "8 pairs (16 cards)", "memLvl10": "10 pairs (20 cards)", "memLabels": {"acai": "Açaí", "cupuacu": "Cupuaçu", "bacuri": "Bacuri", "pirarucu": "Pirarucu", "tambaqui": "Tambaqui", "mapa_pa": "Pará Map", "logo_rn": "Raiz Norte", "tacaca": "Tacacá", "camarao": "Shrimp", "bufalo": "Buffalo"}}, "es": {"eyebrow": "Pasatiempos de Pará", "title": "Juegos Interactivos", "sub": "¡Diviértete con el crucigrama de la cultura paraense o reta a alguien a una partida de damas!", "tabCw": "📝 Crucigrama", "tabDm": "♛ Damas (2 Jugadores)", "across": "Horizontales (→)", "down": "Verticales (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Comprobar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar todo", "clear": "↺ Limpiar", "startHint": "¡Haz clic en una casilla o pista para empezar!", "meaningBtn": "Significado", "wikiBtn": "Wikipedia ↗", "okBtn": "¡Entendido!", "winCw": "¡Égua, felicidades! ¡Completaste el crucigrama de Pará!", "turnRed": "● Turno de las Rojas", "turnYellow": "● Turno de las Amarillas", "mustContinue": "¡Sigue capturando con la misma ficha!", "winRed": "🏆 ¡Ganan las Rojas!", "winYellow": "🏆 ¡Ganan las Amarillas!", "undo": "↶ Deshacer", "reset": "↺ Nueva Partida", "mandatory": "Captura obligatoria", "scoreTitle": "Marcador", "redLabel": "Rojas", "yellowLabel": "Amarillas", "captured": "Capturadas:", "rulesTitle": "Reglas (Damas Brasileñas · 8×8)", "rules": ["Las fichas avanzan en diagonal hacia adelante, pero capturan hacia adelante y atrás.", "Al llegar al final, la ficha se corona Dama (♛) y vuela por las diagonales.", "Las capturas múltiples se encadenan con la misma ficha."], "tabPz": "🧩 Rompecabezas (16 pzs)", "pzPickerTitle": "Elige una imagen", "pzPickerHint": "Haz clic en dos piezas para intercambiarlas (o arrastra y suelta). ¡Completa las 16 piezas para revelar la descripción y enlaces!", "pzFilterAll": "Todas (12)", "pzFilterTour": "Turismo (6)", "pzFilterMenu": "Menú y Diccionario (6)", "pzCatTour": "Turismo", "pzCatMenu": "Menú", "pzCatDict": "Diccionario", "pzMoves": "Movimientos:", "pzShuffle": "🔀 Mezclar", "pzPeek": "👁 Ver imagen", "pzSolve": "✓ Resolver", "pzNumbers": "Números", "pzSolvedBadge": "🎉 ¡Rompecabezas completo!", "pzGoMenu": "Ver en Menú →", "pzGoDict": "Ver en Diccionario →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 Memoria", "memPairs": "Pares:", "memMoves": "Jugadas:", "memWinTitle": "🎉 ¡Felicidades! ¡Encontraste todos los pares!", "memWinStats": "Completado en {moves} jugadas y {time}.", "memLvl6": "6 pares (12 cartas)", "memLvl8": "8 pares (16 cartas)", "memLvl10": "10 pares (20 cartas)", "memLabels": {"acai": "Açaí", "cupuacu": "Cupuaçu", "bacuri": "Bacuri", "pirarucu": "Pirarucú", "tambaqui": "Tambaquí", "mapa_pa": "Mapa de Pará", "logo_rn": "Raiz Norte", "tacaca": "Tacacá", "camarao": "Camarón", "bufalo": "Búfalo"}}, "fr": {"eyebrow": "Loisirs du Pará", "title": "Jeux Interactifs", "sub": "Amusez-vous avec des mots croisés sur la culture du Pará ou défiez un ami aux dames !", "tabCw": "📝 Mots croisés", "tabDm": "♛ Dames (2 Joueurs)", "across": "Horizontal (→)", "down": "Vertical (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Vérifier", "revealLetter": "💡 Révéler lettre", "revealAll": "👁 Tout révéler", "clear": "↺ Effacer", "startHint": "Cliquez sur une case ou un indice pour commencer !", "meaningBtn": "Sens", "wikiBtn": "Wikipédia ↗", "okBtn": "Compris !", "winCw": "Égua, bravo ! Vous avez terminé les mots croisés du Pará !", "turnRed": "● Tour des Rouges", "turnYellow": "● Tour des Jaunes", "mustContinue": "Continuez la prise avec la même pièce !", "winRed": "🏆 Les Rouges gagnent !", "winYellow": "🏆 Les Jaunes gagnent !", "undo": "↶ Annuler", "reset": "↺ Nouvelle Partie", "mandatory": "Prise obligatoire", "scoreTitle": "Score", "redLabel": "Rouges", "yellowLabel": "Jaunes", "captured": "Prises :", "rulesTitle": "Règles (Dames Brésiliennes · 8×8)", "rules": ["Les pions avancent en diagonale mais prennent en avant et en arrière.", "En atteignant la dernière ligne, le pion devient Dame (♛) volante.", "Les prises multiples s'enchaînent avec la même pièce."], "tabPz": "🧩 Puzzle (16 pcs)", "pzPickerTitle": "Choisissez une image", "pzPickerHint": "Cliquez sur deux pièces pour les échanger (ou glissez-déposez). Assemblez les 16 pièces pour révéler la description et les liens !", "pzFilterAll": "Toutes (12)", "pzFilterTour": "Tourisme (6)", "pzFilterMenu": "Carte & Dictionnaire (6)", "pzCatTour": "Tourisme", "pzCatMenu": "Carte", "pzCatDict": "Dictionnaire", "pzMoves": "Coups :", "pzShuffle": "🔀 Mélanger", "pzPeek": "👁 Aperçu", "pzSolve": "✓ Résoudre", "pzNumbers": "Numéros", "pzSolvedBadge": "🎉 Puzzle terminé !", "pzGoMenu": "Voir la Carte →", "pzGoDict": "Voir le Dictionnaire →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 Jeu de Mémoire", "memPairs": "Paires :", "memMoves": "Coups :", "memWinTitle": "🎉 Bravo ! Toutes les paires sont trouvées !", "memWinStats": "Terminé en {moves} coups et {time}.", "memLvl6": "6 paires (12 cartes)", "memLvl8": "8 paires (16 cartes)", "memLvl10": "10 paires (20 cartes)", "memLabels": {"acai": "Açaí", "cupuacu": "Cupuaçu", "bacuri": "Bacuri", "pirarucu": "Pirarucu", "tambaqui": "Tambaqui", "mapa_pa": "Carte du Pará", "logo_rn": "Raiz Norte", "tacaca": "Tacacá", "camarao": "Crevette", "bufalo": "Buffle"}}, "ar": {"eyebrow": "ألعاب بارا", "title": "ألعاب تفاعلية", "sub": "استمتع بالكلمات المتقاطعة المستوحاة من ثقافة بارا أو تحدَّ صديقاً في لعبة الداما!", "tabCw": "📝 كلمات متقاطعة", "tabDm": "♛ الداما (لاعبان)", "across": "أفقي (→)", "down": "عمودي (↓)", "dirH": "↔ أفقي", "dirV": "↕ عمودي", "check": "✓ تحقق", "revealLetter": "💡 كشف حرف", "revealAll": "👁 كشف الكل", "clear": "↺ مسح", "startHint": "انقر على مربع أو تلميح للبدء!", "meaningBtn": "المعنى", "wikiBtn": "ويكيبيديا ↗", "okBtn": "فهمت!", "winCw": "مبروك! أكملت كلمات بارا المتقاطعة بالكامل!", "turnRed": "● دور الأحمر", "turnYellow": "● دور الأصفر", "mustContinue": "واصل الأسر بنفس القطعة!", "winRed": "🏆 فاز الأحمر!", "winYellow": "🏆 فاز الأصفر!", "undo": "↶ تراجع", "reset": "↺ لعبة جديدة", "mandatory": "الأسر إلزامي", "scoreTitle": "نتيجة المباراة", "redLabel": "الأحمر", "yellowLabel": "الأصفر", "captured": "المأسورة:", "rulesTitle": "القواعد (الداما البرازيلية · 8×8)", "rules": ["تتحرك القطع العادية قطرياً للأمام، وتأسر للأمام والخلف.", "عند الوصول للصف الأخير تصبح ملكة (♛) تطير بحرية عبر الأقطار.", "الأسر المتتالي يتم تلقائياً بنفس القطعة."], "tabPz": "🧩 أحجية (16 قطعة)", "pzPickerTitle": "اختر صورة", "pzPickerHint": "انقر على قطعتين لتبديلهما (أو اسحب وأفلت). أكمل الـ 16 قطعة لعرض الوصف والروابط!", "pzFilterAll": "الكل (12)", "pzFilterTour": "السياحة (6)", "pzFilterMenu": "القائمة والقاموس (6)", "pzCatTour": "السياحة", "pzCatMenu": "القائمة", "pzCatDict": "القاموس", "pzMoves": "الحركات:", "pzShuffle": "🔀 خلط", "pzPeek": "👁 معاينة", "pzSolve": "✓ حل", "pzNumbers": "الأرقام", "pzSolvedBadge": "🎉 اكتملت الأحجية!", "pzGoMenu": "عرض في القائمة →", "pzGoDict": "عرض في القاموس →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 لعبة الذاكرة", "memPairs": "الأزواج:", "memMoves": "المحاولات:", "memWinTitle": "🎉 مبروك! لقد وجدت جميع الأزواج!", "memWinStats": "أكملت اللعبة في {moves} محاولة و{time}.", "memLvl6": "6 أزواج (12 بطاقة)", "memLvl8": "8 أزواج (16 بطاقة)", "memLvl10": "10 أزواج (20 بطاقة)", "memLabels": {"acai": "أساي", "cupuacu": "كوبواسو", "bacuri": "باكوري", "pirarucu": "بيراروكو", "tambaqui": "تامباكي", "mapa_pa": "خريطة بارا", "logo_rn": "Raiz Norte", "tacaca": "تاكاكا", "camarao": "روبيان", "bufalo": "جاموس"}}, "zh": {"eyebrow": "帕拉趣味时光", "title": "互动小游戏", "sub": "挑战充满帕拉文化的填字游戏，或与朋友来一局双人跳棋（Damas）！", "tabCw": "📝 填字游戏", "tabDm": "♛ 双人跳棋 (Damas)", "across": "横向 (→)", "down": "纵向 (↓)", "dirH": "↔ 横向", "dirV": "↕ 纵向", "check": "✓ 检查", "revealLetter": "💡 提示字母", "revealAll": "👁 显示答案", "clear": "↺ 清空", "startHint": "点击格子或提示开始游戏！", "meaningBtn": "词义", "wikiBtn": "维基百科 ↗", "okBtn": "知道了！", "winCw": "恭喜！你完成了全部帕拉文化填字！", "turnRed": "● 红方回合", "turnYellow": "● 黄方回合", "mustContinue": "请用同一枚棋子继续连跳吃子！", "winRed": "🏆 红方获胜！", "winYellow": "🏆 黄方获胜！", "undo": "↶ 悔棋", "reset": "↺ 重新开始", "mandatory": "强制吃子", "scoreTitle": "当前比分", "redLabel": "红方", "yellowLabel": "黄方", "captured": "已吃：", "rulesTitle": "规则（巴西跳棋 · 8×8）", "rules": ["普通棋子只能向前斜走，但可以向前或向后吃子。", "到达对方底线后升级为王（♛），可沿对角线自由飞行。", "可连续吃子时，必须用同一枚棋子继续。"], "tabPz": "🧩 16片拼图", "pzPickerTitle": "选择一张图片", "pzPickerHint": "点击两块拼图即可互换位置（也可拖放）。拼齐16块即可查看介绍与相关链接！", "pzFilterAll": "全部 (12)", "pzFilterTour": "旅游景点 (6)", "pzFilterMenu": "菜单与词典 (6)", "pzCatTour": "旅游", "pzCatMenu": "菜单", "pzCatDict": "词典", "pzMoves": "步数：", "pzShuffle": "🔀 打乱", "pzPeek": "👁 预览", "pzSolve": "✓ 完成", "pzNumbers": "编号", "pzSolvedBadge": "🎉 拼图完成！", "pzGoMenu": "在菜单中查看 →", "pzGoDict": "在词典中查看 →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 记忆翻牌", "memPairs": "配对：", "memMoves": "步数：", "memWinTitle": "🎉 恭喜！你找到了全部配对！", "memWinStats": "共用 {moves} 步，耗时 {time}。", "memLvl6": "6对（12张）", "memLvl8": "8对（16张）", "memLvl10": "10对（20张）", "memLabels": {"acai": "阿萨伊果", "cupuacu": "古布阿苏果", "bacuri": "巴库里果", "pirarucu": "巨骨舌鱼", "tambaqui": "坦巴基鱼", "mapa_pa": "帕拉州地图", "logo_rn": "Raiz Norte", "tacaca": "塔卡卡汤", "camarao": "大虾", "bufalo": "水牛"}}, "ja": {"eyebrow": "パラ州お楽しみコーナー", "title": "インタラクティブゲーム", "sub": "パラ州の文化が詰まったクロスワードや、2人対戦のチェッカー（Damas）を楽しもう！", "tabCw": "📝 クロスワード", "tabDm": "♛ チェッカー（2人用）", "across": "ヨコ (→)", "down": "タテ (↓)", "dirH": "↔ ヨコ", "dirV": "↕ タテ", "check": "✓ 答え合わせ", "revealLetter": "💡 1文字表示", "revealAll": "👁 すべて表示", "clear": "↺ クリア", "startHint": "マスまたはヒントをクリックして開始！", "meaningBtn": "意味", "wikiBtn": "Wikipedia ↗", "okBtn": "OK！", "winCw": "おめでとう！パラ州クロスワード完全クリア！", "turnRed": "● 赤の番", "turnYellow": "● 黄の番", "mustContinue": "同じ駒で連続して取ってください！", "winRed": "🏆 赤の勝ち！", "winYellow": "🏆 黄の勝ち！", "undo": "↶ 1手戻す", "reset": "↺ 新規ゲーム", "mandatory": "取れる時は必ず取る", "scoreTitle": "スコア", "redLabel": "赤", "yellowLabel": "黄", "captured": "獲得：", "rulesTitle": "ルール（ブラジル式チェッカー · 8×8）", "rules": ["通常の駒は斜め前に進みますが、前後どちらにも駒を取れます。", "相手陣の奥に着くとキング（♛）になり、斜めに自由に動けます。", "連続取りができる場合は同じ駒で続けます。"], "tabPz": "🧩 パズル (16ピース)", "pzPickerTitle": "画像を選ぶ", "pzPickerHint": "2つのピースをクリックして入れ替え（ドラッグ＆ドロップも可）。16ピース揃えると解説とリンクが表示されます！", "pzFilterAll": "すべて (12)", "pzFilterTour": "観光 (6)", "pzFilterMenu": "メニュー＆辞典 (6)", "pzCatTour": "観光", "pzCatMenu": "メニュー", "pzCatDict": "辞典", "pzMoves": "手数：", "pzShuffle": "🔀 シャッフル", "pzPeek": "👁 完成図", "pzSolve": "✓ 解く", "pzNumbers": "番号", "pzSolvedBadge": "🎉 パズル完成！", "pzGoMenu": "メニューで見る →", "pzGoDict": "辞典で見る →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 神経衰弱", "memPairs": "ペア：", "memMoves": "手数：", "memWinTitle": "🎉 おめでとう！全ペア発見！", "memWinStats": "{moves}手・{time}でクリア！", "memLvl6": "6ペア（12枚）", "memLvl8": "8ペア（16枚）", "memLvl10": "10ペア（20枚）", "memLabels": {"acai": "アサイー", "cupuacu": "クプアス", "bacuri": "バクリ", "pirarucu": "ピラルクー", "tambaqui": "タンバキ", "mapa_pa": "パラ州地図", "logo_rn": "Raiz Norte", "tacaca": "タカカ", "camarao": "海老", "bufalo": "水牛"}}, "hi": {"eyebrow": "पारा मनोरंजन", "title": "इंटरएक्टिव खेल", "sub": "पारा संस्कृति से भरे क्रॉसवर्ड का मज़ा लें या दो खिलाड़ियों के चेकर्स (Damas) में चुनौती दें!", "tabCw": "📝 क्रॉसवर्ड", "tabDm": "♛ चेकर्स (2 खिलाड़ी)", "across": "आड़ा (→)", "down": "खड़ा (↓)", "dirH": "↔ आड़ा", "dirV": "↕ खड़ा", "check": "✓ जाँचें", "revealLetter": "💡 अक्षर दिखाएँ", "revealAll": "👁 सब दिखाएँ", "clear": "↺ साफ़ करें", "startHint": "शुरू करने के लिए किसी खाने या संकेत पर क्लिक करें!", "meaningBtn": "अर्थ", "wikiBtn": "विकिपीडिया ↗", "okBtn": "समझ गया!", "winCw": "बधाई! आपने पूरा पारा क्रॉसवर्ड हल कर लिया!", "turnRed": "● लाल की बारी", "turnYellow": "● पीले की बारी", "mustContinue": "उसी मोहरे से आगे पकड़ें!", "winRed": "🏆 लाल जीता!", "winYellow": "🏆 पीला जीता!", "undo": "↶ पूर्ववत", "reset": "↺ नया खेल", "mandatory": "अनिवार्य पकड़", "scoreTitle": "मैच स्कोर", "redLabel": "लाल", "yellowLabel": "पीला", "captured": "पकड़े गए:", "rulesTitle": "नियम (ब्राज़ीलियाई चेकर्स · 8×8)", "rules": ["सामान्य मोहरे तिरछे आगे चलते हैं, पर आगे और पीछे दोनों ओर पकड़ सकते हैं।", "आख़िरी पंक्ति पर पहुँचते ही मोहरा राजा (♛) बन जाता है और तिरछा दूर तक चलता है।", "लगातार पकड़ अपने आप उसी मोहरे से जारी रहती है।"], "tabPz": "🧩 पज़ल (16 टुकड़े)", "pzPickerTitle": "एक छवि चुनें", "pzPickerHint": "दो टुकड़ों को बदलने के लिए क्लिक करें (या ड्रैग-ड्रॉप करें)। विवरण और लिंक देखने के लिए सभी 16 टुकड़े जोड़ें!", "pzFilterAll": "सभी (12)", "pzFilterTour": "पर्यटन (6)", "pzFilterMenu": "मेनू और शब्दकोश (6)", "pzCatTour": "पर्यटन", "pzCatMenu": "मेनू", "pzCatDict": "शब्दकोश", "pzMoves": "चालें:", "pzShuffle": "🔀 मिलाएँ", "pzPeek": "👁 छवि देखें", "pzSolve": "✓ हल करें", "pzNumbers": "नंबर", "pzSolvedBadge": "🎉 पज़ल पूरा हुआ!", "pzGoMenu": "मेनू में देखें →", "pzGoDict": "शब्दकोश में देखें →", "pzGoMaps": "Google Maps ↗", "pzGoWiki": "Wikimedia ↗", "tabMem": "🃏 मेमोरी गेम", "memPairs": "जोड़े:", "memMoves": "चालें:", "memWinTitle": "🎉 बधाई! आपने सभी जोड़े खोज लिए!", "memWinStats": "{moves} चालों और {time} में पूरा किया।", "memLvl6": "6 जोड़े (12 कार्ड)", "memLvl8": "8 जोड़े (16 कार्ड)", "memLvl10": "10 जोड़े (20 कार्ड)", "memLabels": {"acai": "असाई", "cupuacu": "कुपुआसू", "bacuri": "बाकुरी", "pirarucu": "पिरारुकु", "tambaqui": "तम्बाकी", "mapa_pa": "पारा नक्शा", "logo_rn": "Raiz Norte", "tacaca": "ताकाका", "camarao": "झींगा", "bufalo": "भैंस"}}};
     const gTxt = (k) => (I18N_GAMES[currentLang] && I18N_GAMES[currentLang][k]) || I18N_GAMES.pt[k];
 
     let activeGameTab = 'crossword';
@@ -1888,10 +2190,16 @@
       activeGameTab = tab;
       document.getElementById('gamePanelCrossword').classList.toggle('hidden', tab !== 'crossword');
       document.getElementById('gamePanelCheckers').classList.toggle('hidden', tab !== 'checkers');
+      document.getElementById('gamePanelPuzzle').classList.toggle('hidden', tab !== 'puzzle');
+      document.getElementById('gamePanelMemory').classList.toggle('hidden', tab !== 'memory');
       const bCw = document.getElementById('tabBtnCrossword');
       const bDm = document.getElementById('tabBtnCheckers');
+      const bPz = document.getElementById('tabBtnPuzzle');
+      const bMem = document.getElementById('tabBtnMemory');
       bCw.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'crossword' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
       bDm.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'checkers' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
+      bPz.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'puzzle' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
+      bMem.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'memory' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
     }
 
     function applyGamesI18n() {
@@ -1925,6 +2233,36 @@
       }
       if (dmBoard.length) {
         updateDmHud();
+      }
+      setId('tabBtnPuzzle', gTxt('tabPz'));
+      setId('pzPickerTitle', gTxt('pzPickerTitle'));
+      setId('pzPickerHint', gTxt('pzPickerHint'));
+      setId('pzBtnShuffle', gTxt('pzShuffle'));
+      setId('pzBtnPeek', gTxt('pzPeek'));
+      setId('pzBtnSolve', gTxt('pzSolve'));
+      setId('pzNumbersLabel', gTxt('pzNumbers'));
+      setId('pzSolvedBadge', gTxt('pzSolvedBadge'));
+      document.querySelectorAll('[data-pz-filter]').forEach(btn => {
+        const f = btn.dataset.pzFilter;
+        btn.textContent = f === 'all' ? gTxt('pzFilterAll') : f === 'turismo' ? gTxt('pzFilterTour') : gTxt('pzFilterMenu');
+      });
+      if (pzItems.length) {
+        renderPzPicker();
+        updatePzHud();
+        if (isPzSolved()) showPzSolvedCard();
+      }
+      setId('tabBtnMemory', gTxt('tabMem'));
+      setId('memBtnReset', gTxt('reset'));
+      setId('memWinTitle', gTxt('memWinTitle'));
+      const selLvl = document.getElementById('memLevelSelect');
+      if (selLvl && selLvl.options.length >= 3) {
+        selLvl.options[0].textContent = gTxt('memLvl6');
+        selLvl.options[1].textContent = gTxt('memLvl8');
+        selLvl.options[2].textContent = gTxt('memLvl10');
+      }
+      if (memCards.length) {
+        renderMemBoard();
+        updateMemHud();
       }
     }
 
@@ -2023,6 +2361,8 @@
           cwChecked = false;
           if (ch) moveCwStep(1);
           updateCwProgress();
+          updateCwActiveClue();
+          renderCwClues();
         });
         inp.addEventListener('keydown', (e) => {
           if (e.key === 'Backspace' && !cwUser[r][c]) {
@@ -2100,7 +2440,8 @@
       const box = document.getElementById('cwActiveClue');
       if (idx < 0) { box.textContent = gTxt('startHint'); return; }
       const w = CW_WORDS[idx];
-      box.innerHTML = `<span class="font-black text-marajo">${w.num}${w.dir === 'H' ? '→' : '↓'}</span> ${escapeHtml(w.clue)} <button type="button" data-wm-open="${idx}" class="ms-2 underline text-floresta font-extrabold">${escapeHtml(gTxt('meaningBtn'))}?</button>`;
+      const done = isWordComplete(w);
+      box.innerHTML = `<span class="font-black text-marajo">${w.num}${w.dir === 'H' ? '→' : '↓'}</span> ${escapeHtml(w.clue)}${done ? ` <button type="button" data-wm-open="${idx}" class="ms-2 underline text-floresta font-extrabold">📖 ${escapeHtml(gTxt('meaningBtn'))}</button>` : ''}`;
       const b = box.querySelector('[data-wm-open]');
       if (b) b.addEventListener('click', () => openWordMeaning(idx));
     }
@@ -2114,7 +2455,7 @@
           <button type="button" data-cw-clue="${idx}" class="text-start flex-1 leading-snug ${done ? 'line-through text-floresta font-bold' : 'text-tinta'}">
             <span class="font-black text-marajo">${w.num}.</span> ${escapeHtml(w.clue)}
           </button>
-          <button type="button" data-wm-open="${idx}" title="${escapeHtml(gTxt('meaningBtn'))}" class="shrink-0 w-5 h-5 rounded-full border border-tinta bg-tucupi text-tinta text-[10px] font-black leading-none flex items-center justify-center hover:bg-tucupi-light">?</button>
+          ${done ? `<button type="button" data-wm-open="${idx}" title="${escapeHtml(gTxt('meaningBtn'))}" class="shrink-0 w-5 h-5 rounded-full border border-tinta bg-floresta text-creme text-[10px] font-black leading-none flex items-center justify-center hover:bg-marajo">?</button>` : ''}
         </li>`;
       };
       document.getElementById('cwAcrossList').innerHTML = CW_WORDS.map((w, i) => w.dir === 'H' ? makeItem(w, i) : '').join('');
@@ -2133,11 +2474,15 @@
           openWordMeaning(Number(btn.dataset.wmOpen));
         });
       });
+      if (typeof applyTermLinks === 'function') {
+        applyTermLinks(document.getElementById('cwAcrossList'));
+        applyTermLinks(document.getElementById('cwDownList'));
+      }
     }
 
     function openWordMeaning(idx) {
       const w = CW_WORDS[idx];
-      if (!w) return;
+      if (!w || !isWordComplete(w)) return;
       document.getElementById('wmCat').textContent = w.cat;
       document.getElementById('wmTitle').textContent = w.display;
       document.getElementById('wmBody').textContent = w.meaning;
@@ -2386,6 +2731,548 @@
       }
     }
 
+
+    // --- Quebra-Cabeça 4x4 (16 peças) ---
+    let pzItems = [];
+    let pzFilter = 'all';
+    let pzCurrentId = 'tour_belem';
+    let pzOrder = []; // length 16; pzOrder[slot] = originalPieceIndex (0..15)
+    let pzSelectedSlot = null;
+    let pzMoves = 0;
+
+    function buildPzItems() {
+      const list = [];
+      // 6 Tourist images
+      MAP_STOPS.forEach(s => {
+        const tp = TOURIST_PHOTOS[s.id];
+        if (!tp) return;
+        list.push({
+          id: `tour_${s.id}`,
+          group: 'turismo',
+          src: tp.src,
+          stopId: s.id,
+          getTitle: () => stopText(s, 'tourTitle'),
+          getDesc: () => stopText(s, 'tourCaption') + ' — ' + stopText(s, 'description'),
+          targetCat: s.targetCat,
+          dictTerm: s.dictTerm !== 'AMÔ' ? s.dictTerm : null,
+          mapsUrl: tp.mapsUrl,
+          wikimediaUrl: tp.wikimediaUrl
+        });
+      });
+      // 6 Menu / Dictionary images
+      const dishDictMap = {
+        tacaca: 'Tucupi',
+        manicoba: 'Maniva / Maniçoba',
+        arroz_paraense: 'Jambu',
+        acai: 'Açaí do Grosso',
+        pasteizinhos: null,
+        tuchaua: null
+      };
+      Object.values(PHOTOS).forEach(p => {
+        list.push({
+          id: `dish_${p.id}`,
+          group: 'cardapio',
+          src: p.src,
+          photoId: p.id,
+          getTitle: () => photoTitle(p),
+          getDesc: () => photoDesc(p),
+          targetCat: p.cat,
+          dictTerm: dishDictMap[p.id] || null,
+          mapsUrl: null,
+          wikimediaUrl: null
+        });
+      });
+      return list;
+    }
+
+    function getCurrentPz() {
+      return pzItems.find(x => x.id === pzCurrentId) || pzItems[0];
+    }
+
+    function isPzSolved() {
+      return pzOrder.length === 16 && pzOrder.every((v, i) => v === i);
+    }
+
+    function shufflePzOrder() {
+      const arr = Array.from({ length: 16 }, (_, i) => i);
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      } while (arr.every((v, i) => v === i));
+      return arr;
+    }
+
+    function initPuzzle() {
+      pzItems = buildPzItems();
+      pzOrder = shufflePzOrder();
+      pzSelectedSlot = null;
+      pzMoves = 0;
+      renderPzPicker();
+      renderPzBoard();
+      updatePzHud();
+      document.getElementById('pzSolvedCard').classList.add('hidden');
+    }
+
+    function loadPuzzle(id) {
+      pzCurrentId = id;
+      pzOrder = shufflePzOrder();
+      pzSelectedSlot = null;
+      pzMoves = 0;
+      document.getElementById('pzSolvedCard').classList.add('hidden');
+      renderPzPicker();
+      renderPzBoard();
+      updatePzHud();
+    }
+
+    function renderPzPicker() {
+      const grid = document.getElementById('pzPickerGrid');
+      const filtered = pzFilter === 'all' ? pzItems : pzItems.filter(x => x.group === pzFilter);
+      grid.innerHTML = filtered.map(item => {
+        const active = item.id === pzCurrentId;
+        const badge = item.group === 'turismo' ? gTxt('pzCatTour') : (item.dictTerm ? `${gTxt('pzCatMenu')} · ${gTxt('pzCatDict')}` : gTxt('pzCatMenu'));
+        return `<button type="button" data-pz-pick="${item.id}" class="text-start rounded-xl border-2 border-tinta overflow-hidden transition-transform hover:scale-[1.02] ${active ? 'ring-2 ring-marajo bg-tucupi/40' : 'bg-creme'}">
+          <div class="relative h-20 overflow-hidden border-b border-tinta/30 bg-tinta/10">
+            <img src="${item.src}" alt="${escapeHtml(item.getTitle())}" class="w-full h-full object-cover" />
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-tinta/80 text-creme text-[9px] font-extrabold">${escapeHtml(badge)}</span>
+          </div>
+          <div class="px-2 py-1.5 text-[11px] font-extrabold text-tinta leading-tight truncate">${escapeHtml(item.getTitle())}</div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('[data-pz-pick]').forEach(btn => {
+        btn.addEventListener('click', () => loadPuzzle(btn.dataset.pzPick));
+      });
+    }
+
+    function renderPzBoard() {
+      const board = document.getElementById('pzBoard');
+      const item = getCurrentPz();
+      if (!item) return;
+      const showNums = document.getElementById('pzNumbersToggle')?.checked ?? true;
+      const solved = isPzSolved();
+      board.classList.toggle('is-solved', solved);
+      document.getElementById('pzPreviewImg').src = item.src;
+
+      let dragSrcSlot = null;
+      board.innerHTML = pzOrder.map((origIdx, slot) => {
+        const origR = Math.floor(origIdx / 4);
+        const origC = origIdx % 4;
+        const posX = (origC / 3) * 100;
+        const posY = (origR / 3) * 100;
+        const isSel = pzSelectedSlot === slot;
+        const isRight = origIdx === slot && !solved;
+        return `<div class="pz-piece ${isSel ? 'is-selected' : ''} ${isRight ? 'is-right' : ''}" draggable="${!solved}" data-pz-slot="${slot}" style="background-image:url('${item.src}');background-position:${posX}% ${posY}%;">
+          ${showNums ? `<span class="pz-piece-num">${origIdx + 1}</span>` : ''}
+        </div>`;
+      }).join('');
+
+      if (solved) return;
+
+      board.querySelectorAll('.pz-piece').forEach(el => {
+        const slot = Number(el.dataset.pzSlot);
+        el.addEventListener('click', () => {
+          if (pzSelectedSlot === null) {
+            pzSelectedSlot = slot;
+            renderPzBoard();
+          } else if (pzSelectedSlot === slot) {
+            pzSelectedSlot = null;
+            renderPzBoard();
+          } else {
+            swapPzSlots(pzSelectedSlot, slot);
+          }
+        });
+        el.addEventListener('dragstart', e => {
+          dragSrcSlot = slot;
+          e.dataTransfer.setData('text/plain', String(slot));
+        });
+        el.addEventListener('dragover', e => e.preventDefault());
+        el.addEventListener('drop', e => {
+          e.preventDefault();
+          const from = dragSrcSlot !== null ? dragSrcSlot : Number(e.dataTransfer.getData('text/plain'));
+          if (!Number.isNaN(from) && from !== slot) {
+            swapPzSlots(from, slot);
+          }
+          dragSrcSlot = null;
+        });
+      });
+    }
+
+    function swapPzSlots(a, b) {
+      [pzOrder[a], pzOrder[b]] = [pzOrder[b], pzOrder[a]];
+      pzSelectedSlot = null;
+      pzMoves++;
+      renderPzBoard();
+      updatePzHud();
+      if (isPzSolved()) {
+        showPzSolvedCard();
+      }
+    }
+
+    function updatePzHud() {
+      const item = getCurrentPz();
+      if (!item) return;
+      const right = pzOrder.reduce((acc, v, i) => acc + (v === i ? 1 : 0), 0);
+      const catLabel = item.group === 'turismo' ? gTxt('pzCatTour') : (item.dictTerm ? `${gTxt('pzCatMenu')} · ${gTxt('pzCatDict')}` : gTxt('pzCatMenu'));
+      document.getElementById('pzCurrentCat').textContent = catLabel;
+      document.getElementById('pzCurrentTitle').textContent = item.getTitle();
+      document.getElementById('pzMovesBadge').textContent = `${gTxt('pzMoves')} ${pzMoves}`;
+      document.getElementById('pzRightBadge').textContent = `${right} / 16`;
+    }
+
+    function showPzSolvedCard() {
+      const item = getCurrentPz();
+      if (!item) return;
+      document.getElementById('pzSolvedTitle').textContent = item.getTitle();
+      document.getElementById('pzSolvedDesc').textContent = item.getDesc();
+      const acts = [];
+      if (item.targetCat) {
+        acts.push(`<button type="button" data-pz-go-menu="${item.targetCat}" class="btn-ink px-3 py-1.5 rounded-xl bg-floresta text-creme text-xs font-extrabold">${escapeHtml(gTxt('pzGoMenu'))}</button>`);
+      }
+      if (item.dictTerm) {
+        acts.push(`<button type="button" data-pz-go-dict="${escapeHtml(item.dictTerm)}" class="btn-ink px-3 py-1.5 rounded-xl bg-coral text-tinta text-xs font-extrabold">${escapeHtml(gTxt('pzGoDict'))}</button>`);
+      }
+      if (item.mapsUrl) {
+        acts.push(`<a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-ink px-3 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold">${escapeHtml(gTxt('pzGoMaps'))}</a>`);
+      }
+      if (item.wikimediaUrl) {
+        acts.push(`<a href="${item.wikimediaUrl}" target="_blank" rel="noopener noreferrer" class="btn-ink px-3 py-1.5 rounded-xl bg-creme-card text-marajo text-xs font-extrabold">${escapeHtml(gTxt('pzGoWiki'))}</a>`);
+      }
+      const box = document.getElementById('pzSolvedActions');
+      box.innerHTML = acts.join('');
+      box.querySelectorAll('[data-pz-go-menu]').forEach(b => b.addEventListener('click', () => navigate('cardapio', { cat: b.dataset.pzGoMenu })));
+      box.querySelectorAll('[data-pz-go-dict]').forEach(b => b.addEventListener('click', () => navigate('dicionario', { dictTerm: b.dataset.pzGoDict })));
+      document.getElementById('pzSolvedCard').classList.remove('hidden');
+      if (typeof applyTermLinks === 'function') applyTermLinks(document.getElementById('pzSolvedDesc'));
+    }
+
+
+    // --- Jogo da Memória ---
+    const MEM_DECK_IDS = ['acai', 'cupuacu', 'bacuri', 'pirarucu', 'tambaqui', 'mapa_pa', 'logo_rn', 'tacaca', 'camarao', 'bufalo'];
+    const MEM_SVGS = {"acai": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M22 18 Q50 10 78 30\" stroke=\"#1B4D3E\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>\n      <path d=\"M50 18 L50 38 M38 22 L32 45 M62 24 L68 48\" stroke=\"#1B4D3E\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n      <path d=\"M18 32 Q32 10 46 24 Q30 30 18 32 Z\" fill=\"#2D7A62\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <circle cx=\"34\" cy=\"48\" r=\"10\" fill=\"#4A1C40\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"50\" cy=\"44\" r=\"10\" fill=\"#5D2451\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"66\" cy=\"50\" r=\"10\" fill=\"#4A1C40\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"42\" cy=\"64\" r=\"10\" fill=\"#4A1C40\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"58\" cy=\"66\" r=\"10\" fill=\"#5D2451\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"50\" cy=\"80\" r=\"9.5\" fill=\"#4A1C40\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <circle cx=\"31\" cy=\"45\" r=\"2.5\" fill=\"#E8C5E5\"/><circle cx=\"47\" cy=\"41\" r=\"2.5\" fill=\"#E8C5E5\"/>\n      <circle cx=\"63\" cy=\"47\" r=\"2.5\" fill=\"#E8C5E5\"/><circle cx=\"39\" cy=\"61\" r=\"2.5\" fill=\"#E8C5E5\"/>\n      <circle cx=\"55\" cy=\"63\" r=\"2.5\" fill=\"#E8C5E5\"/><circle cx=\"47\" cy=\"77\" r=\"2.5\" fill=\"#E8C5E5\"/>\n    </svg>", "cupuacu": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M50 12 Q52 20 50 26\" stroke=\"#1B4D3E\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      <ellipse cx=\"42\" cy=\"54\" rx=\"26\" ry=\"32\" transform=\"rotate(-12 42 54)\" fill=\"#8B5A2B\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <ellipse cx=\"62\" cy=\"60\" rx=\"22\" ry=\"27\" transform=\"rotate(14 62 60)\" fill=\"#8B5A2B\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <ellipse cx=\"62\" cy=\"60\" rx=\"16\" ry=\"21\" transform=\"rotate(14 62 60)\" fill=\"#FFF3C4\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <ellipse cx=\"60\" cy=\"52\" rx=\"4.5\" ry=\"6\" fill=\"#6F431B\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n      <ellipse cx=\"64\" cy=\"63\" rx=\"4.5\" ry=\"6\" fill=\"#6F431B\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n      <ellipse cx=\"59\" cy=\"72\" rx=\"4\" ry=\"5\" fill=\"#6F431B\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n    </svg>", "bacuri": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M50 24 Q64 8 80 18 Q66 30 50 24 Z\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <path d=\"M50 25 L50 14\" stroke=\"#1C1917\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      <circle cx=\"50\" cy=\"56\" r=\"30\" fill=\"#F7C600\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <path d=\"M32 42 Q40 33 52 34\" stroke=\"#FFFBEB\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n      <circle cx=\"62\" cy=\"66\" r=\"14\" fill=\"#FFFBEB\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <ellipse cx=\"62\" cy=\"66\" rx=\"5.5\" ry=\"8\" fill=\"#B45309\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n    </svg>", "pirarucu": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M10 50 L24 38 L24 62 Z\" fill=\"#B52B1D\" stroke=\"#1C1917\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M22 46 Q48 28 84 44 Q94 50 84 56 Q48 72 22 54 Z\" fill=\"#334155\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <path d=\"M28 52 Q52 64 76 54 Q52 54 28 52 Z\" fill=\"#B52B1D\" opacity=\"0.9\"/>\n      <path d=\"M36 42 L42 36 L48 42 L54 36 L60 42\" fill=\"#B52B1D\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <circle cx=\"76\" cy=\"48\" r=\"3.2\" fill=\"#F7C600\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n      <circle cx=\"77\" cy=\"48\" r=\"1.3\" fill=\"#1C1917\"/>\n      <path d=\"M40 46 Q46 50 40 54 M52 45 Q58 50 52 55 M64 46 Q68 50 64 54\" stroke=\"#E87E6E\" stroke-width=\"2\" fill=\"none\"/>\n    </svg>", "tambaqui": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M8 50 L24 32 L20 50 L24 68 Z\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <ellipse cx=\"52\" cy=\"50\" rx=\"34\" ry=\"26\" fill=\"#2D7A62\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <path d=\"M26 52 Q52 72 78 52 Q52 62 26 52 Z\" fill=\"#F7C600\"/>\n      <path d=\"M42 25 L52 14 L64 27\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M46 74 L56 84 L66 72\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n      <circle cx=\"72\" cy=\"45\" r=\"4\" fill=\"#FCF8EA\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <circle cx=\"73\" cy=\"45\" r=\"1.8\" fill=\"#1C1917\"/>\n      <path d=\"M80 54 Q75 56 72 54\" stroke=\"#1C1917\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n    </svg>", "mapa_pa": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M 34.6,11.3 L 35.8,13.6 L 35.9,16.3 L 38.6,16.5 L 40.0,18.1 L 44.1,19.6 L 44.2,21.6 L 46.1,23.1 L 45.7,25.1 L 47.2,28.2 L 48.7,29.2 L 49.0,31.0 L 49.8,31.0 L 50.3,33.9 L 52.4,35.0 L 54.9,34.0 L 55.1,32.1 L 57.9,28.1 L 61.3,26.2 L 62.8,23.6 L 64.5,22.9 L 65.1,25.2 L 67.5,25.1 L 69.2,27.2 L 72.2,28.8 L 75.4,29.0 L 75.0,30.5 L 78.0,31.7 L 78.6,30.8 L 79.0,31.6 L 79.8,30.7 L 80.3,31.7 L 80.6,31.0 L 82.2,31.0 L 83.1,32.2 L 83.6,31.5 L 83.8,32.4 L 84.5,31.8 L 84.6,32.9 L 85.1,32.0 L 85.3,33.0 L 86.4,32.3 L 86.2,33.5 L 87.8,32.7 L 87.8,34.0 L 88.0,33.5 L 88.5,34.1 L 89.2,32.9 L 88.8,34.7 L 89.4,33.5 L 89.4,34.6 L 90.0,33.7 L 89.5,37.8 L 88.4,38.4 L 89.1,38.8 L 88.7,40.8 L 87.8,41.3 L 87.8,43.1 L 86.3,44.1 L 86.8,45.1 L 84.0,49.6 L 83.6,51.4 L 80.4,55.8 L 73.2,60.7 L 75.6,61.0 L 77.1,62.3 L 76.2,63.2 L 76.5,64.5 L 75.3,65.9 L 75.6,67.1 L 74.2,67.6 L 73.9,68.9 L 70.4,70.6 L 70.5,72.5 L 69.4,74.4 L 70.8,76.1 L 70.4,78.4 L 68.1,82.5 L 65.2,85.3 L 64.1,88.7 L 23.3,86.0 L 20.6,83.0 L 18.2,82.0 L 17.9,78.6 L 12.7,70.0 L 25.2,42.5 L 27.5,40.1 L 23.8,41.1 L 23.5,40.0 L 21.6,39.3 L 20.8,38.1 L 19.4,38.1 L 15.9,36.1 L 15.5,34.3 L 14.6,35.0 L 12.9,33.8 L 10.2,29.5 L 10.0,19.7 L 12.5,19.4 L 12.4,18.3 L 13.6,17.4 L 15.6,18.0 L 15.7,17.0 L 18.4,16.8 L 19.9,14.9 L 21.3,14.7 L 23.1,15.8 L 25.3,15.1 L 28.2,15.9 L 28.7,14.6 L 27.2,13.2 L 28.2,11.6 L 31.9,12.3 L 34.6,11.3 Z\" fill=\"#F7C600\" stroke=\"#1C1917\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <circle cx=\"62\" cy=\"34\" r=\"5\" fill=\"#B52B1D\" stroke=\"#FCF8EA\" stroke-width=\"2\"/>\n      <path d=\"M22 44 Q42 36 62 34\" stroke=\"#1B4D3E\" stroke-width=\"2.5\" stroke-dasharray=\"3,2\" fill=\"none\"/>\n    </svg>", "logo_rn": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#B52B1D\" stroke=\"#1C1917\" stroke-width=\"3.5\"/>\n      <circle cx=\"50\" cy=\"50\" r=\"32\" fill=\"#FCF8EA\" stroke=\"#F7C600\" stroke-width=\"4\"/>\n      <path d=\"M26 52 Q50 18 74 52\" fill=\"#1B4D3E\" opacity=\"0.16\"/>\n      <text x=\"50\" y=\"60\" text-anchor=\"middle\" font-family=\"Montserrat,sans-serif\" font-weight=\"900\" font-size=\"30\" fill=\"#1C1917\">RN</text>\n      <path d=\"M34 68 L50 74 L66 68\" stroke=\"#B52B1D\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n    </svg>", "tacaca": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M36 26 Q32 18 38 12 M50 24 Q46 16 52 10 M64 26 Q60 18 66 12\" stroke=\"#E87E6E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n      <path d=\"M16 42 Q16 82 50 82 Q84 82 84 42 Z\" fill=\"#4A1C40\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <ellipse cx=\"50\" cy=\"42\" rx=\"34\" ry=\"12\" fill=\"#F7C600\" stroke=\"#1C1917\" stroke-width=\"3\"/>\n      <path d=\"M30 42 Q38 34 46 42\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n      <path d=\"M52 44 Q62 34 70 43\" fill=\"#1B4D3E\" stroke=\"#1C1917\" stroke-width=\"1.5\"/>\n      <path d=\"M38 44 Q50 32 58 46\" stroke=\"#E87E6E\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>\n      <path d=\"M32 62 L50 56 L68 62\" stroke=\"#F7C600\" stroke-width=\"2.5\" fill=\"none\"/>\n    </svg>", "camarao": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M74 28 Q86 14 90 22 M72 32 Q88 26 92 34\" stroke=\"#B52B1D\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n      <path d=\"M72 34 C54 20 26 30 22 54 C19 72 34 82 46 78 C36 72 36 58 46 50 C54 44 68 48 72 34 Z\" fill=\"#E87E6E\" stroke=\"#1C1917\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M46 78 L34 86 L38 74 Z\" fill=\"#B52B1D\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <path d=\"M46 31 L48 47 M34 39 L40 53 M25 54 L39 60\" stroke=\"#B52B1D\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"67\" cy=\"33\" r=\"3\" fill=\"#1C1917\"/>\n    </svg>", "bufalo": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M32 34 C10 26 8 50 22 58 C18 46 22 38 34 40 Z\" fill=\"#E7E5E4\" stroke=\"#1C1917\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n      <path d=\"M68 34 C90 26 92 50 78 58 C82 46 78 38 66 40 Z\" fill=\"#E7E5E4\" stroke=\"#1C1917\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n      <ellipse cx=\"22\" cy=\"48\" rx=\"9\" ry=\"5\" transform=\"rotate(-18 22 48)\" fill=\"#292524\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <ellipse cx=\"78\" cy=\"48\" rx=\"9\" ry=\"5\" transform=\"rotate(18 78 48)\" fill=\"#292524\" stroke=\"#1C1917\" stroke-width=\"2\"/>\n      <path d=\"M30 34 Q50 22 70 34 L66 70 Q50 86 34 70 Z\" fill=\"#292524\" stroke=\"#1C1917\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M42 36 L50 28 L58 36 L50 44 Z\" fill=\"#B52B1D\" stroke=\"#F7C600\" stroke-width=\"1.8\"/>\n      <circle cx=\"40\" cy=\"52\" r=\"3.2\" fill=\"#FCF8EA\"/><circle cx=\"40\" cy=\"52\" r=\"1.5\" fill=\"#1C1917\"/>\n      <circle cx=\"60\" cy=\"52\" r=\"3.2\" fill=\"#FCF8EA\"/><circle cx=\"60\" cy=\"52\" r=\"1.5\" fill=\"#1C1917\"/>\n      <ellipse cx=\"50\" cy=\"70\" rx=\"14\" ry=\"10\" fill=\"#57534E\" stroke=\"#1C1917\" stroke-width=\"2.5\"/>\n      <ellipse cx=\"44\" cy=\"70\" rx=\"3\" ry=\"4\" fill=\"#1C1917\"/>\n      <ellipse cx=\"56\" cy=\"70\" rx=\"3\" ry=\"4\" fill=\"#1C1917\"/>\n    </svg>"};
+    let memCards = []; // { uid, id, flipped, matched }
+    let memOpen = [];
+    let memLock = false;
+    let memMoves = 0;
+    let memPairsFound = 0;
+    let memTotalPairs = 10;
+    let memSeconds = 0;
+    let memTimer = null;
+
+    function memLabel(id) {
+      const l = (I18N_GAMES[currentLang] && I18N_GAMES[currentLang].memLabels) || I18N_GAMES.pt.memLabels;
+      return l[id] || id;
+    }
+
+    function formatMemTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopMemTimer() {
+      if (memTimer) { clearInterval(memTimer); memTimer = null; }
+    }
+
+    function startMemTimer() {
+      if (memTimer) return;
+      memTimer = setInterval(() => {
+        memSeconds++;
+        const el = document.getElementById('memTimeBadge');
+        if (el) el.textContent = `⏱ ${formatMemTime(memSeconds)}`;
+      }, 1000);
+    }
+
+    function initMemory() {
+      stopMemTimer();
+      const sel = document.getElementById('memLevelSelect');
+      memTotalPairs = sel ? Number(sel.value) : 10;
+      const chosen = MEM_DECK_IDS.slice(0, memTotalPairs);
+      // Shuffle pairs
+      const raw = [];
+      chosen.forEach(id => {
+        raw.push({ id, flipped: false, matched: false });
+        raw.push({ id, flipped: false, matched: false });
+      });
+      for (let i = raw.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [raw[i], raw[j]] = [raw[j], raw[i]];
+      }
+      memCards = raw.map((c, idx) => ({ ...c, uid: idx }));
+      memOpen = [];
+      memLock = false;
+      memMoves = 0;
+      memPairsFound = 0;
+      memSeconds = 0;
+      document.getElementById('memWinBanner').classList.add('hidden');
+      const grid = document.getElementById('memGrid');
+      grid.classList.toggle('cols-5', memTotalPairs === 10);
+      renderMemBoard();
+      updateMemHud();
+    }
+
+    function renderMemBoard() {
+      const grid = document.getElementById('memGrid');
+      grid.innerHTML = memCards.map(c => `
+        <button type="button" class="mem-card ${c.flipped ? 'is-flipped' : ''} ${c.matched ? 'is-matched' : ''}" data-mem-uid="${c.uid}" aria-label="${c.flipped || c.matched ? escapeHtml(memLabel(c.id)) : '?'}">
+          <div class="mem-inner">
+            <div class="mem-face mem-back">
+              <div class="w-10 h-10 rounded-full border-2 border-tucupi bg-floresta flex items-center justify-center font-display font-black text-xs text-tucupi">RN</div>
+            </div>
+            <div class="mem-face mem-front">
+              ${MEM_SVGS[c.id] || ''}
+              <span class="mem-label">${escapeHtml(memLabel(c.id))}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-mem-uid]').forEach(btn => {
+        btn.addEventListener('click', () => flipMemCard(Number(btn.dataset.memUid)));
+      });
+    }
+
+    function flipMemCard(uid) {
+      if (memLock) return;
+      const card = memCards[uid];
+      if (!card || card.flipped || card.matched) return;
+      startMemTimer();
+      card.flipped = true;
+      memOpen.push(uid);
+      renderMemBoard();
+
+      if (memOpen.length === 2) {
+        memMoves++;
+        const [a, b] = memOpen;
+        if (memCards[a].id === memCards[b].id) {
+          memCards[a].matched = true;
+          memCards[b].matched = true;
+          memPairsFound++;
+          memOpen = [];
+          renderMemBoard();
+          updateMemHud();
+          if (memPairsFound === memTotalPairs) {
+            stopMemTimer();
+            document.getElementById('memWinTitle').textContent = gTxt('memWinTitle');
+            document.getElementById('memWinStats').textContent = gTxt('memWinStats').replace('{moves}', memMoves).replace('{time}', formatMemTime(memSeconds));
+            document.getElementById('memWinBanner').classList.remove('hidden');
+          }
+        } else {
+          memLock = true;
+          updateMemHud();
+          setTimeout(() => {
+            memCards[a].flipped = false;
+            memCards[b].flipped = false;
+            memOpen = [];
+            memLock = false;
+            renderMemBoard();
+          }, 750);
+        }
+      }
+    }
+
+    function updateMemHud() {
+      document.getElementById('memPairsBadge').textContent = `${gTxt('memPairs')} ${memPairsFound} / ${memTotalPairs}`;
+      document.getElementById('memMovesBadge').textContent = `${gTxt('memMoves')} ${memMoves}`;
+      document.getElementById('memTimeBadge').textContent = `⏱ ${formatMemTime(memSeconds)}`;
+    }
+
+
+    // ===================== POPUP & AUTO-LINK DE TERMOS REGIONAIS =====================
+    // Mapeamento de variações/apelidos -> chave exata em DICT_DATA
+    const TERM_ALIASES = [
+      ['Moqueca do Marajó', 'Moqueca do Marajó'],
+      ['Farinha Bragantina', 'Farinha Bragantina'],
+      ['Farinha de Tapioca', 'Farinha de Tapioca'],
+      ['Caranguejo Toc Toc', 'Caranguejo Toc Toc'],
+      ['Caranguejos Toc Toc', 'Caranguejo Toc Toc'],
+      ['Castanha-do-Pará', 'Castanha-do-Pará'],
+      ['Castanha do Pará', 'Castanha-do-Pará'],
+      ['Círio de Nazaré', 'Círio de Nazaré'],
+      ['Guaraná Tuchaua', 'Guaraná Tuchaua'],
+      ['Pato no Tucupi', 'Pato no Tucupi'],
+      ['Arroz Paraense', 'Arroz Paraense'],
+      ['Açaí do Grosso', 'Açaí do Grosso'],
+      ['Papa-Chibé', 'Papa-Chibé'],
+      ['Baião de 2', 'Baião de 2'],
+      ['Maniçoba', 'Maniva / Maniçoba'],
+      ['Maniva', 'Maniva / Maniçoba'],
+      ['Taperebá', 'Taperebá'],
+      ['Cupuaçu', 'Cupuaçu'],
+      ['Pirarucu', 'Pirarucu'],
+      ['Tambaqui', 'Tambaqui'],
+      ['Tacacá', 'Tacacá'],
+      ['Bacuri', 'Bacuri'],
+      ['Cumaru', 'Cumaru'],
+      ['Tucupi', 'Tucupi'],
+      ['Muruci', 'Muruci'],
+      ['Filhote', 'Filhote'],
+      ['Dourada', 'Dourada'],
+      ['Vatapá', 'Vatapá'],
+      ['Caruru', 'Caruru'],
+      ['Charque', 'Charque'],
+      ['Graviola', 'Graviola'],
+      ['Carimbó', 'Carimbó'],
+      ['Cajuína', 'Cajuína'],
+      ['Bubuia', 'Bubuia'],
+      ['Jambu', 'Jambu'],
+      ['Chibé', 'Chibé'],
+      ['Açaí', 'Açaí do Grosso'],
+      ['Égua', 'Égua!'],
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    const TERM_ALIAS_MAP = new Map(TERM_ALIASES.map(([k, v]) => [k.toLowerCase(), v]));
+    const TERM_REGEX = new RegExp(
+      '(^|[^\\p{L}\\p{N}_])(' + TERM_ALIASES.map(([k]) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=[^\\p{L}\\p{N}_]|$)',
+      'giu'
+    );
+
+    const TERM_PHOTO_MAP = {
+      'Tacacá': 'tacaca',
+      'Maniva / Maniçoba': 'manicoba',
+      'Arroz Paraense': 'arroz_paraense',
+      'Açaí do Grosso': 'acai',
+      'Guaraná Tuchaua': 'tuchaua'
+    };
+
+    const TERM_SVG_MAP = {
+      'Cupuaçu': 'cupuacu',
+      'Bacuri': 'bacuri',
+      'Pirarucu': 'pirarucu',
+      'Tambaqui': 'tambaqui',
+      'Tacacá': 'tacaca',
+      'Açaí do Grosso': 'acai',
+      'Pato no Tucupi': 'tacaca',
+      'Vatapá': 'camarao',
+      'Caranguejo Toc Toc': 'camarao'
+    };
+
+    function getTermIllustrationHtml(termKey) {
+      if (TERM_PHOTO_MAP[termKey] && PHOTOS[TERM_PHOTO_MAP[termKey]]) {
+        const p = PHOTOS[TERM_PHOTO_MAP[termKey]];
+        return `<img src="${p.src}" alt="${escapeHtml(termKey)}" />`;
+      }
+      if (typeof MEM_SVGS !== 'undefined' && TERM_SVG_MAP[termKey] && MEM_SVGS[TERM_SVG_MAP[termKey]]) {
+        return MEM_SVGS[TERM_SVG_MAP[termKey]];
+      }
+      // Fallback stylized cultural badge
+      const entry = DICT_DATA.find(d => d.term === termKey);
+      const cat = entry ? entry.cat : 'Pará';
+      const icon = cat === 'Frutas' ? '🍈' : cat === 'Peixes' ? '🐟' : cat === 'Bebidas' ? '🥤' : cat === 'Ingredientes' ? '🌿' : cat === 'Culinária' ? '🍲' : '✨';
+      return `<div class="flex flex-col items-center justify-center gap-1 text-center p-4">
+        <div class="w-16 h-16 rounded-full border-2 border-tinta bg-tucupi flex items-center justify-center text-3xl shadow-ink-sm">${icon}</div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-floresta mt-1">${escapeHtml(dictCatLabel(cat))}</span>
+      </div>`;
+    }
+
+    let currentTpTerm = null;
+    function openTermPopup(termKey) {
+      const entry = DICT_DATA.find(d => d.term === termKey);
+      if (!entry) return;
+      currentTpTerm = termKey;
+      document.getElementById('tpCat').textContent = dictCatLabel(entry.cat);
+      document.getElementById('tpTitle').textContent = entry.term;
+      document.getElementById('tpMedia').innerHTML = getTermIllustrationHtml(termKey);
+      document.getElementById('tpDesc').textContent = dictDef(entry);
+
+      const goBtn = document.getElementById('tpGoDictBtn');
+      const backBtn = document.getElementById('tpBackBtn');
+      const dictLabels = {
+        pt: '📖 Ver no Dicionário →', en: '📖 View in Dictionary →', es: '📖 Ver en Diccionario →',
+        fr: '📖 Voir le Dictionnaire →', ar: '📖 عرض في القاموس →', zh: '📖 查看词典 →', ja: '📖 辞典で見る →', hi: '📖 शब्दकोश में देखें →'
+      };
+      const backLabels = {
+        pt: 'Voltar', en: 'Back', es: 'Volver', fr: 'Retour', ar: 'رجوع', zh: '返回', ja: '戻る', hi: 'वापस'
+      };
+      goBtn.textContent = dictLabels[currentLang] || dictLabels.pt;
+      backBtn.textContent = backLabels[currentLang] || backLabels.pt;
+
+      const m = document.getElementById('termPopupModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeTermPopup() {
+      const m = document.getElementById('termPopupModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function applyTermLinks(root) {
+      if (!root) return;
+      const skipTags = new Set(['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'SVG', 'PATH', 'TEXT', 'A', 'CODE']);
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || node.nodeValue.trim().length < 4) return NodeFilter.FILTER_REJECT;
+          let p = node.parentElement;
+          while (p && p !== root) {
+            if (skipTags.has(p.tagName) || p.classList.contains('rn-term') || p.id === 'cwGrid' || p.id === 'dmBoard' || p.id === 'pzBoard' || p.classList.contains('mem-label')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            p = p.parentElement;
+          }
+          TERM_REGEX.lastIndex = 0;
+          return TERM_REGEX.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        const text = textNode.nodeValue;
+        TERM_REGEX.lastIndex = 0;
+        let lastIdx = 0;
+        let m;
+        const frag = document.createDocumentFragment();
+        let changed = false;
+        while ((m = TERM_REGEX.exec(text)) !== null) {
+          const lead = m[1];
+          const word = m[2];
+          const start = m.index + lead.length;
+          const mapped = TERM_ALIAS_MAP.get(word.toLowerCase());
+          if (!mapped) continue;
+          if (start > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, start)));
+          const sp = document.createElement('span');
+          sp.className = 'rn-term';
+          sp.dataset.rnTerm = mapped;
+          sp.tabIndex = 0;
+          sp.setAttribute('role', 'button');
+          sp.textContent = word;
+          sp.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openTermPopup(mapped);
+          });
+          sp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              openTermPopup(mapped);
+            }
+          });
+          frag.appendChild(sp);
+          lastIdx = start + word.length;
+          changed = true;
+        }
+        if (changed) {
+          if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        }
+      });
+    }
+
+    function applyAllTermLinks() {
+      ['stopPanel', 'touristPostcards', 'menuContainer', 'galleryGrid', 'view-amo', 'cwAcrossList', 'cwDownList', 'cwActiveClue', 'wmBody', 'pzSolvedDesc', 'memWinStats'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) applyTermLinks(el);
+      });
+      // Hero description too
+      const heroP = document.querySelector('main > section:first-of-type p');
+      if (heroP) applyTermLinks(heroP);
+    }
+
     // Inicialização
     document.addEventListener('DOMContentLoaded', () => {
       const langSel = document.getElementById('langSelect');
@@ -2517,7 +3404,68 @@
 
       initCrossword();
       initCheckers();
+
+      // Puzzle event listeners
+      document.getElementById('tabBtnPuzzle').addEventListener('click', () => switchGameTab('puzzle'));
+      document.querySelectorAll('[data-pz-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pzFilter = btn.dataset.pzFilter;
+          document.querySelectorAll('[data-pz-filter]').forEach(b => {
+            const act = b.dataset.pzFilter === pzFilter;
+            b.className = `btn-ink px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${act ? 'bg-floresta text-creme' : 'bg-creme text-tinta'}`;
+          });
+          renderPzPicker();
+        });
+      });
+      document.getElementById('pzBtnShuffle').addEventListener('click', () => {
+        pzOrder = shufflePzOrder();
+        pzSelectedSlot = null;
+        pzMoves = 0;
+        document.getElementById('pzSolvedCard').classList.add('hidden');
+        renderPzBoard();
+        updatePzHud();
+      });
+      document.getElementById('pzBtnSolve').addEventListener('click', () => {
+        pzOrder = Array.from({ length: 16 }, (_, i) => i);
+        pzSelectedSlot = null;
+        renderPzBoard();
+        updatePzHud();
+        showPzSolvedCard();
+      });
+      const peekBtn = document.getElementById('pzBtnPeek');
+      const peekOverlay = document.getElementById('pzPreviewOverlay');
+      peekBtn.addEventListener('click', () => {
+        peekOverlay.classList.toggle('hidden');
+      });
+      document.getElementById('pzNumbersToggle').addEventListener('change', () => {
+        renderPzBoard();
+      });
+
+      initPuzzle();
+
+      // Memory Game listeners
+      document.getElementById('tabBtnMemory').addEventListener('click', () => switchGameTab('memory'));
+      document.getElementById('memBtnReset').addEventListener('click', initMemory);
+      document.getElementById('memLevelSelect').addEventListener('change', initMemory);
+      initMemory();
+
+      // Term popup listeners
+      document.getElementById('closeTpBtn').addEventListener('click', closeTermPopup);
+      document.getElementById('tpBackBtn').addEventListener('click', closeTermPopup);
+      document.getElementById('termPopupModal').addEventListener('click', e => {
+        if (e.target.id === 'termPopupModal') closeTermPopup();
+      });
+      document.getElementById('tpGoDictBtn').addEventListener('click', () => {
+        const term = currentTpTerm;
+        closeTermPopup();
+        if (term) navigate('dicionario', { dictTerm: term });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeTermPopup();
+      });
+
       applyGamesI18n();
+      applyAllTermLinks();
     });
   </script>
 </body>

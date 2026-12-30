@@ -118,6 +118,144 @@
     .map-pin:hover circle.pin-dot { transform: scale(1.22); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === Jogos Interativos === */
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 2px;
+      background: #1C1917;
+      border: 3px solid #1C1917;
+      border-radius: 12px;
+      padding: 3px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .cw-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #1C1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cw-cell.is-open {
+      background: #FCF8EA;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .cw-cell.is-word {
+      background: #FDE68A;
+    }
+    .cw-cell.is-active {
+      background: #F7C600;
+      outline: 2px solid #B52B1D;
+      z-index: 2;
+    }
+    .cw-cell.is-correct {
+      background: #D1FAE5;
+    }
+    .cw-cell.is-wrong {
+      background: #FEE2E2;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 8px;
+      line-height: 1;
+      font-weight: 800;
+      color: #1B4D3E;
+      pointer-events: none;
+    }
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(12px, 2.2vw, 18px);
+      text-transform: uppercase;
+      color: #1C1917;
+      caret-color: #B52B1D;
+      padding-top: 4px;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .cw-num { font-size: 9px; top: 2px; left: 3px; }
+    }
+
+    .dm-board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      border: 3px solid #1C1917;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 5px 5px 0 #1C1917;
+    }
+    .dm-sq {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .dm-sq.light { background: #FCF8EA; }
+    .dm-sq.dark { background: #1B4D3E; }
+    .dm-sq.selected { background: #2D7A62; outline: 3px inset #F7C600; }
+    .dm-sq.target { cursor: pointer; }
+    .dm-sq.target::after {
+      content: '';
+      width: 32%;
+      height: 32%;
+      border-radius: 9999px;
+      background: rgba(247, 198, 0, 0.85);
+      border: 2px solid #1C1917;
+      box-shadow: 0 0 0 3px rgba(247, 198, 0, 0.25);
+    }
+    .dm-sq.capture-target::after {
+      content: '';
+      width: 42%;
+      height: 42%;
+      border-radius: 9999px;
+      background: rgba(232, 126, 110, 0.92);
+      border: 2px solid #1C1917;
+    }
+    .dm-piece {
+      width: 78%;
+      height: 78%;
+      border-radius: 9999px;
+      border: 2.5px solid #1C1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(14px, 3vw, 22px);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      box-shadow: 0 3px 0 #1C1917;
+    }
+    .dm-piece:hover { transform: scale(1.06); }
+    .dm-piece.red {
+      background: radial-gradient(circle at 35% 30%, #E05344, #B52B1D 70%);
+      color: #FCF8EA;
+    }
+    .dm-piece.yellow {
+      background: radial-gradient(circle at 35% 30%, #FFE169, #F7C600 72%);
+      color: #1C1917;
+    }
+    .dm-piece.selected-piece {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 3px #FCF8EA, 0 4px 0 #1C1917;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -144,6 +282,7 @@
         <button type="button" data-nav="dicionario" class="nav-btn btn-ink px-3.5 py-2 rounded-xl text-sm font-bold bg-creme-card text-tinta whitespace-nowrap">Dicionário Papa-Chibé</button>
         <button type="button" data-nav="galeria" class="nav-btn btn-ink px-3.5 py-2 rounded-xl text-sm font-bold bg-creme-card text-tinta whitespace-nowrap">Fotos</button>
         <button type="button" data-nav="amo" class="nav-btn btn-ink px-3.5 py-2 rounded-xl text-sm font-bold bg-creme-card text-tinta whitespace-nowrap">Sorvetes AMÔ</button>
+        <button type="button" data-nav="jogos" class="nav-btn btn-ink px-3.5 py-2 rounded-xl text-sm font-bold bg-creme-card text-tinta whitespace-nowrap">Jogos</button>
       </nav>
 
       <!-- Seletor de Idioma -->
@@ -174,6 +313,7 @@
       <button type="button" data-nav="dicionario" class="nav-btn-m btn-ink px-3 py-2 rounded-xl text-xs font-bold bg-creme-card text-tinta">Dicionário Papa-Chibé</button>
       <button type="button" data-nav="galeria" class="nav-btn-m btn-ink px-3 py-2 rounded-xl text-xs font-bold bg-creme-card text-tinta">Fotos</button>
       <button type="button" data-nav="amo" class="nav-btn-m btn-ink px-3 py-2 rounded-xl text-xs font-bold bg-creme-card text-tinta">Sorvetes AMÔ</button>
+      <button type="button" data-nav="jogos" class="nav-btn-m btn-ink px-3 py-2 rounded-xl text-xs font-bold bg-creme-card text-tinta">Jogos</button>
     </div>
   </header>
 
@@ -382,6 +522,108 @@
         </div>
       </div>
     </section>
+
+    <!-- ABA: JOGOS -->
+    <section id="view-jogos" class="view-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span id="gamesEyebrow" class="text-xs font-extrabold uppercase tracking-wider text-marajo">Passatempo Paraense</span>
+          <h2 id="gamesTitle" class="font-display font-black text-3xl text-tinta">Jogos Interativos</h2>
+          <p id="gamesSub" class="text-sm text-tinta/75">Divirta-se com palavras cruzadas cheias de cultura paraense ou desafie alguém numa partida de damas!</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-game-tab="crossword" id="tabBtnCrossword" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-marajo text-creme">📝 Palavras Cruzadas</button>
+          <button type="button" data-game-tab="checkers" id="tabBtnCheckers" class="btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-creme-card text-tinta">♛ Damas (2 Jogadores)</button>
+        </div>
+      </div>
+
+      <!-- SUB-ABA: PALAVRAS CRUZADAS -->
+      <div id="gamePanelCrossword" class="space-y-5">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div class="xl:col-span-6 card-ink p-4 sm:p-5 bg-creme-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="cwActiveClue" class="text-xs sm:text-sm font-bold text-floresta bg-tucupi/30 border border-tinta/25 rounded-lg px-3 py-1.5 flex-1 min-w-[200px]">
+                Clique em uma casa ou dica para começar!
+              </div>
+              <span id="cwProgress" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-floresta text-creme whitespace-nowrap">0 / 15</span>
+            </div>
+
+            <div id="cwGrid" class="cw-grid" role="grid" aria-label="Grade de palavras cruzadas do Pará"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" id="cwBtnDir" class="btn-ink px-3 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold">↔ Horizontal</button>
+              <button type="button" id="cwBtnCheck" class="btn-ink px-3 py-1.5 rounded-xl bg-floresta text-creme text-xs font-extrabold">✓ Verificar</button>
+              <button type="button" id="cwBtnRevealLetter" class="btn-ink px-3 py-1.5 rounded-xl bg-creme text-tinta text-xs font-extrabold">💡 Revelar letra</button>
+              <button type="button" id="cwBtnRevealAll" class="btn-ink px-3 py-1.5 rounded-xl bg-coral text-tinta text-xs font-extrabold">👁 Revelar tudo</button>
+              <button type="button" id="cwBtnClear" class="btn-ink px-3 py-1.5 rounded-xl bg-creme text-tinta text-xs font-extrabold">↺ Limpar</button>
+            </div>
+            <div id="cwBanner" class="hidden rounded-xl bg-floresta text-creme border-2 border-tinta p-3 text-center text-sm font-extrabold"></div>
+          </div>
+
+          <div class="xl:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-ink p-4 bg-creme-card space-y-2.5">
+              <h3 id="cwAcrossTitle" class="font-display font-black text-base text-marajo border-b-2 border-tucupi pb-1">Horizontais (→)</h3>
+              <ul id="cwAcrossList" class="space-y-2 text-xs"></ul>
+            </div>
+            <div class="card-ink p-4 bg-creme-card space-y-2.5">
+              <h3 id="cwDownTitle" class="font-display font-black text-base text-marajo border-b-2 border-tucupi pb-1">Verticais (↓)</h3>
+              <ul id="cwDownList" class="space-y-2 text-xs"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA: DAMAS (2 JOGADORES) -->
+      <div id="gamePanelCheckers" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 card-ink p-4 sm:p-5 bg-creme-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="dmTurnBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 border-tinta bg-marajo text-creme text-xs sm:text-sm font-extrabold">
+                ● Vez das Vermelhas
+              </div>
+              <div id="dmStatusMsg" class="text-xs font-bold text-tinta/80"></div>
+            </div>
+            <div id="dmBoard" class="dm-board" role="grid" aria-label="Tabuleiro de Damas"></div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" id="dmBtnUndo" class="btn-ink px-3.5 py-2 rounded-xl bg-creme text-tinta text-xs font-extrabold">↶ Desfazer</button>
+              <button type="button" id="dmBtnReset" class="btn-ink px-3.5 py-2 rounded-xl bg-marajo text-creme text-xs font-extrabold">↺ Nova Partida</button>
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 border-tinta bg-tucupi/30 text-xs font-extrabold text-tinta cursor-pointer">
+                <input type="checkbox" id="dmMandatoryToggle" checked class="accent-[#B52B1D] w-4 h-4" />
+                <span id="dmMandatoryLabel">Captura obrigatória</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="card-ink p-5 bg-creme-card space-y-4">
+              <h3 id="dmScoreTitle" class="font-display font-black text-xl text-tinta border-b-2 border-tucupi pb-2">Placar da Partida</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl border-2 border-tinta bg-marajo/10 p-3 text-center">
+                  <div class="w-7 h-7 rounded-full bg-marajo border-2 border-tinta mx-auto mb-1"></div>
+                  <div id="dmRedLabel" class="text-xs font-extrabold text-marajo uppercase">Vermelhas</div>
+                  <div id="dmRedCount" class="font-display font-black text-2xl text-tinta">12</div>
+                  <div id="dmRedCaptured" class="text-[11px] font-semibold text-tinta/70">Capturadas: 0</div>
+                </div>
+                <div class="rounded-xl border-2 border-tinta bg-tucupi/25 p-3 text-center">
+                  <div class="w-7 h-7 rounded-full bg-tucupi border-2 border-tinta mx-auto mb-1"></div>
+                  <div id="dmYellowLabel" class="text-xs font-extrabold text-tinta uppercase">Amarelas</div>
+                  <div id="dmYellowCount" class="font-display font-black text-2xl text-tinta">12</div>
+                  <div id="dmYellowCaptured" class="text-[11px] font-semibold text-tinta/70">Capturadas: 0</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-creme border border-tinta/25 p-3.5 text-xs text-tinta/85 space-y-1.5 leading-relaxed">
+                <div id="dmRulesTitle" class="font-extrabold text-floresta uppercase tracking-wide">Regras (Damas Brasileiras · 8×8)</div>
+                <ul id="dmRulesList" class="space-y-1 list-disc pl-4">
+                  <li>Peças comuns andam na diagonal para frente, mas capturam para frente e para trás.</li>
+                  <li>Ao chegar à última linha, a peça vira <strong>Dama (♛)</strong> e pode voar livremente pelas diagonais.</li>
+                  <li>Capturas em sequência são encadeadas automaticamente com a mesma peça.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Modal Lightbox de Foto -->
@@ -399,6 +641,27 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="modalPrice" class="text-sm font-extrabold text-marajo"></span>
           <button type="button" id="modalGoMenuBtn" class="btn-ink px-3.5 py-1.5 rounded-xl bg-floresta text-creme text-xs font-extrabold">Ver no Cardápio →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Popup de Significado (Palavras Cruzadas) -->
+  <div id="wordMeaningModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-tinta/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
+    <div class="card-ink max-w-md w-full overflow-hidden bg-creme-card">
+      <div class="flex items-center justify-between px-4 py-3 bg-floresta text-creme border-b-2 border-tinta">
+        <div>
+          <span id="wmCat" class="text-[10px] font-extrabold uppercase tracking-wider text-tucupi">Cultura</span>
+          <h3 id="wmTitle" class="font-display font-black text-lg text-creme">Termo</h3>
+        </div>
+        <button type="button" id="closeWmBtn" class="btn-ink px-2.5 py-1 rounded-lg bg-creme-card text-tinta text-xs font-extrabold">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="wmBody" class="text-sm text-tinta/90 leading-relaxed"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <a id="wmWikiLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-extrabold text-marajo underline hover:text-tinta">Wikipédia ↗</a>
+          <button type="button" id="wmOkBtn" class="btn-ink px-3.5 py-1.5 rounded-xl bg-tucupi text-tinta text-xs font-extrabold ms-auto">Entendi!</button>
         </div>
       </div>
     </div>
@@ -891,7 +1154,7 @@
     ];
 
     // Traduções (PT, EN, ES, FR, AR, 中文, 日本語, हिन्दी)
-    const I18N_UI = {"pt": {"dir": "ltr", "langName": "Português", "brandSub": "Gastronomia Paraense · Campinas/SP", "navMapa": "Mapa Interativo", "navCardapio": "Cardápio", "navDicionario": "Dicionário Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Sorvetes AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guia para curiosos de QR Code", "heroTitle": "Do Ver-o-Peso direto para Campinas: clique no mapa e descubra o Pará no prato.", "heroBody": "Aviso importante antes de começar: <strong>bacuri não é peixe</strong>, jambu faz a boca tremer (e isso é ótimo) e açaí de verdade não leva leite condensado em cima do peixe. Explore as rotas amazônicas no mapa, abra fotos reais da nossa cozinha e navegue pelo cardápio completo.", "heroCtaMenu": "Ver Cardápio Completo", "heroCtaDict": "Dicionário Papa-Chibé", "mapTitle": "Mapa das Raízes Amazônicas", "mapSub": "Clique nos pinos coloridos para abrir histórias, fotos e pratos do cardápio.", "btnBrazil": "Rota Brasil", "btnPara": "Zoom Pará", "legPara": "Polos no Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Rota dos sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Olhar de viajante", "tourTitle": "Fotos Turísticas da Rota", "tourHint": "Clique em um cartão para focar o ponto no mapa ou abrir no Google Maps.", "focusMap": "Focar no mapa", "modeTourist": "Turismo", "modeDish": "Prato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origem no Pará", "ourRest": "Nosso Restaurante", "funFactTitle": "Curiosidade Papa-Chibé", "highlightsTitle": "Destaques no cardápio", "openMenu": "${escapeHtml(t('openMenu'))}", "seeDict": "Ver \"{term}\" no Dicionário", "seeAmo": "${escapeHtml(t('seeAmo'))}", "quick1Top": "7 seções", "quick1Title": "Cardápio Completo", "quick1Desc": "Aperitivos, entradas, especialidades, peixes, tapiocas, doces, AMÔ e bebidas com preços reais.", "quick2Top": "14 verbetes", "quick2Title": "Dicionário Papa-Chibé", "quick2Desc": "Explicações divertidas para não pagar mico pedindo filé de bacuri achando que é peixe.", "quick3Top": "6 fotos reais", "quick3Title": "Galeria da Cozinha", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí do grosso, pasteizinhos e guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Sorvetes AMÔ", "quick4Desc": "Receitas autorais amazônicas sem conservantes — e com mandioca no lugar da gordura hidrogenada!", "menuEyebrow": "Mesa posta no Raiz Norte", "menuTitle": "Cardápio Completo", "menuSub": "Todos os tópicos e preços exatamente como no cardápio da casa em Campinas/SP.", "menuSearch": "Buscar prato, ingrediente ou bebida...", "menuAll": "Tudo", "viewPhoto": "Ver foto", "menuEmpty": "Nenhum prato encontrado para \"{q}\". Tente limpar a busca!", "dictEyebrow": "Tradução simultânea do Norte", "dictTitle": "Dicionário Papa-Chibé", "dictSub": "Curiosidades bem-humoradas sobre os ingredientes, frutas, peixes e costumes do Pará.", "dictSearch": "Buscar verbete (ex: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Peixes", "Cultura": "Cultura"}, "whereTry": "Onde provar →", "alreadyHome": "Você já está em casa!", "dictEmpty": "Nenhum verbete encontrado para \"{q}\".", "galEyebrow": "Direto da nossa cozinha", "galTitle": "Fotos Reais dos Pratos", "galSub": "Clique em qualquer foto para ampliar e ir direto ao prato correspondente no cardápio.", "enlarge": "Ampliar", "amoBadge": "Sorvetes Autorais · Chef Josi", "amoTitle": "AMÔ: a Amazônia no pote (e sem química escondida)", "amoP1": "<strong>AMÔ</strong> é nossa marca de sorvetes com sabores amazônicos. Com receitas autorais desenvolvidas pela <strong>Chef Josi</strong>, os sorvetes AMÔ são produzidos artesanalmente, com frutas ou sementes e leite integral.", "amoP2": "Não adicionamos saborizantes, estabilizantes, abrilhantadores nem conservantes — e abolimos o uso de gordura vegetal hidrogenada como emulsificante, substituindo por... <strong>mandioca</strong>. Muito mais saudável, não é?", "amoChips": ["Sem conservantes", "Sem gordura hidrogenada", "Emulsificante de mandioca", "Leite integral"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Taça", "amoColTub": "Pote", "amoCta": "Ver Doces & Açaí no Cardápio", "acaiCardTitle": "Açaí do Grosso — Como se toma no Norte", "acaiCardBody": "No Raiz Norte, nosso açaí é o chamado <strong>Açaí do Grosso</strong>: fruta pura, encorpada, acompanhada de farinha de tapioca ou farinha bragantina. Pode pedir puro de Belém (R$ 38) ou batido com banana (R$ 40) — e, para os corajosos, acompanhando charque, filhote, dourada, tambaqui ou pirarucu!", "tastingCardTitle": "Menu Degustação \"Conhecendo o Pará\"", "tastingCardBody": "Primeira vez no Pará (ou indeciso crônico)? Nosso menu degustação reúne <strong>entradas + 5 monoporções de pratos tradicionais + sobremesa + suco regional</strong>. Sai R$ 250 para 1 pessoa ou R$ 420 para 2 pessoas.", "close": "Fechar ✕", "modalGoMenu": "Ver no Cardápio →", "modalWiki": "Ver fonte no Wikimedia Commons ↗", "modalMaps": "Abrir localização no Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Cardápio & Cultura do Pará", "footerRight": "Sorvetes autorais <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ"}, "en": {"dir": "ltr", "langName": "English", "brandSub": "Amazonian Cuisine from Pará · Campinas/SP", "navMapa": "Interactive Map", "navCardapio": "Menu", "navDicionario": "Papa-Chibé Dictionary", "navGaleria": "Photos", "navAmo": "AMÔ Ice Cream", "menuBtn": "Menu ☰", "heroBadge": "QR Code Guide for the Curious", "heroTitle": "From Ver-o-Peso straight to Campinas: tap the map and taste Pará on your plate.", "heroBody": "Heads-up before we start: <strong>bacuri is not a fish</strong>, jambu makes your mouth tingle (in the best way), and real Amazonian açaí does not get drowned in condensed milk over fried fish. Explore our Amazonian routes on the map, open real kitchen photos, and browse the full menu.", "heroCtaMenu": "View Full Menu", "heroCtaDict": "Papa-Chibé Dictionary", "mapTitle": "Map of Amazonian Roots", "mapSub": "Click the pins to explore stories, photos, and dishes from the menu.", "btnBrazil": "Brazil Route", "btnPara": "Pará Zoom", "legPara": "Hubs in Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Flavor route", "stopsLabel": "Stops:", "tourEyebrow": "Traveler's view", "tourTitle": "Tourist Photos Along the Route", "tourHint": "Tap a postcard to focus on the map or open it in Google Maps.", "focusMap": "Focus on map", "modeTourist": "Landmark", "modeDish": "Dish", "zoomPhoto": "Enlarge photo 🔍", "originPara": "Origin in Pará", "ourRest": "Our Restaurant", "funFactTitle": "Papa-Chibé Fun Fact", "highlightsTitle": "Menu highlights", "openMenu": "Open in Menu →", "seeDict": "See \"{term}\" in Dictionary", "seeAmo": "Discover AMÔ Ice Cream", "quick1Top": "7 sections", "quick1Title": "Full Menu", "quick1Desc": "Cocktails, starters, specialties, Amazonian fish, tapiocas, desserts, AMÔ ice cream, and drinks with real prices.", "quick2Top": "14 entries", "quick2Title": "Papa-Chibé Dictionary", "quick2Desc": "Witty explanations so you never accidentally order bacuri thinking it's a fillet of fish.", "quick3Top": "6 real photos", "quick3Title": "Kitchen Gallery", "quick3Desc": "Tacacá, maniçoba, arroz paraense, thick pure açaí, shrimp pastries, and Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "AMÔ Ice Cream", "quick4Desc": "Signature Amazonian flavors with no preservatives — using cassava instead of hydrogenated fat!", "menuEyebrow": "Table set at Raiz Norte", "menuTitle": "Full Menu", "menuSub": "All sections and prices straight from our restaurant menu in Campinas/SP.", "menuSearch": "Search dish, ingredient, or drink...", "menuAll": "All", "viewPhoto": "View photo", "menuEmpty": "No dishes found for \"{q}\". Try clearing the search!", "dictEyebrow": "Simultaneous translation from the North", "dictTitle": "Papa-Chibé Dictionary", "dictSub": "Lighthearted curiosities about the ingredients, fruits, fish, and traditions of Pará.", "dictSearch": "Search entry (e.g. bacuri, jambu)...", "dictAll": "All", "dictCats": {"Todas": "All", "Ingredientes": "Ingredients", "Frutas": "Fruits", "Peixes": "Fish", "Cultura": "Culture"}, "whereTry": "Where to try →", "alreadyHome": "You're already home!", "dictEmpty": "No entries found for \"{q}\".", "galEyebrow": "Straight from our kitchen", "galTitle": "Real Dish Photos", "galSub": "Tap any photo to enlarge it and jump straight to the dish on the menu.", "enlarge": "Enlarge", "amoBadge": "Signature Ice Cream · Chef Josi", "amoTitle": "AMÔ: the Amazon in a scoop (with zero hidden chemicals)", "amoP1": "<strong>AMÔ</strong> is our house-made Amazonian ice cream brand. Crafted from original recipes by <strong>Chef Josi</strong> using whole milk and real fruit or seeds.", "amoP2": "We add no artificial flavorings, stabilizers, brighteners, or preservatives — and we replaced hydrogenated vegetable fat with... <strong>cassava</strong>. Much healthier, right?", "amoChips": ["No preservatives", "No hydrogenated fat", "Cassava emulsifier", "Whole milk"], "amoFlavorsTitle": "AMÔ Flavors", "amoColFlavor": "Flavor", "amoColCup": "Cup", "amoColTub": "Tub", "amoCta": "See Desserts & Açaí on Menu", "acaiCardTitle": "Açaí do Grosso — The Northern Way", "acaiCardBody": "At Raiz Norte we serve <strong>Açaí do Grosso</strong>: pure, thick fruit accompanied by tapioca flour or toasted Bragantina cassava flour. Enjoy it pure from Belém (R$ 38) or blended with banana (R$ 40) — or, for the bold, alongside cured beef or Amazonian fish!", "tastingCardTitle": "\"Discovering Pará\" Tasting Menu", "tastingCardBody": "First time trying Pará cuisine (or chronically indecisive)? Our tasting menu includes <strong>starters + 5 mini portions of traditional dishes + dessert + regional juice</strong>. R$ 250 for 1 person or R$ 420 for 2.", "close": "Close ✕", "modalGoMenu": "View on Menu →", "modalWiki": "View source on Wikimedia Commons ↗", "modalMaps": "Open location in Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture of Pará", "footerRight": "Signature <strong>AMÔ</strong> ice cream by Chef Josi", "paraLabel": "PARÁ"}, "es": {"dir": "ltr", "langName": "Español", "brandSub": "Gastronomía de Pará · Campinas/SP", "navMapa": "Mapa Interactivo", "navCardapio": "Carta", "navDicionario": "Diccionario Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Helados AMÔ", "menuBtn": "Menú ☰", "heroBadge": "Guía QR para curiosos", "heroTitle": "Del Ver-o-Peso directo a Campinas: toca el mapa y descubre Pará en tu plato.", "heroBody": "Aviso importante antes de empezar: <strong>el bacuri no es un pescado</strong>, el jambu hace hormiguear la boca (¡y eso encanta!) y el açaí auténtico no lleva leche condensada sobre el pescado. Explora las rutas amazónicas en el mapa, mira fotos reales y recorre la carta completa.", "heroCtaMenu": "Ver Carta Completa", "heroCtaDict": "Diccionario Papa-Chibé", "mapTitle": "Mapa de las Raíces Amazónicas", "mapSub": "Haz clic en los pines para abrir historias, fotos y platos de la carta.", "btnBrazil": "Ruta Brasil", "btnPara": "Zoom Pará", "legPara": "Polos en Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Ruta de sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Mirada de viajero", "tourTitle": "Fotos Turísticas de la Ruta", "tourHint": "Toca una postal para enfocar el punto en el mapa o abrirlo en Google Maps.", "focusMap": "Ver en el mapa", "modeTourist": "Turismo", "modeDish": "Plato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origen en Pará", "ourRest": "Nuestro Restaurante", "funFactTitle": "Curiosidad Papa-Chibé", "highlightsTitle": "Destacados de la carta", "openMenu": "Abrir en la Carta →", "seeDict": "Ver \"{term}\" en el Diccionario", "seeAmo": "Conocer Helados AMÔ", "quick1Top": "7 secciones", "quick1Title": "Carta Completa", "quick1Desc": "Cócteles, entradas, especialidades, pescados, tapiocas, postres, AMÔ y bebidas con precios reales.", "quick2Top": "14 términos", "quick2Title": "Diccionario Papa-Chibé", "quick2Desc": "Explicaciones divertidas para no pedir bacuri creyendo que es pescado.", "quick3Top": "6 fotos reales", "quick3Title": "Galería de Cocina", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí espeso, empanadillas y guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Helados AMÔ", "quick4Desc": "Recetas amazónicas de autor sin conservantes — ¡con yuca en lugar de grasa hidrogenada!", "menuEyebrow": "Mesa servida en Raiz Norte", "menuTitle": "Carta Completa", "menuSub": "Todas las secciones y precios tal como en nuestra carta en Campinas/SP.", "menuSearch": "Buscar plato, ingrediente o bebida...", "menuAll": "Todo", "viewPhoto": "Ver foto", "menuEmpty": "No se encontraron platos para \"{q}\". ¡Prueba limpiando la búsqueda!", "dictEyebrow": "Traducción simultánea del Norte", "dictTitle": "Diccionario Papa-Chibé", "dictSub": "Curiosidades con humor sobre ingredientes, frutas, pescados y costumbres de Pará.", "dictSearch": "Buscar término (ej: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Pescados", "Cultura": "Cultura"}, "whereTry": "Dónde probarlo →", "alreadyHome": "¡Ya estás en casa!", "dictEmpty": "No se encontraron términos para \"{q}\".", "galEyebrow": "Directo de nuestra cocina", "galTitle": "Fotos Reales de los Platos", "galSub": "Haz clic en cualquier foto para ampliarla e ir directo al plato en la carta.", "enlarge": "Ampliar", "amoBadge": "Helados de Autor · Chef Josi", "amoTitle": "AMÔ: la Amazonía en copa (sin química oculta)", "amoP1": "<strong>AMÔ</strong> es nuestra marca de helados de sabores amazónicos. Con recetas originales de la <strong>Chef Josi</strong>, elaborados artesanalmente con frutas o semillas y leche entera.", "amoP2": "No añadimos saborizantes, estabilizantes, abrillantadores ni conservantes — y sustituimos la grasa vegetal hidrogenada por... <strong>yuca</strong>. Mucho más saludable, ¿verdad?", "amoChips": ["Sin conservantes", "Sin grasa hidrogenada", "Emulsionante de yuca", "Leche entera"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Copa", "amoColTub": "Tarrina", "amoCta": "Ver Postres y Açaí en la Carta", "acaiCardTitle": "Açaí do Grosso — Como en el Norte", "acaiCardBody": "En Raiz Norte servimos <strong>Açaí do Grosso</strong>: fruta pura y espesa con harina de tapioca o farinha bragantina. Pídelo puro de Belém (R$ 38) o batido con plátano (R$ 40) — ¡o con charque y pescado frito!", "tastingCardTitle": "Menú Degustación \"Conociendo Pará\"", "tastingCardBody": "¿Primera vez en Pará (o indeciso crónico)? Incluye <strong>entradas + 5 miniporciones tradicionales + postre + zumo regional</strong>. R$ 250 para 1 persona o R$ 420 para 2.", "close": "Cerrar ✕", "modalGoMenu": "Ver en la Carta →", "modalWiki": "Ver fuente en Wikimedia Commons ↗", "modalMaps": "Abrir ubicación en Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Carta y Cultura de Pará", "footerRight": "Helados de autor <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ"}, "fr": {"dir": "ltr", "langName": "Français", "brandSub": "Gastronomie du Pará · Campinas/SP", "navMapa": "Carte Interactive", "navCardapio": "Menu", "navDicionario": "Dictionnaire Papa-Chibé", "navGaleria": "Photos", "navAmo": "Glaces AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guide QR pour curieux", "heroTitle": "Du marché Ver-o-Peso à Campinas : cliquez sur la carte et goûtez le Pará.", "heroBody": "Petit avertissement avant de commencer : <strong>le bacuri n'est pas un poisson</strong>, le jambu fait picoter la langue (et c'est délicieux) et le vrai açaí ne se noie pas dans le lait concentré sur du poisson. Explorez la carte, les vraies photos de notre cuisine et tout le menu.", "heroCtaMenu": "Voir le Menu Complet", "heroCtaDict": "Dictionnaire Papa-Chibé", "mapTitle": "Carte des Racines Amazoniennes", "mapSub": "Cliquez sur les repères pour découvrir histoires, photos et plats.", "btnBrazil": "Route Brésil", "btnPara": "Zoom Pará", "legPara": "Pôles du Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Route des saveurs", "stopsLabel": "Étapes :", "tourEyebrow": "Regard de voyageur", "tourTitle": "Photos Touristiques de la Route", "tourHint": "Cliquez sur une carte postale pour centrer la carte ou ouvrir Google Maps.", "focusMap": "Centrer sur la carte", "modeTourist": "Tourisme", "modeDish": "Plat", "zoomPhoto": "Agrandir 🔍", "originPara": "Origine au Pará", "ourRest": "Notre Restaurant", "funFactTitle": "Curiosité Papa-Chibé", "highlightsTitle": "Incontournables au menu", "openMenu": "Ouvrir dans le Menu →", "seeDict": "Voir « {term} » au Dictionnaire", "seeAmo": "Découvrir les Glaces AMÔ", "quick1Top": "7 sections", "quick1Title": "Menu Complet", "quick1Desc": "Apéritifs, entrées, spécialités, poissons, tapiocas, desserts, AMÔ et boissons avec prix réels.", "quick2Top": "14 entrées", "quick2Title": "Dictionnaire Papa-Chibé", "quick2Desc": "Explications amusantes pour ne pas commander du bacuri en pensant que c'est du poisson.", "quick3Top": "6 vraies photos", "quick3Title": "Galerie de Cuisine", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí pur, beignets de crevettes et Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Glaces AMÔ", "quick4Desc": "Recettes amazoniennes sans conservateurs — avec du manioc à la place des graisses hydrogénées !", "menuEyebrow": "À table chez Raiz Norte", "menuTitle": "Menu Complet", "menuSub": "Toutes les rubriques et les prix tels que sur notre carte à Campinas/SP.", "menuSearch": "Rechercher un plat, ingrédient ou boisson...", "menuAll": "Tout", "viewPhoto": "Voir photo", "menuEmpty": "Aucun plat trouvé pour « {q} ». Essayez d'effacer la recherche !", "dictEyebrow": "Traduction simultanée du Nord", "dictTitle": "Dictionnaire Papa-Chibé", "dictSub": "Anecdotes pleines d'humour sur les ingrédients, fruits, poissons et coutumes du Pará.", "dictSearch": "Rechercher (ex : bacuri, jambu)...", "dictAll": "Toutes", "dictCats": {"Todas": "Toutes", "Ingredientes": "Ingrédients", "Frutas": "Fruits", "Peixes": "Poissons", "Cultura": "Culture"}, "whereTry": "Où goûter →", "alreadyHome": "Vous êtes déjà chez vous !", "dictEmpty": "Aucune entrée trouvée pour « {q} ».", "galEyebrow": "Directement de notre cuisine", "galTitle": "Vraies Photos des Plats", "galSub": "Cliquez sur une photo pour l'agrandir et accéder au plat dans le menu.", "enlarge": "Agrandir", "amoBadge": "Glaces Artisanales · Chef Josi", "amoTitle": "AMÔ : l'Amazonie en pot (sans chimie cachée)", "amoP1": "<strong>AMÔ</strong> est notre marque de glaces aux saveurs amazoniennes, créée par la <strong>Chef Josi</strong> avec des fruits ou graines et du lait entier.", "amoP2": "Sans arômes artificiels, stabilisants ni conservateurs — nous avons remplacé la graisse végétale hydrogénée par du... <strong>manioc</strong> !", "amoChips": ["Sans conservateurs", "Sans graisse hydrogénée", "Émulsifiant de manioc", "Lait entier"], "amoFlavorsTitle": "Parfums AMÔ", "amoColFlavor": "Parfum", "amoColCup": "Coupe", "amoColTub": "Pot", "amoCta": "Voir Desserts & Açaí", "acaiCardTitle": "Açaí do Grosso — Comme dans le Nord", "acaiCardBody": "Chez Raiz Norte, notre <strong>Açaí do Grosso</strong> est pur et épais, servi avec de la farine de tapioca ou bragantina. Pur de Belém (R$ 38) ou mixé à la banane (R$ 40) — ou avec du bœuf séché et du poisson frit !", "tastingCardTitle": "Menu Dégustation « Découvrir le Pará »", "tastingCardBody": "Première fois au Pará ? Comprend <strong>entrées + 5 mini-portions traditionnelles + dessert + jus régional</strong>. R$ 250 pour 1 personne ou R$ 420 pour 2.", "close": "Fermer ✕", "modalGoMenu": "Voir dans le Menu →", "modalWiki": "Voir la source sur Wikimedia Commons ↗", "modalMaps": "Ouvrir dans Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture du Pará", "footerRight": "Glaces artisanales <strong>AMÔ</strong> par Chef Josi", "paraLabel": "PARÁ"}, "ar": {"dir": "rtl", "langName": "العربية", "brandSub": "مطبخ بارا الأمازوني · كامبيناس/ساو باولو", "navMapa": "الخريطة التفاعلية", "navCardapio": "قائمة الطعام", "navDicionario": "قاموس بابا-شيبي", "navGaleria": "الصور", "navAmo": "آيس كريم AMÔ", "menuBtn": "القائمة ☰", "heroBadge": "دليل رمز QR للفضوليين", "heroTitle": "من سوق فير-أو-بيزو إلى كامبيناس: اضغط على الخريطة وتذوّق بارا.", "heroBody": "تنبيه لطيف قبل أن نبدأ: <strong>الباكوري ليس سمكاً</strong>، وعشبة الجامبو تجعل الفم ينمّل (وهذا رائع!)، والأسائي الأصلي لا يُغرق بالحليب المكثف فوق السمك. استكشف مسارات الأمازون على الخريطة وشاهد صور مطبخنا الحقيقية.", "heroCtaMenu": "عرض القائمة الكاملة", "heroCtaDict": "قاموس بابا-شيبي", "mapTitle": "خريطة الجذور الأمازونية", "mapSub": "اضغط على الدبابيس لاكتشاف القصص والصور والأطباق.", "btnBrazil": "مسار البرازيل", "btnPara": "تكبير بارا", "legPara": "مراكز في بارا", "legCampinas": "رايز نورتي · كامبيناس", "legRoute": "مسار النكهات", "stopsLabel": "المحطات:", "tourEyebrow": "نظرة مسافر", "tourTitle": "صور سياحية من المسار", "tourHint": "اضغط على أي بطاقة للتركيز على الخريطة أو فتح Google Maps.", "focusMap": "عرض على الخريطة", "modeTourist": "سياحة", "modeDish": "طبق", "zoomPhoto": "تكبير الصورة 🔍", "originPara": "الأصل في بارا", "ourRest": "مطعمنا", "funFactTitle": "معلومة طريفة", "highlightsTitle": "أبرز الأطباق", "openMenu": "فتح في القائمة ←", "seeDict": "عرض «{term}» في القاموس", "seeAmo": "تعرّف على آيس كريم AMÔ", "quick1Top": "7 أقسام", "quick1Title": "القائمة الكاملة", "quick1Desc": "مقبلات، أطباق رئيسية، أسماك الأمازون، تابيوكا، حلويات ومشروبات بالأسعار الحقيقية.", "quick2Top": "14 مصطلحاً", "quick2Title": "قاموس بابا-شيبي", "quick2Desc": "شروحات طريفة حتى لا تطلب فاكهة الباكوري ظناً أنها سمك!", "quick3Top": "6 صور حقيقية", "quick3Title": "معرض المطبخ", "quick3Desc": "تاكاكا، مانيسوبا، أرز بارا، أسائي سميك، فطائر روبيان وتوشاوا.", "quick4Top": "الشيف جوزي", "quick4Title": "آيس كريم AMÔ", "quick4Desc": "نكهات أمازونية طبيعية بدون مواد حافظة وبمادة الكسافا بدلاً من الدهون المهدرجة!", "menuEyebrow": "المائدة جاهزة في رايز نورتي", "menuTitle": "قائمة الطعام الكاملة", "menuSub": "جميع الأقسام والأسعار كما في قائمة مطعمنا في كامبيناس.", "menuSearch": "ابحث عن طبق أو مكوّن أو مشروب...", "menuAll": "الكل", "viewPhoto": "عرض الصورة", "menuEmpty": "لم يتم العثور على أطباق لـ «{q}».", "dictEyebrow": "ترجمة طريفة من الشمال", "dictTitle": "قاموس بابا-شيبي", "dictSub": "حقائق ممتعة عن مكونات وفواكه وأسماك وتقاليد ولاية بارا.", "dictSearch": "ابحث عن مصطلح...", "dictAll": "الكل", "dictCats": {"Todas": "الكل", "Ingredientes": "مكونات", "Frutas": "فواكه", "Peixes": "أسماك", "Cultura": "ثقافة"}, "whereTry": "أين تتذوقه ←", "alreadyHome": "أنت في بيتك بالفعل!", "dictEmpty": "لم يتم العثور على نتائج لـ «{q}».", "galEyebrow": "مباشرة من مطبخنا", "galTitle": "صور الأطباق الحقيقية", "galSub": "اضغط على أي صورة لتكبيرها والانتقال إلى الطبق في القائمة.", "enlarge": "تكبير", "amoBadge": "آيس كريم مبتكر · الشيف جوزي", "amoTitle": "AMÔ: الأمازون في كوب (بدون إضافات صناعية)", "amoP1": "<strong>AMÔ</strong> هي علامتنا للآيس كريم الأمازوني المصنوع يدوياً بوصفات <strong>الشيف جوزي</strong> من الفواكه أو البذور والحليب الكامل.", "amoP2": "لا نضيف منكهات أو مثبتات أو مواد حافظة، واستبدلنا الدهون النباتية المهدرجة بـ <strong>الكسافا (المنيهوت)</strong>.", "amoChips": ["بدون مواد حافظة", "بدون دهون مهدرجة", "مستحلب الكسافا", "حليب كامل"], "amoFlavorsTitle": "نكهات AMÔ", "amoColFlavor": "النكهة", "amoColCup": "كوب", "amoColTub": "علبة", "amoCta": "عرض الحلويات والأسائي", "acaiCardTitle": "أسائي دو غروسو — على طريقة الشمال", "acaiCardBody": "نقدّم <strong>الأسائي الصافي الكثيف</strong> مع دقيق التابيوكا أو دقيق براغانتينا، سادة من بيليم (38 ريال) أو مع الموز (40 ريال).", "tastingCardTitle": "قائمة التذوّق «اكتشف بارا»", "tastingCardBody": "تشمل <strong>مقبلات + 5 حصص صغيرة من الأطباق التقليدية + حلوى + عصير إقليمي</strong>. 250 ريال لشخص أو 420 ريال لشخصين.", "close": "إغلاق ✕", "modalGoMenu": "عرض في القائمة ←", "modalWiki": "المصدر على ويكيميديا كومنز ↗", "modalMaps": "فتح الموقع في Google Maps ↗", "footerLeft": "<strong>رايز نورتي لمطبخ بارا</strong> · كامبيناس/ساو باولو", "footerRight": "آيس كريم <strong>AMÔ</strong> من إبداع الشيف جوزي", "paraLabel": "بارا"}, "zh": {"dir": "ltr", "langName": "中文", "brandSub": "帕拉州亚马逊风味 · 坎皮纳斯/SP", "navMapa": "互动地图", "navCardapio": "菜单", "navDicionario": "Papa-Chibé 词典", "navGaleria": "美食照片", "navAmo": "AMÔ 冰淇淋", "menuBtn": "菜单 ☰", "heroBadge": "扫码好奇者指南", "heroTitle": "从贝伦 Ver-o-Peso 市场直达坎皮纳斯：点击地图，品味舌尖上的帕拉。", "heroBody": "开吃前的小提醒：<strong>Bacuri（巴库里）不是鱼，而是水果！</strong>Jambu 会让嘴巴微微发麻（超级过瘾），正宗的亚马逊阿萨伊也不会浇炼乳配炸鱼。点击地图探索亚马逊风味路线、实拍美食与完整菜单。", "heroCtaMenu": "查看完整菜单", "heroCtaDict": "Papa-Chibé 词典", "mapTitle": "亚马逊根源美食地图", "mapSub": "点击地图图钉，查看当地故事、实拍照片与对应菜品。", "btnBrazil": "巴西路线", "btnPara": "聚焦帕拉州", "legPara": "帕拉州产地", "legCampinas": "Raiz Norte · 坎皮纳斯", "legRoute": "风味路线", "stopsLabel": "站点：", "tourEyebrow": "旅行者视角", "tourTitle": "沿途旅游风光照片", "tourHint": "点击明信片在地图中定位，或在 Google Maps 中打开。", "focusMap": "在地图上查看", "modeTourist": "风光", "modeDish": "菜品", "zoomPhoto": "查看大图 🔍", "originPara": "源自帕拉州", "ourRest": "本店位置", "funFactTitle": "Papa-Chibé 趣味冷知识", "highlightsTitle": "菜单精选", "openMenu": "前往菜单 →", "seeDict": "在词典中查看「{term}」", "seeAmo": "了解 AMÔ 冰淇淋", "quick1Top": "7大分类", "quick1Title": "完整菜单", "quick1Desc": "鸡尾酒、前菜、特色主菜、亚马逊河鱼、木薯饼、甜品与饮品实价。", "quick2Top": "14个词条", "quick2Title": "Papa-Chibé 词典", "quick2Desc": "幽默有趣的食材科普，再也不会把巴库里水果误点成鱼排。", "quick3Top": "6张实拍", "quick3Title": "厨房美食相册", "quick3Desc": "塔卡卡、马尼索巴、帕拉虾仁饭、原浆阿萨伊、炸虾饺与 Tuchaua 瓜拉纳。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ 冰淇淋", "quick4Desc": "无防腐剂手工亚马逊风味冰淇淋——用木薯替代氢化植物油！", "menuEyebrow": "Raiz Norte 餐桌", "menuTitle": "完整菜单", "menuSub": "完整保留坎皮纳斯本店的菜品分类与价格（巴西雷亚尔 R$）。", "menuSearch": "搜索菜品、食材或饮品...", "menuAll": "全部", "viewPhoto": "看实拍", "menuEmpty": "未找到包含「{q}」的菜品，请试试清空搜索。", "dictEyebrow": "来自巴西北部的趣味翻译", "dictTitle": "Papa-Chibé 词典", "dictSub": "幽默解读帕拉州的特色食材、热带水果、河鱼与饮食文化。", "dictSearch": "搜索词条（如 bacuri, jambu）...", "dictAll": "全部", "dictCats": {"Todas": "全部", "Ingredientes": "食材", "Frutas": "水果", "Peixes": "河鱼", "Cultura": "文化"}, "whereTry": "去哪品尝 →", "alreadyHome": "你已经到家啦！", "dictEmpty": "未找到与「{q}」相关的词条。", "galEyebrow": "厨房直拍", "galTitle": "菜品实拍照片", "galSub": "点击任意照片查看大图，并一键跳转到对应菜品。", "enlarge": "放大", "amoBadge": "手工原创冰淇淋 · Chef Josi", "amoTitle": "AMÔ：装进杯里的亚马逊（零隐藏添加剂）", "amoP1": "<strong>AMÔ</strong> 是我们的亚马逊风味手工冰淇淋品牌，由 <strong>Chef Josi</strong> 原创研发，采用天然水果/种子与全脂牛奶制作。", "amoP2": "零香精、零稳定剂、零防腐剂，并用<strong>木薯</strong>替代氢化植物油作为乳化剂，更健康美味。", "amoChips": ["无防腐剂", "无氢化植物油", "木薯乳化剂", "全脂牛奶"], "amoFlavorsTitle": "AMÔ 口味", "amoColFlavor": "口味", "amoColCup": "杯装", "amoColTub": "盒装", "amoCta": "查看甜品与阿萨伊", "acaiCardTitle": "Açaí do Grosso — 帕拉正宗吃法", "acaiCardBody": "我们提供纯正浓稠的 <strong>Açaí do Grosso</strong>，配木薯粉或布拉干萨木薯脆粉。可选贝伦纯原浆（R$ 38）或香蕉奶昔版（R$ 40），也能豪气搭配咸牛肉或炸鱼！", "tastingCardTitle": "「探索帕拉」品鉴套餐", "tastingCardBody": "包含<strong>前菜 + 5道传统小份招牌菜 + 甜品 + 区域果汁</strong>。单人 R$ 250，双人 R$ 420。", "close": "关闭 ✕", "modalGoMenu": "前往菜单 →", "modalWiki": "查看维基共享资源来源 ↗", "modalMaps": "在 Google Maps 中打开 ↗", "footerLeft": "<strong>Raiz Norte 帕拉风味餐厅</strong> · 坎皮纳斯/SP", "footerRight": "Chef Josi 原创 <strong>AMÔ</strong> 冰淇淋", "paraLabel": "帕拉州"}, "ja": {"dir": "ltr", "langName": "日本語", "brandSub": "パラー州アマゾン料理 · カンピーナス/SP", "navMapa": "インタラクティブ地図", "navCardapio": "メニュー", "navDicionario": "パパ・シベ辞典", "navGaleria": "写真", "navAmo": "AMÔ アイス", "menuBtn": "メニュー ☰", "heroBadge": "QRコード好奇心ガイド", "heroTitle": "ヴェロ・ペーゾ市場からカンピーナスへ。地図をタップしてパラーの味を発見しよう。", "heroBody": "まずは大事な注意事項：<strong>バクリ（bacuri）は魚ではなくフルーツです！</strong>ジャンブーは口がしびれる不思議なハーブ（でも最高にクセになります）。本場のアサイーは魚にかけて練乳は入れません。地図や実物写真、フルメニューをお楽しみください。", "heroCtaMenu": "全メニューを見る", "heroCtaDict": "パパ・シベ辞典", "mapTitle": "アマゾンのルーツ地図", "mapSub": "ピンをクリックして、ストーリー・写真・メニューをチェック。", "btnBrazil": "ブラジル全体", "btnPara": "パラー州拡大", "legPara": "パラー州の産地", "legCampinas": "Raiz Norte · カンピーナス", "legRoute": "味のルート", "stopsLabel": "スポット：", "tourEyebrow": "旅人の視点", "tourTitle": "ルートの観光写真", "tourHint": "カードをクリックすると地図にフォーカス、または Google Maps で開けます。", "focusMap": "地図で表示", "modeTourist": "観光地", "modeDish": "料理", "zoomPhoto": "拡大表示 🔍", "originPara": "パラー州の産地", "ourRest": "当店（カンピーナス）", "funFactTitle": "パパ・シベ豆知識", "highlightsTitle": "おすすめメニュー", "openMenu": "メニューで見る →", "seeDict": "辞典で「{term}」を見る", "seeAmo": "AMÔ アイスを見る", "quick1Top": "7カテゴリー", "quick1Title": "フルメニュー", "quick1Desc": "カクテル、前菜、名物料理、川魚、タピオカ、デザート、飲み物の実価格。", "quick2Top": "14項目", "quick2Title": "パパ・シベ辞典", "quick2Desc": "バクリを魚だと思って注文しないためのユーモア解説。", "quick3Top": "実写6枚", "quick3Title": "料理ギャラリー", "quick3Desc": "タカカ、マニソバ、パラー風ライス、濃厚アサイー、海老パイ、トゥシャウア。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ アイス", "quick4Desc": "保存料不使用、水素添加油脂の代わりにキャッサバを使ったアマゾン発ジェラート！", "menuEyebrow": "Raiz Norte の食卓", "menuTitle": "フルメニュー", "menuSub": "カンピーナス本店のカテゴリーと価格（R$）をそのまま収録。", "menuSearch": "料理・食材・飲み物を検索...", "menuAll": "すべて", "viewPhoto": "写真を見る", "menuEmpty": "「{q}」に一致する料理が見つかりません。", "dictEyebrow": "ブラジル北部からの楽しい解説", "dictTitle": "パパ・シベ辞典", "dictSub": "パラー州の食材・果物・魚・文化をユーモアたっぷりに紹介。", "dictSearch": "用語を検索（例：bacuri, jambu）...", "dictAll": "すべて", "dictCats": {"Todas": "すべて", "Ingredientes": "食材", "Frutas": "フルーツ", "Peixes": "川魚", "Cultura": "文化"}, "whereTry": "どこで味わう →", "alreadyHome": "ここがホームです！", "dictEmpty": "「{q}」の項目が見つかりません。", "galEyebrow": "キッチン直送", "galTitle": "料理の実物写真", "galSub": "写真をクリックして拡大し、メニューの該当料理へ移動できます。", "enlarge": "拡大", "amoBadge": "オリジナルアイス · Chef Josi", "amoTitle": "AMÔ：アマゾンをそのままカップに（添加物ゼロ）", "amoP1": "<strong>AMÔ</strong> は <strong>Chef Josi</strong> によるアマゾン風味の手作りアイスクリーム。本物のフルーツ・種と全乳だけを使用しています。", "amoP2": "香料・安定剤・保存料は一切不使用。水素添加植物油の代わりに<strong>キャッサバ（マンディオカ）</strong>を乳化剤に使っています。", "amoChips": ["保存料不使用", "水素添加油脂ゼロ", "キャッサバ乳化剤", "全乳使用"], "amoFlavorsTitle": "AMÔ フレーバー", "amoColFlavor": "フレーバー", "amoColCup": "カップ", "amoColTub": "ポット", "amoCta": "デザート＆アサイーを見る", "acaiCardTitle": "アサイー・ド・グロッソ（北部の本場流）", "acaiCardBody": "濃厚でピュアな <strong>Açaí do Grosso</strong> をタピオカ粉やブラガンチーナ粉とともに。ベレン純アサイー（R$ 38）やバナナ入り（R$ 40）、塩漬け肉や揚げ魚との組み合わせも名物です。", "tastingCardTitle": "テイスティング「パラーを知る」", "tastingCardBody": "<strong>前菜＋伝統料理5種のミニポーション＋デザート＋地域ジュース</strong>のセット。1名様 R$ 250 / 2名様 R$ 420。", "close": "閉じる ✕", "modalGoMenu": "メニューで見る →", "modalWiki": "Wikimedia Commons で出典を見る ↗", "modalMaps": "Google Maps で場所を開く ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · カンピーナス/SP", "footerRight": "Chef Josi による <strong>AMÔ</strong> アイス", "paraLabel": "パラー州"}, "hi": {"dir": "ltr", "langName": "हिन्दी", "brandSub": "पारा (अमेज़न) व्यंजन · कैम्पिनास/SP", "navMapa": "इंटरैक्टिव मैप", "navCardapio": "मेनू", "navDicionario": "पापा-शिबे शब्दकोश", "navGaleria": "फ़ोटो", "navAmo": "AMÔ आइसक्रीम", "menuBtn": "मेनू ☰", "heroBadge": "क्यूआर कोड जिज्ञासु गाइड", "heroTitle": "वेरो-ओ-पेसो बाज़ार से सीधे कैम्पिनास तक: मैप पर टैप करें और पारा का स्वाद जानें।", "heroBody": "शुरू करने से पहले ज़रूरी बात: <strong>बकुरी (Bacuri) मछली नहीं, एक फल है!</strong> जाम्बू (Jambu) से जीभ में मज़ेदार झनझनाहट होती है और असली असाई मछली पर कंडेंस्ड मिल्क के बिना परोसा जाता है। मैप, असली फ़ोटो और पूरा मेनू देखें।", "heroCtaMenu": "पूरा मेनू देखें", "heroCtaDict": "पापा-शिबे शब्दकोश", "mapTitle": "अमेज़न जड़ों का मैप", "mapSub": "कहानियाँ, फ़ोटो और मेनू के व्यंजन देखने के लिए पिन पर क्लिक करें।", "btnBrazil": "ब्राज़ील रूट", "btnPara": "पारा ज़ूम", "legPara": "पारा के केंद्र", "legCampinas": "Raiz Norte · कैम्पिनास", "legRoute": "स्वाद का सफ़र", "stopsLabel": "पड़ाव:", "tourEyebrow": "यात्री की नज़र से", "tourTitle": "रास्ते की पर्यटन फ़ोटो", "tourHint": "मैप पर फ़ोकस करने या Google Maps में खोलने के लिए किसी भी कार्ड पर क्लिक करें।", "focusMap": "मैप पर देखें", "modeTourist": "पर्यटन", "modeDish": "व्यंजन", "zoomPhoto": "फ़ोटो बड़ा करें 🔍", "originPara": "पारा का मूल स्थान", "ourRest": "हमारा रेस्तराँ", "funFactTitle": "मज़ेदार तथ्य", "highlightsTitle": "मेनू की ख़ास बातें", "openMenu": "मेनू में देखें →", "seeDict": "शब्दकोश में \"{term}\" देखें", "seeAmo": "AMÔ आइसक्रीम जानें", "quick1Top": "7 श्रेणियाँ", "quick1Title": "पूरा मेनू", "quick1Desc": "पेय, स्टार्टर, मुख्य व्यंजन, अमेज़न मछलियाँ, टैपिओका, मिठाइयाँ और असली दाम।", "quick2Top": "14 शब्द", "quick2Title": "पापा-शिबे शब्दकोश", "quick2Desc": "मज़ेदार व्याख्या ताकि आप बकुरी फल को मछली समझकर ऑर्डर न करें।", "quick3Top": "6 असली फ़ोटो", "quick3Title": "रसोई गैलरी", "quick3Desc": "ताकाका, मानीसोबा, पारा चावल, गाढ़ा असाई, झींगा पेस्ट्री और तुशाउआ।", "quick4Top": "Chef Josi", "quick4Title": "AMÔ आइसक्रीम", "quick4Desc": "बिना प्रिज़र्वेटिव, हाइड्रोजनेटेड फ़ैट की जगह कसावा से बनी अमेज़न आइसक्रीम!", "menuEyebrow": "Raiz Norte की मेज़ पर", "menuTitle": "पूरा मेनू", "menuSub": "कैम्पिनास रेस्तराँ के असली दाम (R$) और सभी श्रेणियाँ।", "menuSearch": "व्यंजन, सामग्री या पेय खोजें...", "menuAll": "सभी", "viewPhoto": "फ़ोटो देखें", "menuEmpty": "\"{q}\" के लिए कोई व्यंजन नहीं मिला।", "dictEyebrow": "उत्तर ब्राज़ील की मज़ेदार व्याख्या", "dictTitle": "पापा-शिबे शब्दकोश", "dictSub": "पारा की सामग्री, फलों, मछलियों और परंपराओं की दिलचस्प बातें।", "dictSearch": "शब्द खोजें (जैसे bacuri, jambu)...", "dictAll": "सभी", "dictCats": {"Todas": "सभी", "Ingredientes": "सामग्री", "Frutas": "फल", "Peixes": "मछली", "Cultura": "संस्कृति"}, "whereTry": "कहाँ चखें →", "alreadyHome": "आप पहले से घर पर हैं!", "dictEmpty": "\"{q}\" के लिए कोई परिणाम नहीं मिला।", "galEyebrow": "सीधे हमारी रसोई से", "galTitle": "व्यंजनों की असली फ़ोटो", "galSub": "बड़ा करने और मेनू पर जाने के लिए किसी भी फ़ोटो पर क्लिक करें।", "enlarge": "बड़ा करें", "amoBadge": "हस्तनिर्मित आइसक्रीम · Chef Josi", "amoTitle": "AMÔ: कप में अमेज़न (बिना छिपे केमिकल)", "amoP1": "<strong>AMÔ</strong> हमारी हस्तनिर्मित अमेज़न आइसक्रीम है, जिसे <strong>Chef Josi</strong> ने असली फलों/बीजों और फुल-क्रीम दूध से तैयार किया है।", "amoP2": "इसमें कोई कृत्रिम स्वाद या प्रिज़र्वेटिव नहीं है — और हमने हाइड्रोजनेटेड वसा की जगह <strong>कसावा</strong> का उपयोग किया है।", "amoChips": ["बिना प्रिज़र्वेटिव", "बिना हाइड्रोजनेटेड वसा", "कसावा इमल्सीफायर", "फुल-क्रीम दूध"], "amoFlavorsTitle": "AMÔ स्वाद", "amoColFlavor": "स्वाद", "amoColCup": "कप", "amoColTub": "पॉट", "amoCta": "मेनू में मिठाइयाँ और असाई देखें", "acaiCardTitle": "Açaí do Grosso — उत्तरी अंदाज़", "acaiCardBody": "हम शुद्ध, गाढ़ा <strong>असाई</strong> टैपिओका या ब्रागंतिना आटे के साथ परोसते हैं — शुद्ध बेलेम (R$ 38) या केले के साथ (R$ 40)।", "tastingCardTitle": "\"पारा को जानें\" टेस्टिंग मेनू", "tastingCardBody": "<strong>स्टार्टर + 5 पारंपरिक छोटे व्यंजन + मिठाई + क्षेत्रीय जूस</strong>। 1 व्यक्ति R$ 250 या 2 व्यक्ति R$ 420।", "close": "बंद करें ✕", "modalGoMenu": "मेनू में देखें →", "modalWiki": "Wikimedia Commons पर स्रोत देखें ↗", "modalMaps": "Google Maps में खोलें ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · कैम्पिनास/SP", "footerRight": "Chef Josi द्वारा <strong>AMÔ</strong> आइसक्रीम", "paraLabel": "पारा"}};
+    const I18N_UI = {"pt": {"dir": "ltr", "langName": "Português", "brandSub": "Gastronomia Paraense · Campinas/SP", "navMapa": "Mapa Interativo", "navCardapio": "Cardápio", "navDicionario": "Dicionário Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Sorvetes AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guia para curiosos de QR Code", "heroTitle": "Do Ver-o-Peso direto para Campinas: clique no mapa e descubra o Pará no prato.", "heroBody": "Aviso importante antes de começar: <strong>bacuri não é peixe</strong>, jambu faz a boca tremer (e isso é ótimo) e açaí de verdade não leva leite condensado em cima do peixe. Explore as rotas amazônicas no mapa, abra fotos reais da nossa cozinha e navegue pelo cardápio completo.", "heroCtaMenu": "Ver Cardápio Completo", "heroCtaDict": "Dicionário Papa-Chibé", "mapTitle": "Mapa das Raízes Amazônicas", "mapSub": "Clique nos pinos coloridos para abrir histórias, fotos e pratos do cardápio.", "btnBrazil": "Rota Brasil", "btnPara": "Zoom Pará", "legPara": "Polos no Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Rota dos sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Olhar de viajante", "tourTitle": "Fotos Turísticas da Rota", "tourHint": "Clique em um cartão para focar o ponto no mapa ou abrir no Google Maps.", "focusMap": "Focar no mapa", "modeTourist": "Turismo", "modeDish": "Prato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origem no Pará", "ourRest": "Nosso Restaurante", "funFactTitle": "Curiosidade Papa-Chibé", "highlightsTitle": "Destaques no cardápio", "openMenu": "${escapeHtml(t('openMenu'))}", "seeDict": "Ver \"{term}\" no Dicionário", "seeAmo": "${escapeHtml(t('seeAmo'))}", "quick1Top": "7 seções", "quick1Title": "Cardápio Completo", "quick1Desc": "Aperitivos, entradas, especialidades, peixes, tapiocas, doces, AMÔ e bebidas com preços reais.", "quick2Top": "14 verbetes", "quick2Title": "Dicionário Papa-Chibé", "quick2Desc": "Explicações divertidas para não pagar mico pedindo filé de bacuri achando que é peixe.", "quick3Top": "6 fotos reais", "quick3Title": "Galeria da Cozinha", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí do grosso, pasteizinhos e guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Sorvetes AMÔ", "quick4Desc": "Receitas autorais amazônicas sem conservantes — e com mandioca no lugar da gordura hidrogenada!", "menuEyebrow": "Mesa posta no Raiz Norte", "menuTitle": "Cardápio Completo", "menuSub": "Todos os tópicos e preços exatamente como no cardápio da casa em Campinas/SP.", "menuSearch": "Buscar prato, ingrediente ou bebida...", "menuAll": "Tudo", "viewPhoto": "Ver foto", "menuEmpty": "Nenhum prato encontrado para \"{q}\". Tente limpar a busca!", "dictEyebrow": "Tradução simultânea do Norte", "dictTitle": "Dicionário Papa-Chibé", "dictSub": "Curiosidades bem-humoradas sobre os ingredientes, frutas, peixes e costumes do Pará.", "dictSearch": "Buscar verbete (ex: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Peixes", "Cultura": "Cultura"}, "whereTry": "Onde provar →", "alreadyHome": "Você já está em casa!", "dictEmpty": "Nenhum verbete encontrado para \"{q}\".", "galEyebrow": "Direto da nossa cozinha", "galTitle": "Fotos Reais dos Pratos", "galSub": "Clique em qualquer foto para ampliar e ir direto ao prato correspondente no cardápio.", "enlarge": "Ampliar", "amoBadge": "Sorvetes Autorais · Chef Josi", "amoTitle": "AMÔ: a Amazônia no pote (e sem química escondida)", "amoP1": "<strong>AMÔ</strong> é nossa marca de sorvetes com sabores amazônicos. Com receitas autorais desenvolvidas pela <strong>Chef Josi</strong>, os sorvetes AMÔ são produzidos artesanalmente, com frutas ou sementes e leite integral.", "amoP2": "Não adicionamos saborizantes, estabilizantes, abrilhantadores nem conservantes — e abolimos o uso de gordura vegetal hidrogenada como emulsificante, substituindo por... <strong>mandioca</strong>. Muito mais saudável, não é?", "amoChips": ["Sem conservantes", "Sem gordura hidrogenada", "Emulsificante de mandioca", "Leite integral"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Taça", "amoColTub": "Pote", "amoCta": "Ver Doces & Açaí no Cardápio", "acaiCardTitle": "Açaí do Grosso — Como se toma no Norte", "acaiCardBody": "No Raiz Norte, nosso açaí é o chamado <strong>Açaí do Grosso</strong>: fruta pura, encorpada, acompanhada de farinha de tapioca ou farinha bragantina. Pode pedir puro de Belém (R$ 38) ou batido com banana (R$ 40) — e, para os corajosos, acompanhando charque, filhote, dourada, tambaqui ou pirarucu!", "tastingCardTitle": "Menu Degustação \"Conhecendo o Pará\"", "tastingCardBody": "Primeira vez no Pará (ou indeciso crônico)? Nosso menu degustação reúne <strong>entradas + 5 monoporções de pratos tradicionais + sobremesa + suco regional</strong>. Sai R$ 250 para 1 pessoa ou R$ 420 para 2 pessoas.", "close": "Fechar ✕", "modalGoMenu": "Ver no Cardápio →", "modalWiki": "Ver fonte no Wikimedia Commons ↗", "modalMaps": "Abrir localização no Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Cardápio & Cultura do Pará", "footerRight": "Sorvetes autorais <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ", "navJogos": "Jogos"}, "en": {"dir": "ltr", "langName": "English", "brandSub": "Amazonian Cuisine from Pará · Campinas/SP", "navMapa": "Interactive Map", "navCardapio": "Menu", "navDicionario": "Papa-Chibé Dictionary", "navGaleria": "Photos", "navAmo": "AMÔ Ice Cream", "menuBtn": "Menu ☰", "heroBadge": "QR Code Guide for the Curious", "heroTitle": "From Ver-o-Peso straight to Campinas: tap the map and taste Pará on your plate.", "heroBody": "Heads-up before we start: <strong>bacuri is not a fish</strong>, jambu makes your mouth tingle (in the best way), and real Amazonian açaí does not get drowned in condensed milk over fried fish. Explore our Amazonian routes on the map, open real kitchen photos, and browse the full menu.", "heroCtaMenu": "View Full Menu", "heroCtaDict": "Papa-Chibé Dictionary", "mapTitle": "Map of Amazonian Roots", "mapSub": "Click the pins to explore stories, photos, and dishes from the menu.", "btnBrazil": "Brazil Route", "btnPara": "Pará Zoom", "legPara": "Hubs in Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Flavor route", "stopsLabel": "Stops:", "tourEyebrow": "Traveler's view", "tourTitle": "Tourist Photos Along the Route", "tourHint": "Tap a postcard to focus on the map or open it in Google Maps.", "focusMap": "Focus on map", "modeTourist": "Landmark", "modeDish": "Dish", "zoomPhoto": "Enlarge photo 🔍", "originPara": "Origin in Pará", "ourRest": "Our Restaurant", "funFactTitle": "Papa-Chibé Fun Fact", "highlightsTitle": "Menu highlights", "openMenu": "Open in Menu →", "seeDict": "See \"{term}\" in Dictionary", "seeAmo": "Discover AMÔ Ice Cream", "quick1Top": "7 sections", "quick1Title": "Full Menu", "quick1Desc": "Cocktails, starters, specialties, Amazonian fish, tapiocas, desserts, AMÔ ice cream, and drinks with real prices.", "quick2Top": "14 entries", "quick2Title": "Papa-Chibé Dictionary", "quick2Desc": "Witty explanations so you never accidentally order bacuri thinking it's a fillet of fish.", "quick3Top": "6 real photos", "quick3Title": "Kitchen Gallery", "quick3Desc": "Tacacá, maniçoba, arroz paraense, thick pure açaí, shrimp pastries, and Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "AMÔ Ice Cream", "quick4Desc": "Signature Amazonian flavors with no preservatives — using cassava instead of hydrogenated fat!", "menuEyebrow": "Table set at Raiz Norte", "menuTitle": "Full Menu", "menuSub": "All sections and prices straight from our restaurant menu in Campinas/SP.", "menuSearch": "Search dish, ingredient, or drink...", "menuAll": "All", "viewPhoto": "View photo", "menuEmpty": "No dishes found for \"{q}\". Try clearing the search!", "dictEyebrow": "Simultaneous translation from the North", "dictTitle": "Papa-Chibé Dictionary", "dictSub": "Lighthearted curiosities about the ingredients, fruits, fish, and traditions of Pará.", "dictSearch": "Search entry (e.g. bacuri, jambu)...", "dictAll": "All", "dictCats": {"Todas": "All", "Ingredientes": "Ingredients", "Frutas": "Fruits", "Peixes": "Fish", "Cultura": "Culture"}, "whereTry": "Where to try →", "alreadyHome": "You're already home!", "dictEmpty": "No entries found for \"{q}\".", "galEyebrow": "Straight from our kitchen", "galTitle": "Real Dish Photos", "galSub": "Tap any photo to enlarge it and jump straight to the dish on the menu.", "enlarge": "Enlarge", "amoBadge": "Signature Ice Cream · Chef Josi", "amoTitle": "AMÔ: the Amazon in a scoop (with zero hidden chemicals)", "amoP1": "<strong>AMÔ</strong> is our house-made Amazonian ice cream brand. Crafted from original recipes by <strong>Chef Josi</strong> using whole milk and real fruit or seeds.", "amoP2": "We add no artificial flavorings, stabilizers, brighteners, or preservatives — and we replaced hydrogenated vegetable fat with... <strong>cassava</strong>. Much healthier, right?", "amoChips": ["No preservatives", "No hydrogenated fat", "Cassava emulsifier", "Whole milk"], "amoFlavorsTitle": "AMÔ Flavors", "amoColFlavor": "Flavor", "amoColCup": "Cup", "amoColTub": "Tub", "amoCta": "See Desserts & Açaí on Menu", "acaiCardTitle": "Açaí do Grosso — The Northern Way", "acaiCardBody": "At Raiz Norte we serve <strong>Açaí do Grosso</strong>: pure, thick fruit accompanied by tapioca flour or toasted Bragantina cassava flour. Enjoy it pure from Belém (R$ 38) or blended with banana (R$ 40) — or, for the bold, alongside cured beef or Amazonian fish!", "tastingCardTitle": "\"Discovering Pará\" Tasting Menu", "tastingCardBody": "First time trying Pará cuisine (or chronically indecisive)? Our tasting menu includes <strong>starters + 5 mini portions of traditional dishes + dessert + regional juice</strong>. R$ 250 for 1 person or R$ 420 for 2.", "close": "Close ✕", "modalGoMenu": "View on Menu →", "modalWiki": "View source on Wikimedia Commons ↗", "modalMaps": "Open location in Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture of Pará", "footerRight": "Signature <strong>AMÔ</strong> ice cream by Chef Josi", "paraLabel": "PARÁ", "navJogos": "Games"}, "es": {"dir": "ltr", "langName": "Español", "brandSub": "Gastronomía de Pará · Campinas/SP", "navMapa": "Mapa Interactivo", "navCardapio": "Carta", "navDicionario": "Diccionario Papa-Chibé", "navGaleria": "Fotos", "navAmo": "Helados AMÔ", "menuBtn": "Menú ☰", "heroBadge": "Guía QR para curiosos", "heroTitle": "Del Ver-o-Peso directo a Campinas: toca el mapa y descubre Pará en tu plato.", "heroBody": "Aviso importante antes de empezar: <strong>el bacuri no es un pescado</strong>, el jambu hace hormiguear la boca (¡y eso encanta!) y el açaí auténtico no lleva leche condensada sobre el pescado. Explora las rutas amazónicas en el mapa, mira fotos reales y recorre la carta completa.", "heroCtaMenu": "Ver Carta Completa", "heroCtaDict": "Diccionario Papa-Chibé", "mapTitle": "Mapa de las Raíces Amazónicas", "mapSub": "Haz clic en los pines para abrir historias, fotos y platos de la carta.", "btnBrazil": "Ruta Brasil", "btnPara": "Zoom Pará", "legPara": "Polos en Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Ruta de sabores", "stopsLabel": "Paradas:", "tourEyebrow": "Mirada de viajero", "tourTitle": "Fotos Turísticas de la Ruta", "tourHint": "Toca una postal para enfocar el punto en el mapa o abrirlo en Google Maps.", "focusMap": "Ver en el mapa", "modeTourist": "Turismo", "modeDish": "Plato", "zoomPhoto": "${escapeHtml(t('zoomPhoto'))}", "originPara": "Origen en Pará", "ourRest": "Nuestro Restaurante", "funFactTitle": "Curiosidad Papa-Chibé", "highlightsTitle": "Destacados de la carta", "openMenu": "Abrir en la Carta →", "seeDict": "Ver \"{term}\" en el Diccionario", "seeAmo": "Conocer Helados AMÔ", "quick1Top": "7 secciones", "quick1Title": "Carta Completa", "quick1Desc": "Cócteles, entradas, especialidades, pescados, tapiocas, postres, AMÔ y bebidas con precios reales.", "quick2Top": "14 términos", "quick2Title": "Diccionario Papa-Chibé", "quick2Desc": "Explicaciones divertidas para no pedir bacuri creyendo que es pescado.", "quick3Top": "6 fotos reales", "quick3Title": "Galería de Cocina", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí espeso, empanadillas y guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Helados AMÔ", "quick4Desc": "Recetas amazónicas de autor sin conservantes — ¡con yuca en lugar de grasa hidrogenada!", "menuEyebrow": "Mesa servida en Raiz Norte", "menuTitle": "Carta Completa", "menuSub": "Todas las secciones y precios tal como en nuestra carta en Campinas/SP.", "menuSearch": "Buscar plato, ingrediente o bebida...", "menuAll": "Todo", "viewPhoto": "Ver foto", "menuEmpty": "No se encontraron platos para \"{q}\". ¡Prueba limpiando la búsqueda!", "dictEyebrow": "Traducción simultánea del Norte", "dictTitle": "Diccionario Papa-Chibé", "dictSub": "Curiosidades con humor sobre ingredientes, frutas, pescados y costumbres de Pará.", "dictSearch": "Buscar término (ej: bacuri, jambu)...", "dictAll": "Todas", "dictCats": {"Todas": "Todas", "Ingredientes": "Ingredientes", "Frutas": "Frutas", "Peixes": "Pescados", "Cultura": "Cultura"}, "whereTry": "Dónde probarlo →", "alreadyHome": "¡Ya estás en casa!", "dictEmpty": "No se encontraron términos para \"{q}\".", "galEyebrow": "Directo de nuestra cocina", "galTitle": "Fotos Reales de los Platos", "galSub": "Haz clic en cualquier foto para ampliarla e ir directo al plato en la carta.", "enlarge": "Ampliar", "amoBadge": "Helados de Autor · Chef Josi", "amoTitle": "AMÔ: la Amazonía en copa (sin química oculta)", "amoP1": "<strong>AMÔ</strong> es nuestra marca de helados de sabores amazónicos. Con recetas originales de la <strong>Chef Josi</strong>, elaborados artesanalmente con frutas o semillas y leche entera.", "amoP2": "No añadimos saborizantes, estabilizantes, abrillantadores ni conservantes — y sustituimos la grasa vegetal hidrogenada por... <strong>yuca</strong>. Mucho más saludable, ¿verdad?", "amoChips": ["Sin conservantes", "Sin grasa hidrogenada", "Emulsionante de yuca", "Leche entera"], "amoFlavorsTitle": "Sabores AMÔ", "amoColFlavor": "Sabor", "amoColCup": "Copa", "amoColTub": "Tarrina", "amoCta": "Ver Postres y Açaí en la Carta", "acaiCardTitle": "Açaí do Grosso — Como en el Norte", "acaiCardBody": "En Raiz Norte servimos <strong>Açaí do Grosso</strong>: fruta pura y espesa con harina de tapioca o farinha bragantina. Pídelo puro de Belém (R$ 38) o batido con plátano (R$ 40) — ¡o con charque y pescado frito!", "tastingCardTitle": "Menú Degustación \"Conociendo Pará\"", "tastingCardBody": "¿Primera vez en Pará (o indeciso crónico)? Incluye <strong>entradas + 5 miniporciones tradicionales + postre + zumo regional</strong>. R$ 250 para 1 persona o R$ 420 para 2.", "close": "Cerrar ✕", "modalGoMenu": "Ver en la Carta →", "modalWiki": "Ver fuente en Wikimedia Commons ↗", "modalMaps": "Abrir ubicación en Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Carta y Cultura de Pará", "footerRight": "Helados de autor <strong>AMÔ</strong> por Chef Josi", "paraLabel": "PARÁ", "navJogos": "Juegos"}, "fr": {"dir": "ltr", "langName": "Français", "brandSub": "Gastronomie du Pará · Campinas/SP", "navMapa": "Carte Interactive", "navCardapio": "Menu", "navDicionario": "Dictionnaire Papa-Chibé", "navGaleria": "Photos", "navAmo": "Glaces AMÔ", "menuBtn": "Menu ☰", "heroBadge": "Guide QR pour curieux", "heroTitle": "Du marché Ver-o-Peso à Campinas : cliquez sur la carte et goûtez le Pará.", "heroBody": "Petit avertissement avant de commencer : <strong>le bacuri n'est pas un poisson</strong>, le jambu fait picoter la langue (et c'est délicieux) et le vrai açaí ne se noie pas dans le lait concentré sur du poisson. Explorez la carte, les vraies photos de notre cuisine et tout le menu.", "heroCtaMenu": "Voir le Menu Complet", "heroCtaDict": "Dictionnaire Papa-Chibé", "mapTitle": "Carte des Racines Amazoniennes", "mapSub": "Cliquez sur les repères pour découvrir histoires, photos et plats.", "btnBrazil": "Route Brésil", "btnPara": "Zoom Pará", "legPara": "Pôles du Pará", "legCampinas": "Raiz Norte · Campinas/SP", "legRoute": "Route des saveurs", "stopsLabel": "Étapes :", "tourEyebrow": "Regard de voyageur", "tourTitle": "Photos Touristiques de la Route", "tourHint": "Cliquez sur une carte postale pour centrer la carte ou ouvrir Google Maps.", "focusMap": "Centrer sur la carte", "modeTourist": "Tourisme", "modeDish": "Plat", "zoomPhoto": "Agrandir 🔍", "originPara": "Origine au Pará", "ourRest": "Notre Restaurant", "funFactTitle": "Curiosité Papa-Chibé", "highlightsTitle": "Incontournables au menu", "openMenu": "Ouvrir dans le Menu →", "seeDict": "Voir « {term} » au Dictionnaire", "seeAmo": "Découvrir les Glaces AMÔ", "quick1Top": "7 sections", "quick1Title": "Menu Complet", "quick1Desc": "Apéritifs, entrées, spécialités, poissons, tapiocas, desserts, AMÔ et boissons avec prix réels.", "quick2Top": "14 entrées", "quick2Title": "Dictionnaire Papa-Chibé", "quick2Desc": "Explications amusantes pour ne pas commander du bacuri en pensant que c'est du poisson.", "quick3Top": "6 vraies photos", "quick3Title": "Galerie de Cuisine", "quick3Desc": "Tacacá, maniçoba, arroz paraense, açaí pur, beignets de crevettes et Guaraná Tuchaua.", "quick4Top": "Chef Josi", "quick4Title": "Glaces AMÔ", "quick4Desc": "Recettes amazoniennes sans conservateurs — avec du manioc à la place des graisses hydrogénées !", "menuEyebrow": "À table chez Raiz Norte", "menuTitle": "Menu Complet", "menuSub": "Toutes les rubriques et les prix tels que sur notre carte à Campinas/SP.", "menuSearch": "Rechercher un plat, ingrédient ou boisson...", "menuAll": "Tout", "viewPhoto": "Voir photo", "menuEmpty": "Aucun plat trouvé pour « {q} ». Essayez d'effacer la recherche !", "dictEyebrow": "Traduction simultanée du Nord", "dictTitle": "Dictionnaire Papa-Chibé", "dictSub": "Anecdotes pleines d'humour sur les ingrédients, fruits, poissons et coutumes du Pará.", "dictSearch": "Rechercher (ex : bacuri, jambu)...", "dictAll": "Toutes", "dictCats": {"Todas": "Toutes", "Ingredientes": "Ingrédients", "Frutas": "Fruits", "Peixes": "Poissons", "Cultura": "Culture"}, "whereTry": "Où goûter →", "alreadyHome": "Vous êtes déjà chez vous !", "dictEmpty": "Aucune entrée trouvée pour « {q} ».", "galEyebrow": "Directement de notre cuisine", "galTitle": "Vraies Photos des Plats", "galSub": "Cliquez sur une photo pour l'agrandir et accéder au plat dans le menu.", "enlarge": "Agrandir", "amoBadge": "Glaces Artisanales · Chef Josi", "amoTitle": "AMÔ : l'Amazonie en pot (sans chimie cachée)", "amoP1": "<strong>AMÔ</strong> est notre marque de glaces aux saveurs amazoniennes, créée par la <strong>Chef Josi</strong> avec des fruits ou graines et du lait entier.", "amoP2": "Sans arômes artificiels, stabilisants ni conservateurs — nous avons remplacé la graisse végétale hydrogénée par du... <strong>manioc</strong> !", "amoChips": ["Sans conservateurs", "Sans graisse hydrogénée", "Émulsifiant de manioc", "Lait entier"], "amoFlavorsTitle": "Parfums AMÔ", "amoColFlavor": "Parfum", "amoColCup": "Coupe", "amoColTub": "Pot", "amoCta": "Voir Desserts & Açaí", "acaiCardTitle": "Açaí do Grosso — Comme dans le Nord", "acaiCardBody": "Chez Raiz Norte, notre <strong>Açaí do Grosso</strong> est pur et épais, servi avec de la farine de tapioca ou bragantina. Pur de Belém (R$ 38) ou mixé à la banane (R$ 40) — ou avec du bœuf séché et du poisson frit !", "tastingCardTitle": "Menu Dégustation « Découvrir le Pará »", "tastingCardBody": "Première fois au Pará ? Comprend <strong>entrées + 5 mini-portions traditionnelles + dessert + jus régional</strong>. R$ 250 pour 1 personne ou R$ 420 pour 2.", "close": "Fermer ✕", "modalGoMenu": "Voir dans le Menu →", "modalWiki": "Voir la source sur Wikimedia Commons ↗", "modalMaps": "Ouvrir dans Google Maps ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · Campinas/SP · Menu & Culture du Pará", "footerRight": "Glaces artisanales <strong>AMÔ</strong> par Chef Josi", "paraLabel": "PARÁ", "navJogos": "Jeux"}, "ar": {"dir": "rtl", "langName": "العربية", "brandSub": "مطبخ بارا الأمازوني · كامبيناس/ساو باولو", "navMapa": "الخريطة التفاعلية", "navCardapio": "قائمة الطعام", "navDicionario": "قاموس بابا-شيبي", "navGaleria": "الصور", "navAmo": "آيس كريم AMÔ", "menuBtn": "القائمة ☰", "heroBadge": "دليل رمز QR للفضوليين", "heroTitle": "من سوق فير-أو-بيزو إلى كامبيناس: اضغط على الخريطة وتذوّق بارا.", "heroBody": "تنبيه لطيف قبل أن نبدأ: <strong>الباكوري ليس سمكاً</strong>، وعشبة الجامبو تجعل الفم ينمّل (وهذا رائع!)، والأسائي الأصلي لا يُغرق بالحليب المكثف فوق السمك. استكشف مسارات الأمازون على الخريطة وشاهد صور مطبخنا الحقيقية.", "heroCtaMenu": "عرض القائمة الكاملة", "heroCtaDict": "قاموس بابا-شيبي", "mapTitle": "خريطة الجذور الأمازونية", "mapSub": "اضغط على الدبابيس لاكتشاف القصص والصور والأطباق.", "btnBrazil": "مسار البرازيل", "btnPara": "تكبير بارا", "legPara": "مراكز في بارا", "legCampinas": "رايز نورتي · كامبيناس", "legRoute": "مسار النكهات", "stopsLabel": "المحطات:", "tourEyebrow": "نظرة مسافر", "tourTitle": "صور سياحية من المسار", "tourHint": "اضغط على أي بطاقة للتركيز على الخريطة أو فتح Google Maps.", "focusMap": "عرض على الخريطة", "modeTourist": "سياحة", "modeDish": "طبق", "zoomPhoto": "تكبير الصورة 🔍", "originPara": "الأصل في بارا", "ourRest": "مطعمنا", "funFactTitle": "معلومة طريفة", "highlightsTitle": "أبرز الأطباق", "openMenu": "فتح في القائمة ←", "seeDict": "عرض «{term}» في القاموس", "seeAmo": "تعرّف على آيس كريم AMÔ", "quick1Top": "7 أقسام", "quick1Title": "القائمة الكاملة", "quick1Desc": "مقبلات، أطباق رئيسية، أسماك الأمازون، تابيوكا، حلويات ومشروبات بالأسعار الحقيقية.", "quick2Top": "14 مصطلحاً", "quick2Title": "قاموس بابا-شيبي", "quick2Desc": "شروحات طريفة حتى لا تطلب فاكهة الباكوري ظناً أنها سمك!", "quick3Top": "6 صور حقيقية", "quick3Title": "معرض المطبخ", "quick3Desc": "تاكاكا، مانيسوبا، أرز بارا، أسائي سميك، فطائر روبيان وتوشاوا.", "quick4Top": "الشيف جوزي", "quick4Title": "آيس كريم AMÔ", "quick4Desc": "نكهات أمازونية طبيعية بدون مواد حافظة وبمادة الكسافا بدلاً من الدهون المهدرجة!", "menuEyebrow": "المائدة جاهزة في رايز نورتي", "menuTitle": "قائمة الطعام الكاملة", "menuSub": "جميع الأقسام والأسعار كما في قائمة مطعمنا في كامبيناس.", "menuSearch": "ابحث عن طبق أو مكوّن أو مشروب...", "menuAll": "الكل", "viewPhoto": "عرض الصورة", "menuEmpty": "لم يتم العثور على أطباق لـ «{q}».", "dictEyebrow": "ترجمة طريفة من الشمال", "dictTitle": "قاموس بابا-شيبي", "dictSub": "حقائق ممتعة عن مكونات وفواكه وأسماك وتقاليد ولاية بارا.", "dictSearch": "ابحث عن مصطلح...", "dictAll": "الكل", "dictCats": {"Todas": "الكل", "Ingredientes": "مكونات", "Frutas": "فواكه", "Peixes": "أسماك", "Cultura": "ثقافة"}, "whereTry": "أين تتذوقه ←", "alreadyHome": "أنت في بيتك بالفعل!", "dictEmpty": "لم يتم العثور على نتائج لـ «{q}».", "galEyebrow": "مباشرة من مطبخنا", "galTitle": "صور الأطباق الحقيقية", "galSub": "اضغط على أي صورة لتكبيرها والانتقال إلى الطبق في القائمة.", "enlarge": "تكبير", "amoBadge": "آيس كريم مبتكر · الشيف جوزي", "amoTitle": "AMÔ: الأمازون في كوب (بدون إضافات صناعية)", "amoP1": "<strong>AMÔ</strong> هي علامتنا للآيس كريم الأمازوني المصنوع يدوياً بوصفات <strong>الشيف جوزي</strong> من الفواكه أو البذور والحليب الكامل.", "amoP2": "لا نضيف منكهات أو مثبتات أو مواد حافظة، واستبدلنا الدهون النباتية المهدرجة بـ <strong>الكسافا (المنيهوت)</strong>.", "amoChips": ["بدون مواد حافظة", "بدون دهون مهدرجة", "مستحلب الكسافا", "حليب كامل"], "amoFlavorsTitle": "نكهات AMÔ", "amoColFlavor": "النكهة", "amoColCup": "كوب", "amoColTub": "علبة", "amoCta": "عرض الحلويات والأسائي", "acaiCardTitle": "أسائي دو غروسو — على طريقة الشمال", "acaiCardBody": "نقدّم <strong>الأسائي الصافي الكثيف</strong> مع دقيق التابيوكا أو دقيق براغانتينا، سادة من بيليم (38 ريال) أو مع الموز (40 ريال).", "tastingCardTitle": "قائمة التذوّق «اكتشف بارا»", "tastingCardBody": "تشمل <strong>مقبلات + 5 حصص صغيرة من الأطباق التقليدية + حلوى + عصير إقليمي</strong>. 250 ريال لشخص أو 420 ريال لشخصين.", "close": "إغلاق ✕", "modalGoMenu": "عرض في القائمة ←", "modalWiki": "المصدر على ويكيميديا كومنز ↗", "modalMaps": "فتح الموقع في Google Maps ↗", "footerLeft": "<strong>رايز نورتي لمطبخ بارا</strong> · كامبيناس/ساو باولو", "footerRight": "آيس كريم <strong>AMÔ</strong> من إبداع الشيف جوزي", "paraLabel": "بارا", "navJogos": "ألعاب"}, "zh": {"dir": "ltr", "langName": "中文", "brandSub": "帕拉州亚马逊风味 · 坎皮纳斯/SP", "navMapa": "互动地图", "navCardapio": "菜单", "navDicionario": "Papa-Chibé 词典", "navGaleria": "美食照片", "navAmo": "AMÔ 冰淇淋", "menuBtn": "菜单 ☰", "heroBadge": "扫码好奇者指南", "heroTitle": "从贝伦 Ver-o-Peso 市场直达坎皮纳斯：点击地图，品味舌尖上的帕拉。", "heroBody": "开吃前的小提醒：<strong>Bacuri（巴库里）不是鱼，而是水果！</strong>Jambu 会让嘴巴微微发麻（超级过瘾），正宗的亚马逊阿萨伊也不会浇炼乳配炸鱼。点击地图探索亚马逊风味路线、实拍美食与完整菜单。", "heroCtaMenu": "查看完整菜单", "heroCtaDict": "Papa-Chibé 词典", "mapTitle": "亚马逊根源美食地图", "mapSub": "点击地图图钉，查看当地故事、实拍照片与对应菜品。", "btnBrazil": "巴西路线", "btnPara": "聚焦帕拉州", "legPara": "帕拉州产地", "legCampinas": "Raiz Norte · 坎皮纳斯", "legRoute": "风味路线", "stopsLabel": "站点：", "tourEyebrow": "旅行者视角", "tourTitle": "沿途旅游风光照片", "tourHint": "点击明信片在地图中定位，或在 Google Maps 中打开。", "focusMap": "在地图上查看", "modeTourist": "风光", "modeDish": "菜品", "zoomPhoto": "查看大图 🔍", "originPara": "源自帕拉州", "ourRest": "本店位置", "funFactTitle": "Papa-Chibé 趣味冷知识", "highlightsTitle": "菜单精选", "openMenu": "前往菜单 →", "seeDict": "在词典中查看「{term}」", "seeAmo": "了解 AMÔ 冰淇淋", "quick1Top": "7大分类", "quick1Title": "完整菜单", "quick1Desc": "鸡尾酒、前菜、特色主菜、亚马逊河鱼、木薯饼、甜品与饮品实价。", "quick2Top": "14个词条", "quick2Title": "Papa-Chibé 词典", "quick2Desc": "幽默有趣的食材科普，再也不会把巴库里水果误点成鱼排。", "quick3Top": "6张实拍", "quick3Title": "厨房美食相册", "quick3Desc": "塔卡卡、马尼索巴、帕拉虾仁饭、原浆阿萨伊、炸虾饺与 Tuchaua 瓜拉纳。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ 冰淇淋", "quick4Desc": "无防腐剂手工亚马逊风味冰淇淋——用木薯替代氢化植物油！", "menuEyebrow": "Raiz Norte 餐桌", "menuTitle": "完整菜单", "menuSub": "完整保留坎皮纳斯本店的菜品分类与价格（巴西雷亚尔 R$）。", "menuSearch": "搜索菜品、食材或饮品...", "menuAll": "全部", "viewPhoto": "看实拍", "menuEmpty": "未找到包含「{q}」的菜品，请试试清空搜索。", "dictEyebrow": "来自巴西北部的趣味翻译", "dictTitle": "Papa-Chibé 词典", "dictSub": "幽默解读帕拉州的特色食材、热带水果、河鱼与饮食文化。", "dictSearch": "搜索词条（如 bacuri, jambu）...", "dictAll": "全部", "dictCats": {"Todas": "全部", "Ingredientes": "食材", "Frutas": "水果", "Peixes": "河鱼", "Cultura": "文化"}, "whereTry": "去哪品尝 →", "alreadyHome": "你已经到家啦！", "dictEmpty": "未找到与「{q}」相关的词条。", "galEyebrow": "厨房直拍", "galTitle": "菜品实拍照片", "galSub": "点击任意照片查看大图，并一键跳转到对应菜品。", "enlarge": "放大", "amoBadge": "手工原创冰淇淋 · Chef Josi", "amoTitle": "AMÔ：装进杯里的亚马逊（零隐藏添加剂）", "amoP1": "<strong>AMÔ</strong> 是我们的亚马逊风味手工冰淇淋品牌，由 <strong>Chef Josi</strong> 原创研发，采用天然水果/种子与全脂牛奶制作。", "amoP2": "零香精、零稳定剂、零防腐剂，并用<strong>木薯</strong>替代氢化植物油作为乳化剂，更健康美味。", "amoChips": ["无防腐剂", "无氢化植物油", "木薯乳化剂", "全脂牛奶"], "amoFlavorsTitle": "AMÔ 口味", "amoColFlavor": "口味", "amoColCup": "杯装", "amoColTub": "盒装", "amoCta": "查看甜品与阿萨伊", "acaiCardTitle": "Açaí do Grosso — 帕拉正宗吃法", "acaiCardBody": "我们提供纯正浓稠的 <strong>Açaí do Grosso</strong>，配木薯粉或布拉干萨木薯脆粉。可选贝伦纯原浆（R$ 38）或香蕉奶昔版（R$ 40），也能豪气搭配咸牛肉或炸鱼！", "tastingCardTitle": "「探索帕拉」品鉴套餐", "tastingCardBody": "包含<strong>前菜 + 5道传统小份招牌菜 + 甜品 + 区域果汁</strong>。单人 R$ 250，双人 R$ 420。", "close": "关闭 ✕", "modalGoMenu": "前往菜单 →", "modalWiki": "查看维基共享资源来源 ↗", "modalMaps": "在 Google Maps 中打开 ↗", "footerLeft": "<strong>Raiz Norte 帕拉风味餐厅</strong> · 坎皮纳斯/SP", "footerRight": "Chef Josi 原创 <strong>AMÔ</strong> 冰淇淋", "paraLabel": "帕拉州", "navJogos": "互动游戏"}, "ja": {"dir": "ltr", "langName": "日本語", "brandSub": "パラー州アマゾン料理 · カンピーナス/SP", "navMapa": "インタラクティブ地図", "navCardapio": "メニュー", "navDicionario": "パパ・シベ辞典", "navGaleria": "写真", "navAmo": "AMÔ アイス", "menuBtn": "メニュー ☰", "heroBadge": "QRコード好奇心ガイド", "heroTitle": "ヴェロ・ペーゾ市場からカンピーナスへ。地図をタップしてパラーの味を発見しよう。", "heroBody": "まずは大事な注意事項：<strong>バクリ（bacuri）は魚ではなくフルーツです！</strong>ジャンブーは口がしびれる不思議なハーブ（でも最高にクセになります）。本場のアサイーは魚にかけて練乳は入れません。地図や実物写真、フルメニューをお楽しみください。", "heroCtaMenu": "全メニューを見る", "heroCtaDict": "パパ・シベ辞典", "mapTitle": "アマゾンのルーツ地図", "mapSub": "ピンをクリックして、ストーリー・写真・メニューをチェック。", "btnBrazil": "ブラジル全体", "btnPara": "パラー州拡大", "legPara": "パラー州の産地", "legCampinas": "Raiz Norte · カンピーナス", "legRoute": "味のルート", "stopsLabel": "スポット：", "tourEyebrow": "旅人の視点", "tourTitle": "ルートの観光写真", "tourHint": "カードをクリックすると地図にフォーカス、または Google Maps で開けます。", "focusMap": "地図で表示", "modeTourist": "観光地", "modeDish": "料理", "zoomPhoto": "拡大表示 🔍", "originPara": "パラー州の産地", "ourRest": "当店（カンピーナス）", "funFactTitle": "パパ・シベ豆知識", "highlightsTitle": "おすすめメニュー", "openMenu": "メニューで見る →", "seeDict": "辞典で「{term}」を見る", "seeAmo": "AMÔ アイスを見る", "quick1Top": "7カテゴリー", "quick1Title": "フルメニュー", "quick1Desc": "カクテル、前菜、名物料理、川魚、タピオカ、デザート、飲み物の実価格。", "quick2Top": "14項目", "quick2Title": "パパ・シベ辞典", "quick2Desc": "バクリを魚だと思って注文しないためのユーモア解説。", "quick3Top": "実写6枚", "quick3Title": "料理ギャラリー", "quick3Desc": "タカカ、マニソバ、パラー風ライス、濃厚アサイー、海老パイ、トゥシャウア。", "quick4Top": "Chef Josi", "quick4Title": "AMÔ アイス", "quick4Desc": "保存料不使用、水素添加油脂の代わりにキャッサバを使ったアマゾン発ジェラート！", "menuEyebrow": "Raiz Norte の食卓", "menuTitle": "フルメニュー", "menuSub": "カンピーナス本店のカテゴリーと価格（R$）をそのまま収録。", "menuSearch": "料理・食材・飲み物を検索...", "menuAll": "すべて", "viewPhoto": "写真を見る", "menuEmpty": "「{q}」に一致する料理が見つかりません。", "dictEyebrow": "ブラジル北部からの楽しい解説", "dictTitle": "パパ・シベ辞典", "dictSub": "パラー州の食材・果物・魚・文化をユーモアたっぷりに紹介。", "dictSearch": "用語を検索（例：bacuri, jambu）...", "dictAll": "すべて", "dictCats": {"Todas": "すべて", "Ingredientes": "食材", "Frutas": "フルーツ", "Peixes": "川魚", "Cultura": "文化"}, "whereTry": "どこで味わう →", "alreadyHome": "ここがホームです！", "dictEmpty": "「{q}」の項目が見つかりません。", "galEyebrow": "キッチン直送", "galTitle": "料理の実物写真", "galSub": "写真をクリックして拡大し、メニューの該当料理へ移動できます。", "enlarge": "拡大", "amoBadge": "オリジナルアイス · Chef Josi", "amoTitle": "AMÔ：アマゾンをそのままカップに（添加物ゼロ）", "amoP1": "<strong>AMÔ</strong> は <strong>Chef Josi</strong> によるアマゾン風味の手作りアイスクリーム。本物のフルーツ・種と全乳だけを使用しています。", "amoP2": "香料・安定剤・保存料は一切不使用。水素添加植物油の代わりに<strong>キャッサバ（マンディオカ）</strong>を乳化剤に使っています。", "amoChips": ["保存料不使用", "水素添加油脂ゼロ", "キャッサバ乳化剤", "全乳使用"], "amoFlavorsTitle": "AMÔ フレーバー", "amoColFlavor": "フレーバー", "amoColCup": "カップ", "amoColTub": "ポット", "amoCta": "デザート＆アサイーを見る", "acaiCardTitle": "アサイー・ド・グロッソ（北部の本場流）", "acaiCardBody": "濃厚でピュアな <strong>Açaí do Grosso</strong> をタピオカ粉やブラガンチーナ粉とともに。ベレン純アサイー（R$ 38）やバナナ入り（R$ 40）、塩漬け肉や揚げ魚との組み合わせも名物です。", "tastingCardTitle": "テイスティング「パラーを知る」", "tastingCardBody": "<strong>前菜＋伝統料理5種のミニポーション＋デザート＋地域ジュース</strong>のセット。1名様 R$ 250 / 2名様 R$ 420。", "close": "閉じる ✕", "modalGoMenu": "メニューで見る →", "modalWiki": "Wikimedia Commons で出典を見る ↗", "modalMaps": "Google Maps で場所を開く ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · カンピーナス/SP", "footerRight": "Chef Josi による <strong>AMÔ</strong> アイス", "paraLabel": "パラー州", "navJogos": "ゲーム"}, "hi": {"dir": "ltr", "langName": "हिन्दी", "brandSub": "पारा (अमेज़न) व्यंजन · कैम्पिनास/SP", "navMapa": "इंटरैक्टिव मैप", "navCardapio": "मेनू", "navDicionario": "पापा-शिबे शब्दकोश", "navGaleria": "फ़ोटो", "navAmo": "AMÔ आइसक्रीम", "menuBtn": "मेनू ☰", "heroBadge": "क्यूआर कोड जिज्ञासु गाइड", "heroTitle": "वेरो-ओ-पेसो बाज़ार से सीधे कैम्पिनास तक: मैप पर टैप करें और पारा का स्वाद जानें।", "heroBody": "शुरू करने से पहले ज़रूरी बात: <strong>बकुरी (Bacuri) मछली नहीं, एक फल है!</strong> जाम्बू (Jambu) से जीभ में मज़ेदार झनझनाहट होती है और असली असाई मछली पर कंडेंस्ड मिल्क के बिना परोसा जाता है। मैप, असली फ़ोटो और पूरा मेनू देखें।", "heroCtaMenu": "पूरा मेनू देखें", "heroCtaDict": "पापा-शिबे शब्दकोश", "mapTitle": "अमेज़न जड़ों का मैप", "mapSub": "कहानियाँ, फ़ोटो और मेनू के व्यंजन देखने के लिए पिन पर क्लिक करें।", "btnBrazil": "ब्राज़ील रूट", "btnPara": "पारा ज़ूम", "legPara": "पारा के केंद्र", "legCampinas": "Raiz Norte · कैम्पिनास", "legRoute": "स्वाद का सफ़र", "stopsLabel": "पड़ाव:", "tourEyebrow": "यात्री की नज़र से", "tourTitle": "रास्ते की पर्यटन फ़ोटो", "tourHint": "मैप पर फ़ोकस करने या Google Maps में खोलने के लिए किसी भी कार्ड पर क्लिक करें।", "focusMap": "मैप पर देखें", "modeTourist": "पर्यटन", "modeDish": "व्यंजन", "zoomPhoto": "फ़ोटो बड़ा करें 🔍", "originPara": "पारा का मूल स्थान", "ourRest": "हमारा रेस्तराँ", "funFactTitle": "मज़ेदार तथ्य", "highlightsTitle": "मेनू की ख़ास बातें", "openMenu": "मेनू में देखें →", "seeDict": "शब्दकोश में \"{term}\" देखें", "seeAmo": "AMÔ आइसक्रीम जानें", "quick1Top": "7 श्रेणियाँ", "quick1Title": "पूरा मेनू", "quick1Desc": "पेय, स्टार्टर, मुख्य व्यंजन, अमेज़न मछलियाँ, टैपिओका, मिठाइयाँ और असली दाम।", "quick2Top": "14 शब्द", "quick2Title": "पापा-शिबे शब्दकोश", "quick2Desc": "मज़ेदार व्याख्या ताकि आप बकुरी फल को मछली समझकर ऑर्डर न करें।", "quick3Top": "6 असली फ़ोटो", "quick3Title": "रसोई गैलरी", "quick3Desc": "ताकाका, मानीसोबा, पारा चावल, गाढ़ा असाई, झींगा पेस्ट्री और तुशाउआ।", "quick4Top": "Chef Josi", "quick4Title": "AMÔ आइसक्रीम", "quick4Desc": "बिना प्रिज़र्वेटिव, हाइड्रोजनेटेड फ़ैट की जगह कसावा से बनी अमेज़न आइसक्रीम!", "menuEyebrow": "Raiz Norte की मेज़ पर", "menuTitle": "पूरा मेनू", "menuSub": "कैम्पिनास रेस्तराँ के असली दाम (R$) और सभी श्रेणियाँ।", "menuSearch": "व्यंजन, सामग्री या पेय खोजें...", "menuAll": "सभी", "viewPhoto": "फ़ोटो देखें", "menuEmpty": "\"{q}\" के लिए कोई व्यंजन नहीं मिला।", "dictEyebrow": "उत्तर ब्राज़ील की मज़ेदार व्याख्या", "dictTitle": "पापा-शिबे शब्दकोश", "dictSub": "पारा की सामग्री, फलों, मछलियों और परंपराओं की दिलचस्प बातें।", "dictSearch": "शब्द खोजें (जैसे bacuri, jambu)...", "dictAll": "सभी", "dictCats": {"Todas": "सभी", "Ingredientes": "सामग्री", "Frutas": "फल", "Peixes": "मछली", "Cultura": "संस्कृति"}, "whereTry": "कहाँ चखें →", "alreadyHome": "आप पहले से घर पर हैं!", "dictEmpty": "\"{q}\" के लिए कोई परिणाम नहीं मिला।", "galEyebrow": "सीधे हमारी रसोई से", "galTitle": "व्यंजनों की असली फ़ोटो", "galSub": "बड़ा करने और मेनू पर जाने के लिए किसी भी फ़ोटो पर क्लिक करें।", "enlarge": "बड़ा करें", "amoBadge": "हस्तनिर्मित आइसक्रीम · Chef Josi", "amoTitle": "AMÔ: कप में अमेज़न (बिना छिपे केमिकल)", "amoP1": "<strong>AMÔ</strong> हमारी हस्तनिर्मित अमेज़न आइसक्रीम है, जिसे <strong>Chef Josi</strong> ने असली फलों/बीजों और फुल-क्रीम दूध से तैयार किया है।", "amoP2": "इसमें कोई कृत्रिम स्वाद या प्रिज़र्वेटिव नहीं है — और हमने हाइड्रोजनेटेड वसा की जगह <strong>कसावा</strong> का उपयोग किया है।", "amoChips": ["बिना प्रिज़र्वेटिव", "बिना हाइड्रोजनेटेड वसा", "कसावा इमल्सीफायर", "फुल-क्रीम दूध"], "amoFlavorsTitle": "AMÔ स्वाद", "amoColFlavor": "स्वाद", "amoColCup": "कप", "amoColTub": "पॉट", "amoCta": "मेनू में मिठाइयाँ और असाई देखें", "acaiCardTitle": "Açaí do Grosso — उत्तरी अंदाज़", "acaiCardBody": "हम शुद्ध, गाढ़ा <strong>असाई</strong> टैपिओका या ब्रागंतिना आटे के साथ परोसते हैं — शुद्ध बेलेम (R$ 38) या केले के साथ (R$ 40)।", "tastingCardTitle": "\"पारा को जानें\" टेस्टिंग मेनू", "tastingCardBody": "<strong>स्टार्टर + 5 पारंपरिक छोटे व्यंजन + मिठाई + क्षेत्रीय जूस</strong>। 1 व्यक्ति R$ 250 या 2 व्यक्ति R$ 420।", "close": "बंद करें ✕", "modalGoMenu": "मेनू में देखें →", "modalWiki": "Wikimedia Commons पर स्रोत देखें ↗", "modalMaps": "Google Maps में खोलें ↗", "footerLeft": "<strong>Raiz Norte Gastronomia Paraense</strong> · कैम्पिनास/SP", "footerRight": "Chef Josi द्वारा <strong>AMÔ</strong> आइसक्रीम", "paraLabel": "पारा", "navJogos": "खेल"}};
     const I18N_STOPS = {"en": {"belem": {"subtitle": "Ver-o-Peso · Capital of Tucupi", "description": "Gateway to Pará's cuisine, where vibrant markets gather Amazonian herbs, flours, dried shrimp, gourds, and pure thick açaí.", "funFact": "In Belém, sipping piping-hot tacacá in the late afternoon (even in 32 °C heat!) is pure heritage. Yellow tucupi with fresh jambu is the secret.", "tourTitle": "Ver-o-Peso Market · Belém", "tourCaption": "Architectural icon on Guajará Bay, heart of Amazonian herbs, fish, pure açaí, and tacacá."}, "marajo": {"subtitle": "Fresh waters, mangroves & coconut milk", "description": "The world's largest fluvial island inspires our fish and crab dishes simmered in coconut milk with garden herbs and plantains.", "funFact": "Why is the crab called 'Toc Toc'? Because you tap its shell to reach the sweet meat inside! Table manners optional; joy mandatory.", "tourTitle": "Barra Velha Beach · Soure (Marajó)", "tourCaption": "Magical meeting of mangroves, soft sand, and Amazonian breeze on Marajó Island."}, "braganca": {"subtitle": "Home of Bragantina Flour", "description": "From northeastern Pará comes the artisan toasted cassava flour that turns savory açaí and baião de dois into pure crunch.", "funFact": "Bragantina flour is so beloved in Pará it practically has its own fan club. Golden, crisp, and perfect with cured beef and açaí.", "tourTitle": "São Benedito Church · Bragança", "tourCaption": "Historic heart of Bragança, homeland of famous Bragantina flour and Marujada culture."}, "abaetetuba": {"subtitle": "Jambu Cachaça & Forest Fruits", "description": "The Lower Tocantins inspires our aromatic cocktails: gin with cupuaçu, bacuri or taperebá with cumaru, plus Amazonian caipirinhas.", "funFact": "Abaetetuba is famed for craft cachaça. Infuse it with jambu and you get a gentle electric tingle and an instant smile.", "tourTitle": "Abaetetuba Waterfront · Lower Tocantins", "tourCaption": "Riverfront life among boats and waterways, known for forest fruits and craft cachaça."}, "santarem": {"subtitle": "Meeting of Rivers & Giant Fish", "description": "Between the Tapajós and the Amazon swim the legendary river fish featured with thick açaí or plantain purée on our menu.", "funFact": "Pirarucu is called the 'cod of the Amazon' and can exceed 2 meters. We slow-cook our loin twice so it stays tender inside and golden outside.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Crystal-clear Tapajós waters, white sand beaches, and home to giant Amazonian river fish."}, "campinas": {"subtitle": "Raiz Norte Amazonian Kitchen", "description": "Our Campinas house brings all five Pará regions to one table: classic Northern recipes, real photos, and Chef Josi's AMÔ ice cream.", "funFact": "We brought the authentic flavors of Pará straight to Campinas — and crafted Amazonian ice cream using cassava instead of hydrogenated fat!", "tourTitle": "Metropolitan Cathedral · Campinas/SP", "tourCaption": "Landmark of the city that welcomes Raiz Norte and signature AMÔ ice creams."}}, "es": {"belem": {"subtitle": "Ver-o-Peso · Capital del Tucupi", "description": "Puerta de entrada a la cocina de Pará, con mercados llenos de hierbas, harinas, camarones secos y el auténtico açaí espeso.", "funFact": "En Belém, tomar tacacá caliente por la tarde (¡incluso con 32 °C!) es patrimonio afectivo. El secreto es el tucupi amarillo con jambu fresco.", "tourTitle": "Mercado Ver-o-Peso · Belém", "tourCaption": "Ícono arquitectónico frente a la bahía de Guajará, corazón de hierbas, pescados, açaí y tacacá."}, "marajo": {"subtitle": "Aguas dulces, manglares y leche de coco", "description": "La mayor isla fluviomarina del mundo inspira nuestros pescados y cangrejos en leche de coco con plátano macho.", "funFact": "¿Por qué el cangrejo se llama 'Toc Toc'? Porque hay que golpear el caparazón para sacar la carne. ¡Alegría obligatoria!", "tourTitle": "Playa de Barra Velha · Soure (Marajó)", "tourCaption": "Encuentro mágico de manglares, arena clara y brisa amazónica en la isla de Marajó."}, "braganca": {"subtitle": "Tierra de la Farinha Bragantina", "description": "Del nordeste de Pará llega la harina de yuca artesanal que da el toque crujiente al charque con açaí y a la maniçoba.", "funFact": "La harina bragantina es tan famosa en Pará que tiene casi club de fans. Dorada, crujiente e irresistible.", "tourTitle": "Iglesia de São Benedito · Bragança", "tourCaption": "Centro histórico de Bragança, tierra de la famosa harina bragantina y la cultura marujada."}, "abaetetuba": {"subtitle": "Cachaça de Jambu y Frutas", "description": "El Bajo Tocantins inspira nuestros cócteles aromáticos: ginebra con cupuaçu, bacuri o taperebá con cumaru.", "funFact": "Abaetetuba es célebre por su cachaça artesanal. Mézclala con jambu y brinda con un divertido hormigueo.", "tourTitle": "Costanera de Abaetetuba", "tourCaption": "Paisaje ribereño entre barcos y ríos, famoso por sus frutas y su cachaça artesanal."}, "santarem": {"subtitle": "Encuentro de Ríos y Peces Gigantes", "description": "Entre el Tapajós y el Amazonas nacen los grandes peces de río que servimos con açaí espeso o puré de plátano.", "funFact": "El pirarucu es el 'bacalao del Amazonas' y supera los 2 metros. Lo preparamos en doble cocción.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Aguas cristalinas del río Tapajós y playas de arena blanca en plena Amazonía."}, "campinas": {"subtitle": "Raiz Norte Gastronomía de Pará", "description": "Nuestra casa en Campinas reúne todo Pará en una sola mesa: platos fieles al Norte y helados artesanales AMÔ.", "funFact": "¡Trajimos los sabores de Pará a Campinas y creamos helados amazónicos con yuca en lugar de grasa hidrogenada!", "tourTitle": "Catedral Metropolitana · Campinas/SP", "tourCaption": "Postal emblemática de la ciudad que acoge a Raiz Norte y los helados AMÔ."}}, "fr": {"belem": {"subtitle": "Ver-o-Peso · Capitale du Tucupi", "description": "Porte d'entrée de la cuisine du Pará : marchés aux herbes, farines, crevettes séchées et pur açaí épais.", "funFact": "À Belém, boire un tacacá brûlant l'après-midi (même par 32 °C !) est une tradition sacrée.", "tourTitle": "Marché Ver-o-Peso · Belém", "tourCaption": "Icône architecturale au bord de la baie de Guajará, cœur des épices, poissons et açaí."}, "marajo": {"subtitle": "Eaux douces, mangroves & lait de coco", "description": "La plus grande île fluvio-marine du monde inspire nos poissons et crabes au lait de coco.", "funFact": "Pourquoi le crabe s'appelle « Toc Toc » ? Parce qu'on frappe sa carapace pour atteindre la chair !", "tourTitle": "Plage de Barra Velha · Soure (Marajó)", "tourCaption": "Rencontre magique de mangroves, sable fin et brise amazonienne à Marajó."}, "braganca": {"subtitle": "Terre de la Farine Bragantina", "description": "Du nord-est du Pará vient la farine de manioc toastée qui sublime l'açaí salé et le baião de dois.", "funFact": "La farine bragantina est si célèbre au Pará qu'elle a presque son propre fan-club !", "tourTitle": "Église São Benedito · Bragança", "tourCaption": "Cœur historique de Bragança, patrie de la farine bragantina et de la Marujada."}, "abaetetuba": {"subtitle": "Cachaça de Jambu & Fruits", "description": "Le Bas-Tocantins inspire nos cocktails : gin au cupuaçu, bacuri ou taperebá au cumaru.", "funFact": "Abaetetuba est connue pour sa cachaça artisanale — avec du jambu, le toast fait sourire et picoter !", "tourTitle": "Quais d'Abaetetuba", "tourCaption": "Paysage fluvial entre barques, fruits amazoniens et cachaça artisanale."}, "santarem": {"subtitle": "Confluent & Poissons Géants", "description": "Entre le Tapajós et l'Amazone nagent les poissons nobles servis avec açaí ou purée de banane plantain.", "funFact": "Le pirarucu, « morue d'Amazonie », dépasse 2 mètres. Chez nous, il est cuit en deux temps.", "tourTitle": "Alter do Chão · Santarém", "tourCaption": "Eaux cristallines du Tapajós et plages de sable blanc au cœur de l'Amazonie."}, "campinas": {"subtitle": "Raiz Norte Gastronomie du Pará", "description": "Notre restaurant à Campinas réunit toutes ces régions : recettes authentiques et glaces AMÔ.", "funFact": "Nos glaces amazoniennes utilisent du manioc à la place des graisses hydrogénées !", "tourTitle": "Cathédrale Métropolitaine · Campinas/SP", "tourCaption": "Emblème de la ville qui accueille Raiz Norte et les glaces AMÔ."}}, "ar": {"belem": {"subtitle": "فير-أو-بيزو · عاصمة التوكوبي", "description": "بوابة مطبخ بارا حيث الأسواق الغنية بالأعشاب والدقيق والروبيان المجفف والأسائي الأصلي.", "funFact": "في بيليم، شرب التاكاكا الساخن عصراً حتى في حرارة 32 درجة هو تقليد شعبي محبوب!", "tourTitle": "سوق فير-أو-بيزو · بيليم", "tourCaption": "معلم معماري على خليج غواجارا وقلب التوابل والأسماك والأسائي."}, "marajo": {"subtitle": "مياه عذبة وحليب جوز الهند", "description": "أكبر جزيرة نهرية-بحرية في العالم تلهم أطباق السمك والسلطعون بحليب جوز الهند.", "funFact": "يُسمى السلطعون «توك توك» بسبب صوت الطرق على صدفته للوصول إلى اللحم!", "tourTitle": "شاطئ بارا فيليا · ماراخو", "tourCaption": "التقاء ساحر بين أشجار المانغروف والرمال الناعمة ونسيم الأمازون."}, "braganca": {"subtitle": "موطن دقيق براغانتينا", "description": "من شمال شرق بارا يأتي دقيق الكسافا المحمص الذي يمنح القرمشة للأسائي المالح.", "funFact": "دقيق براغانتينا شهير جداً في بارا ورفيق دائم للحم المجفف مع الأسائي.", "tourTitle": "كنيسة ساو بينيديتو · براغانسا", "tourCaption": "المركز التاريخي لموطن دقيق براغانتينا الشهير."}, "abaetetuba": {"subtitle": "كاشاسا الجامبو والفواكه الاستوائية", "description": "منطقة توكانتينس السفلى تلهم مشروباتنا العطرية بفاكهة الكوبواسو والباكوري والكومارو.", "funFact": "تمزج الكاشاسا الحرفية مع الجامبو لإحساس منعش وخفيف في الفم.", "tourTitle": "واجهة أبائيتيتوبا النهرية", "tourCaption": "مشهد نهري جميل بين القوارب وفواكه الغابة."}, "santarem": {"subtitle": "ملتقى الأنهار والأسماك العملاقة", "description": "بين نهري تاباجوس والأمازون تأتي أسماكنا النهرية المميزة مع الأسائي أو مهروس الموز.", "funFact": "تُلقّب سمكة البيراروكو بـ «قدّ الأمازون» وقد يتجاوز طولها مترين!", "tourTitle": "ألتير دو تشاو · سانتاريم", "tourCaption": "مياه تاباجوس الصافية وشواطئ الرمال البيضاء."}, "campinas": {"subtitle": "مطعم رايز نورتي", "description": "يجمع مطعمنا في كامبيناس جميع مناطق بارا على مائدة واحدة مع آيس كريم AMÔ.", "funFact": "صنعنا آيس كريم أمازونياً طبيعياً باستخدام الكسافا بدلاً من الدهون المهدرجة!", "tourTitle": "كاتدرائية كامبيناس", "tourCaption": "معلم المدينة التي تحتضن مطعم رايز نورتي وآيس كريم AMÔ."}}, "zh": {"belem": {"subtitle": "Ver-o-Peso 市场 · 图库皮之都", "description": "帕拉美食门户，汇集亚马逊香草、木薯粉、干虾仁与浓稠原浆阿萨伊。", "funFact": "在贝伦，即使 32 °C 酷暑，下午喝一碗热腾腾的塔卡卡也是灵魂仪式！", "tourTitle": "Ver-o-Peso 市场 · 贝伦", "tourCaption": "瓜雅拉湾边的建筑地标，帕拉香料、鲜鱼、阿萨伊与塔卡卡的核心。"}, "marajo": {"subtitle": "淡水红树林与椰奶风味", "description": "世界最大河海岛屿启发了我们的椰奶炖鱼与椰奶螃蟹。", "funFact": "为什么叫「Toc Toc」螃蟹？因为吃肉前要先敲开蟹壳！", "tourTitle": "Barra Velha 海滩 · 马拉若岛", "tourCaption": "红树林、细白沙滩与亚马逊微风交织的绝美海岸。"}, "braganca": {"subtitle": "布拉干萨木薯粉之乡", "description": "手工烘焙的脆香木薯粉，是咸味阿萨伊与马尼索巴的灵魂搭档。", "funFact": "布拉干萨木薯粉在帕拉名气大到几乎拥有自己的粉丝团。", "tourTitle": "圣本笃教堂 · 布拉干萨", "tourCaption": "以著名木薯粉与 Marujada 文化闻名的历史古城。"}, "abaetetuba": {"subtitle": "Jambu 甘蔗酒与森林鲜果", "description": "启发了本店古朴阿苏、巴库里、塔佩雷巴配零陵香豆的特调鸡尾酒。", "funFact": "手工卡莎萨浸泡 Jambu 后，小酌一口舌尖微微发麻，瞬间笑出声。", "tourTitle": "阿巴埃特图巴河岸", "tourCaption": "船只往来的河畔风光，盛产热带鲜果与手工卡莎萨。"}, "santarem": {"subtitle": "两江交汇与巨型河鱼", "description": "塔帕若斯河与亚马逊河孕育了本店招牌的巨骨舌鱼、大鲶鱼与坦巴基鱼。", "funFact": "巨骨舌鱼被称为「亚马逊鳕鱼」，体长可超 2 米，本店采用双段慢烹。", "tourTitle": "Alter do Chão · 圣塔伦", "tourCaption": "清澈的塔帕若斯河水与白沙滩，亚马逊河鱼的摇篮。"}, "campinas": {"subtitle": "Raiz Norte 帕拉风味餐厅", "description": "把帕拉五大产区的经典味道汇集到坎皮纳斯餐桌，并带来 AMÔ 冰淇淋。", "funFact": "我们用木薯替代氢化植物油，打造出更健康的亚马逊风味冰淇淋！", "tourTitle": "坎皮纳斯大教堂", "tourCaption": "这座城市迎来了 Raiz Norte 餐厅与原创 AMÔ 冰淇淋。"}}, "ja": {"belem": {"subtitle": "ヴェロ・ペーゾ市場 · トゥクピの都", "description": "ハーブ、粉類、干し海老、濃厚アサイーが集まるパラー料理の玄関口。", "funFact": "ベレンでは32℃の暑さでも午後に熱々のタカカを飲むのが伝統です！", "tourTitle": "ヴェロ・ペーゾ市場 · ベレン", "tourCaption": "グアジャラ湾の象徴的な市場。香草・魚・アサイー・タカカの中心地。"}, "marajo": {"subtitle": "マングローブとココナッツミルク", "description": "世界最大の河川島がココナッツミルク煮の魚やカニ料理の源泉。", "funFact": "「トクトク蟹」の名は殻をトントン叩いて身を食べる音から！", "tourTitle": "バーハ・ヴェーリャ海岸 · マラジョ島", "tourCaption": "マングローブと白い砂浜、アマゾンの風が出会う島。"}, "braganca": {"subtitle": "ブラガンチーナ粉の故郷", "description": "香ばしい手作りキャッサバ粉が、塩味のアサイーやマニソバを引き立てます。", "funFact": "ブラガンチーナ粉はパラー州でファンクラブがあるほどの人気。", "tourTitle": "サン・ベネジット教会 · ブラガンサ", "tourCaption": "有名なキャッサバ粉と伝統文化マルジャーダの歴史ある街。"}, "abaetetuba": {"subtitle": "ジャンブー・カシャッサと果実", "description": "クプアス、バクリ、タペレバ＆クマルなど個性派カクテルの着想源。", "funFact": "クラフト・カシャッサにジャンブーを浸けると、ピリッと楽しい一杯に。", "tourTitle": "アバエテトゥバ川岸", "tourCaption": "小舟が行き交う水辺の風景と豊かな果実の産地。"}, "santarem": {"subtitle": "大河の合流点と巨大川魚", "description": "タパジョス川とアマゾン川の恵み、ピラルクやフィリョテをお届け。", "funFact": "「アマゾンのタラ」ピラルクは2m超。当店では二度火入れでふっくら。", "tourTitle": "アルテル・ド・シャオン · サンタレン", "tourCaption": "透き通るタパジョス川と白い砂浜が広がる絶景地。"}, "campinas": {"subtitle": "Raiz Norte パラー料理", "description": "パラー州各地の名物を一堂に集め、AMÔアイスも楽しめるカンピーナス本店。", "funFact": "水素添加油脂の代わりにキャッサバを使ったヘルシーなアマゾンアイス！", "tourTitle": "カンピーナス大聖堂", "tourCaption": "Raiz Norte と AMÔ アイスを迎えた街のランドマーク。"}}, "hi": {"belem": {"subtitle": "वेरो-ओ-पेसो · टुकुपी की राजधानी", "description": "पारा व्यंजनों का प्रवेश द्वार जहाँ जड़ी-बूटियाँ, आटा, सूखे झींगे और असली गाढ़ा असाई मिलता है।", "funFact": "बेलेम में 32°C गर्मी में भी शाम को गर्म ताकाका पीना दिल से जुड़ी परंपरा है।", "tourTitle": "वेरो-ओ-पेसो बाज़ार · बेलेम", "tourCaption": "गुआजारा खाड़ी किनारे स्थित ऐतिहासिक बाज़ार और अमेज़न स्वादों का केंद्र।"}, "marajo": {"subtitle": "मैंग्रोव और नारियल दूध", "description": "दुनिया का सबसे बड़ा नदी-समुद्री द्वीप हमारी नारियल दूध वाली मछली और केकड़े की प्रेरणा है।", "funFact": "इस केकड़े का नाम 'टोक-टोक' इसलिए है क्योंकि इसका खोल ठोंककर खाया जाता है!", "tourTitle": "बार्रा वेल्हा बीच · माराजो द्वीप", "tourCaption": "मैंग्रोव, सुनहरी रेत और अमेज़न हवा का जादुई संगम।"}, "braganca": {"subtitle": "ब्रागंतिना आटे की धरती", "description": "यहाँ का भुना कसावा आटा असाई और मानीसोबा को अनोखा कुरकुरापन देता है।", "funFact": "ब्रागंतिना आटा पारा में इतना प्रसिद्ध है कि इसका अपना फ़ैन क्लब जैसा है!", "tourTitle": "साओ बेनेडिटो चर्च · ब्रागंसा", "tourCaption": "प्रसिद्ध ब्रागंतिना आटे और संस्कृति का ऐतिहासिक केंद्र।"}, "abaetetuba": {"subtitle": "जाम्बू कशासा और जंगल के फल", "description": "यहाँ से हमारे कपुआसु, बकुरी और कुमरू कॉकटेल की प्रेरणा मिली है।", "funFact": "जाम्बू के साथ कशासा पीने पर जीभ में हल्की मज़ेदार झनझनाहट होती है।", "tourTitle": "अबाएतेतुबा रिवरफ़्रंट", "tourCaption": "नावों, नदियों और अमेज़न फलों से सजा खूबसूरत तट।"}, "santarem": {"subtitle": "नदियों का संगम और विशाल मछलियाँ", "description": "तापाजोस और अमेज़न नदियों की प्रसिद्ध मछलियाँ हमारे मेनू का गौरव हैं।", "funFact": "पिरारुकु को 'अमेज़न का कॉड' कहते हैं और यह 2 मीटर से लंबा हो सकता है।", "tourTitle": "अल्टर दो शाओ · सांतारेम", "tourCaption": "क्रिस्टल-साफ़ पानी और सफ़ेद रेत वाले तट।"}, "campinas": {"subtitle": "Raiz Norte पारा व्यंजन", "description": "कैम्पिनास में हमारा रेस्तराँ पूरे पारा को एक ही मेज़ पर लाता है।", "funFact": "हमने हाइड्रोजनेटेड वसा के बिना, कसावा से अमेज़न आइसक्रीम बनाई है!", "tourTitle": "मेट्रोपॉलिटन कैथेड्रल · कैम्पिनास", "tourCaption": "उस शहर की पहचान जो Raiz Norte और AMÔ का स्वागत करता है।"}}};
     const I18N_MENU_CATS = {"en": {"aperitivos": ["Aperitifs & Cocktails", "Drinks with Amazonian fruits, cumaru, and tingling jambu cachaça"], "entradas": ["Starters", "To wake up your appetite while your lips start to tingle"], "especialidades": ["Specialties from the North", "Unbeatable classics of Pará cuisine"], "peixes": ["Fish & Seafood", "Giants of the Amazon rivers and mouthwatering crabs"], "tapiocas": ["Tapiocas & Sides", "Generous fillings and extra accompaniments"], "doces": ["Açaí, Desserts & AMÔ Ice Cream", "Pure Açaí do Grosso, sweet tapiocas, and Chef Josi's signature ice cream"], "bebidas": ["Drinks", "Amazonian fruit juices, Pará beers, and regional sodas"]}, "es": {"aperitivos": ["Aperitivos", "Cócteles con frutas amazónicas, cumaru y cachaça de jambu"], "entradas": ["Entradas", "Para abrir el apetito mientras la lengua empieza a hormiguear"], "especialidades": ["Especialidades del Norte", "Los clásicos imbatibles de la cocina de Pará"], "peixes": ["Pescados y Mariscos", "Gigantes de los ríos amazónicos y cangrejos deliciosos"], "tapiocas": ["Tapiocas y Opciones", "Rellenos generosos y guarniciones extras"], "doces": ["Açaí, Postres y Helados AMÔ", "Açaí do Grosso, tapiocas dulces y helados de la Chef Josi"], "bebidas": ["Bebidas", "Zumos amazónicos, cervezas de Pará y refrescos regionales"]}, "fr": {"aperitivos": ["Apéritifs", "Cocktails aux fruits amazoniens, cumaru et cachaça de jambu"], "entradas": ["Entrées", "Pour ouvrir l'appétit pendant que la langue picote"], "especialidades": ["Spécialités du Nord", "Les classiques incontournables du Pará"], "peixes": ["Poissons & Fruits de Mer", "Géants des rivières amazoniennes et crabes savoureux"], "tapiocas": ["Tapiocas & Accompagnements", "Garnitures généreuses et extras au choix"], "doces": ["Açaí, Desserts & Glaces AMÔ", "Açaí do Grosso, tapiocas sucrés et glaces de la Chef Josi"], "bebidas": ["Boissons", "Jus amazoniens, bières du Pará et sodas régionaux"]}, "ar": {"aperitivos": ["المقبلات والمشروبات", "كوكتيلات بفواكه الأمازون والكومارو وكاشاسا الجامبو"], "entradas": ["المقبلات الساخنة", "لفتح الشهية ببداية لذيذة"], "especialidades": ["أطباق الشمال الخاصة", "كلاسيكيات مطبخ بارا الأصيل"], "peixes": ["الأسماك والمأكولات البحرية", "أسماك الأمازون العملاقة وسرطان البحر"], "tapiocas": ["التابيوكا والإضافات", "حشوات غنية وأطباق جانبية"], "doces": ["الأسائي والحلويات وآيس كريم AMÔ", "أسائي دو غروسو ووصفات الشيف جوزي"], "bebidas": ["المشروبات", "عصائر فواكه الأمازون ومشروبات إقليمية"]}, "zh": {"aperitivos": ["开胃酒与特调", "亚马逊热带鲜果、零陵香豆与微麻 Jambu 甘蔗酒"], "entradas": ["前菜小吃", "打开味蕾，先来一口微麻与酥脆"], "especialidades": ["北部特色招牌", "帕拉州不可错过的经典名菜"], "peixes": ["河鱼与海鲜", "亚马逊河巨鱼与鲜美螃蟹"], "tapiocas": ["木薯饼与配菜", "丰盛馅料与自选配菜"], "doces": ["阿萨伊、甜品与 AMÔ 冰淇淋", "纯正原浆阿萨伊与 Chef Josi 手工冰淇淋"], "bebidas": ["饮品", "亚马逊鲜果汁、帕拉啤酒与区域汽水"]}, "ja": {"aperitivos": ["食前酒・カクテル", "アマゾン果実、クマル、ジャンブーのカシャッサ"], "entradas": ["前菜", "しびれと香ばしさで食欲全開"], "especialidades": ["北部名物料理", "パラー州が誇る不朽のクラシック"], "peixes": ["川魚・シーフード", "アマゾン川の大物魚と絶品カニ料理"], "tapiocas": ["タピオカ＆サイド", "具だくさんのタピオカと追加おかず"], "doces": ["アサイー・デザート・AMÔ", "濃厚アサイーと Chef Josi の手作りアイス"], "bebidas": ["ドリンク", "アマゾン果汁、パラー産ビール、ご当地ソーダ"]}, "hi": {"aperitivos": ["ऐपरिटिफ़ और कॉकटेल", "अमेज़न फलों, कुमरू और जाम्बू कशासा के पेय"], "entradas": ["स्टार्टर", "स्वादिष्ट शुरुआत और हल्का झनझनाता अनुभव"], "especialidades": ["उत्तर के ख़ास व्यंजन", "पारा रसोई के बेजोड़ क्लासिक"], "peixes": ["मछली और सीफ़ूड", "अमेज़न नदी की विशाल मछलियाँ और केकड़े"], "tapiocas": ["टैपिओका और साइड्स", "भरपूर स्टफिंग और अतिरिक्त संगत"], "doces": ["असाई, मिठाइयाँ और AMÔ", "शुद्ध असाई और Chef Josi की आइसक्रीम"], "bebidas": ["पेय पदार्थ", "अमेज़न जूस, पारा बियर और क्षेत्रीय सोडा"]}};
     const I18N_DICT = {"en": {"Bacuri": "Heads-up: bacuri is NOT a fish! It's an aromatic sweet-tart Amazonian fruit — amazing in gin, caipirinhas, juice, and AMÔ ice cream.", "Cumaru": "The 'Amazonian vanilla' — a dark, fragrant bean that perfumes our taperebá gin and gives AMÔ ice cream its unforgettable aroma.", "Tucupi": "Golden broth pressed from wild cassava and slow-boiled into pure liquid gold. The soul of tacacá, duck, chicken, and arroz paraense.", "Jambu": "The famous herb that makes your mouth tingle! Thanks to natural spilanthol, it gives a playful buzz on the lips and tongue.", "Maniva / Maniçoba": "Ground cassava leaves slow-cooked for 7 full days with cured meats. Often called Pará's 'feijoada without beans'.", "Açaí do Grosso": "Forget granola and condensed milk for a second. In Pará, real açaí is thick, pure, unsweetened fruit eaten with cassava flour — even alongside fried fish!", "Taperebá": "Known elsewhere in Brazil as cajá: bright, tangy, and ultra-refreshing in juices, cocktails, and ice cream.", "Cupuaçu": "A cousin of cacao with creamy, tart pulp and unmistakable tropical perfume. Great in cocktails and AMÔ ice cream.", "Muruci": "Tiny yellow Amazonian berry with a bold, sweet-tart aroma loved by curious palates.", "Farinha Bragantina": "Queen of Pará cassava flours, toasted in Bragança. Golden, crunchy, and essential beside charque with açaí.", "Filhote": "Don't worry, it's not a tiny fish — quite the opposite! It's the Pará name for young piraíba, prized for firm, boneless white meat.", "Pirarucu": "Amazon river giant nicknamed 'cod of the Amazon'. At Raiz Norte, the loin is cooked twice for perfect texture.", "Caranguejo Toc Toc": "Named after the tapping sound of cracking its shell to reach the sweet crab meat inside. Served in tucupi or coconut milk.", "Papa-Chibé": "Affectionate nickname for people from Pará (and anyone who loves Northern food!). Chibé is a traditional mix of water and cassava flour."}, "es": {"Bacuri": "Atención: ¡el bacuri NO es un pescado! Es una fruta amazónica perfumada y agridulce, deliciosa en cócteles, zumos y helado AMÔ.", "Cumaru": "La 'vainilla del Amazonas': una semilla aromática que perfuma el gin de taperebá y el helado artesanal AMÔ.", "Tucupi": "Caldo amarillo extraído de la yuca brava y cocido lentamente hasta convertirse en oro líquido.", "Jambu": "La famosa hierba que hace hormiguear la boca. Contiene espilantol natural — ¡es divertido y adictivo!", "Maniva / Maniçoba": "Hojas de yuca molidas y cocidas 7 días con carnes seleccionadas. La 'feijoada sin frijoles' de Pará.", "Açaí do Grosso": "Fruta pura, espesa y sin azúcar, servida con harina de tapioca o bragantina, ¡incluso con pescado frito o charque!", "Taperebá": "En otras regiones se llama cajá. Ácido, vibrante y refrescante en zumos, caipirinhas y helados.", "Cupuaçu": "Primo del cacao de pulpa cremosa y ácida con un aroma inconfundible.", "Muruci": "Pequeña fruta amarilla de perfume intenso y sabor agridulce que sorprende.", "Farinha Bragantina": "La reina de las harinas de yuca de Pará, crujiente y dorada, ideal junto al charque con açaí.", "Filhote": "No es un pez pequeño: es el nombre paraense de la piraíba joven, de carne blanca, firme y sin espinas molestas.", "Pirarucu": "Gigante amazónico llamado 'bacalao del Amazonas', preparado en doble cocción.", "Caranguejo Toc Toc": "Llamado así por el golpe en el caparazón para disfrutar su carne en tucupi o leche de coco.", "Papa-Chibé": "Apodo cariñoso de quien es de Pará (y de quien ama la comida del Norte)."}, "fr": {"Bacuri": "Attention : le bacuri n'est PAS un poisson ! C'est un fruit amazonien parfumé et acidulé, superbe en gin, jus et glace AMÔ.", "Cumaru": "La « vanille d'Amazonie » : une fève aromatique qui parfume notre gin et nos glaces AMÔ.", "Tucupi": "Bouillon doré extrait du manioc amer et longuement cuit pour devenir de l'or liquide.", "Jambu": "L'herbe célèbre qui fait picoter la bouche grâce au spilanthol naturel — ludique et addictif !", "Maniva / Maniçoba": "Feuilles de manioc broyées et mijotées 7 jours avec des viandes. La « feijoada sans haricots » du Pará.", "Açaí do Grosso": "Fruit pur, épais et sans sucre, servi avec de la farine de manioc — même avec du poisson frit !", "Taperebá": "Aussi appelé cajá : vif, acidulé et ultra-rafraîchissant.", "Cupuaçu": "Cousin du cacao à la pulpe crémeuse et parfumée.", "Muruci": "Petit fruit jaune au parfum intense et à la saveur aigre-douce.", "Farinha Bragantina": "La reine des farines de manioc du Pará : dorée, croquante, parfaite avec l'açaí.", "Filhote": "Contrairement au nom, c'est un grand poisson noble à chair blanche et ferme.", "Pirarucu": "Géant des rivières surnommé « morue d'Amazonie », cuit en deux temps chez Raiz Norte.", "Caranguejo Toc Toc": "Nommé d'après le bruit de la carapace qu'on casse pour savourer la chair.", "Papa-Chibé": "Surnom affectueux des habitants du Pará (et des amoureux de sa cuisine !)."}, "ar": {"Bacuri": "تنبيه: الباكوري ليس سمكاً! إنه فاكهة أمازونية عطرية حلوة-حامضة رائعة في العصائر وآيس كريم AMÔ.", "Cumaru": "فانيليا الأمازون: بذرة عطرية تمنح مشروباتنا وآيس كريم AMÔ رائحة لا تُنسى.", "Tucupi": "مرق ذهبي يُستخلص من الكسافا البرية ويُطهى طويلاً ليصبح قلب أطباق بارا.", "Jambu": "العشبة الشهيرة التي تسبب تنميلاً لطيفاً وممتعاً في الفم واللسان!", "Maniva / Maniçoba": "أوراق الكسافا المطحونة والمطهوة 7 أيام كاملة مع اللحوم المختارة.", "Açaí do Grosso": "فاكهة نقية سميكة بدون سكر تُقدّم مع دقيق التابيوكا أو براغانتينا.", "Taperebá": "فاكهة استوائية منعشة بطعم حامض-حلو في العصائر والكوكتيلات.", "Cupuaçu": "قريب الكاكاو، بلب كريمي ورائحة استوائية لا تُخطئها الحواس.", "Muruci": "ثمرة صفراء صغيرة ذات عطر قوي ونكهة فريدة.", "Farinha Bragantina": "ملكة دقيق الكسافا في بارا، ذهبية ومقرمشة.", "Filhote": "سمك نهري نبيل بلحم أبيض متماسك وقليل الشوك.", "Pirarucu": "عملاق أنهار الأمازون الملقب بـ «قدّ الأمازون».", "Caranguejo Toc Toc": "سُمي بذلك لصوت الطرق على صدفته للوصول إلى اللحم الشهي.", "Papa-Chibé": "لقب لطيف لأهل ولاية بارا ولمحبي مطبخ الشمال."}, "zh": {"Bacuri": "注意：巴库里不是鱼！而是一种香气浓郁、酸甜可口的亚马逊水果，适合鸡尾酒、果汁和 AMÔ 冰淇淋。", "Cumaru": "「亚马逊香草」——香气迷人的豆子，为本店特调金酒与 AMÔ 冰淇淋增添独特芬芳。", "Tucupi": "从木薯中压榨并慢煮而成的金色汤底，是塔卡卡、炖鸭和帕拉虾仁饭的灵魂。", "Jambu": "会让嘴巴微微发麻的神奇香草！天然活性成分带来有趣又上瘾的酥麻感。", "Maniva / Maniçoba": "木薯叶磨碎后与肉类慢炖整整 7 天，被称为帕拉版「没有黑豆的费约达」。", "Açaí do Grosso": "纯正浓稠无糖阿萨伊果浆，配木薯粉享用——还能配炸鱼或咸牛肉！", "Taperebá": "在巴西其他地区也叫 cajá，酸爽明快，做果汁和鸡尾酒超级解渴。", "Cupuaçu": "可可的近亲，果肉绵密酸甜，香气极具辨识度。", "Muruci": "小巧的黄色热带果，风味浓郁、酸甜迷人。", "Farinha Bragantina": "帕拉木薯粉中的皇后，金黄酥脆，咸味阿萨伊的最佳拍档。", "Filhote": "别被名字骗了，它可不是小鱼！肉质洁白紧实、刺少鲜嫩。", "Pirarucu": "被称为「亚马逊鳕鱼」的巨型河鱼，本店采用双段慢烹保留鲜嫩。", "Caranguejo Toc Toc": "因吃之前要「笃笃」敲开蟹壳而得名，有图库皮和椰奶两种做法。", "Papa-Chibé": "对帕拉州人（以及热爱北方美食的朋友）的亲切昵称！"}, "ja": {"Bacuri": "注意：バクリは魚ではありません！香り高く甘酸っぱいアマゾンのフルーツです。", "Cumaru": "「アマゾンのバニラ」。カクテルや AMÔ アイスに極上の香りを添えます。", "Tucupi": "キャッサバの絞り汁をじっくり煮詰めた黄金のスープ。タカカや鴨煮込みの魂。", "Jambu": "口がビリビリしびれる名物ハーブ！クセになる楽しい食感です。", "Maniva / Maniçoba": "キャッサバの葉を肉と7日間煮込んだ「豆なしフェジョアーダ」。", "Açaí do Grosso": "砂糖なしの濃厚ピュアなアサイー。タピオカ粉や揚げ魚と一緒にどうぞ！", "Taperebá": "別名カジャ。爽やかな酸味でジュースやカクテルに最高。", "Cupuaçu": "カカオの仲間。クリーミーで甘酸っぱい香りが特徴です。", "Muruci": "小さな黄色い果実ながら、個性的な香りと甘酸っぱさが魅力。", "Farinha Bragantina": "香ばしくサクサクなパラー最高峰のキャッサバ粉。", "Filhote": "小魚ではなく大型の高級川魚。身は白く引き締まり食べやすい。", "Pirarucu": "「アマゾンのタラ」と呼ばれる巨大魚。二度火入れで仕上げます。", "Caranguejo Toc Toc": "殻をトントン叩いて食べる音から命名されたカニ料理。", "Papa-Chibé": "パラー州出身者（と北部料理ファン）の愛称です！"}, "hi": {"Bacuri": "ध्यान दें: बकुरी मछली नहीं है! यह खट्टा-मीठा और सुगंधित अमेज़न फल है।", "Cumaru": "'अमेज़न की वैनिला' — इसकी ख़ुशबू हमारे कॉकटेल और AMÔ आइसक्रीम को ख़ास बनाती है।", "Tucupi": "कसावा से निकाला गया सुनहरा शोरबा, जो ताकाका और पारंपरिक व्यंजनों की आत्मा है।", "Jambu": "वह प्रसिद्ध जड़ी-बूटी जो मुँह में मज़ेदार झनझनाहट पैदा करती है!", "Maniva / Maniçoba": "पिसी हुई कसावा पत्तियाँ जिन्हें मांस के साथ पूरे 7 दिन पकाया जाता है।", "Açaí do Grosso": "शुद्ध, गाढ़ा और बिना चीनी वाला असाई — जिसे टैपिओका आटे और मछली तक के साथ खाते हैं!", "Taperebá": "तीखा, ताज़ा और चटपटा फल — जूस और कॉकटेल में लाजवाब।", "Cupuaçu": "कोको का चचेरा भाई — मलाईदार और ख़ुशबूदार गूदे वाला फल।", "Muruci": "छोटा पीला फल लेकिन गज़ब की महक और स्वाद।", "Farinha Bragantina": "पारा का मशहूर सुनहरा और कुरकुरा कसावा आटा।", "Filhote": "छोटी मछली नहीं, बल्कि सफ़ेद और ठोस मांस वाली बेहतरीन बड़ी मछली।", "Pirarucu": "'अमेज़न का कॉड' कहलाने वाली विशाल नदी मछली।", "Caranguejo Toc Toc": "खोल को ठोंककर खाने की आवाज़ से पड़ा इसका मज़ेदार नाम।", "Papa-Chibé": "पारा के लोगों और उत्तरी खाने के प्रेमियों का प्यारा उपनाम!"}};
@@ -927,6 +1190,8 @@
       document.querySelectorAll('[data-nav="dicionario"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navDicionario; });
       document.querySelectorAll('[data-nav="galeria"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navGaleria; });
       document.querySelectorAll('[data-nav="amo"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navAmo; });
+      document.querySelectorAll('[data-nav="jogos"]').forEach(el => { if (el.classList.contains('nav-btn') || el.classList.contains('nav-btn-m')) el.textContent = ui.navJogos || 'Jogos'; });
+      if (typeof applyGamesI18n === 'function') applyGamesI18n();
       setTxt('#mobileMenuBtn', ui.menuBtn);
 
       // Hero
@@ -1605,6 +1870,522 @@
       modal.classList.remove('flex');
     }
 
+
+    // ===================== JOGOS INTERATIVOS =====================
+    const CW_SIZE = 13;
+    const CW_WORDS = [{"num": 1, "dir": "H", "row": 0, "col": 0, "answer": "CARIMBO", "display": "Carimbó", "cat": "Cultura", "clue": "Dança e ritmo típico do Pará, patrimônio cultural brasileiro", "meaning": "Ritmo e dança folclórica paraense de raízes indígenas, africanas e portuguesas, marcada pelos tambores (curimbós) e pelas saias rodadas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Carimb%C3%B3"}, {"num": 1, "dir": "V", "row": 0, "col": 0, "answer": "CHIBE", "display": "Chibé", "cat": "Culinária", "clue": "Mistura de farinha de mandioca com água — deu origem ao apelido Papa-Chibé", "meaning": "Bebida/comida simples e refrescante feita de farinha de mandioca hidratada em água (às vezes com um toque de sal). Deu origem ao apelido carinhoso dos paraenses: Papa-Chibé.", "wikiUrl": "https://pt.wikipedia.org/wiki/Chib%C3%A9"}, {"num": 2, "dir": "V", "row": 0, "col": 10, "answer": "ACAI", "display": "Açaí", "cat": "Frutas", "clue": "Frutinha roxa tomada bem grossa e salgada no Pará", "meaning": "No Pará, o açaí do grosso é servido puro (sem xarope!), encorpado, acompanhando peixe frito, charque e farinha de tapioca ou bragantina.", "wikiUrl": "https://pt.wikipedia.org/wiki/A%C3%A7a%C3%AD"}, {"num": 3, "dir": "H", "row": 2, "col": 5, "answer": "TACACA", "display": "Tacacá", "cat": "Culinária", "clue": "Caldo quente na cuia com tucupi, goma, jambu e camarões", "meaning": "Ícone da culinária de rua de Belém: servido bem quente na cuia com caldo amarelo de tucupi, goma de tapioca, jambu (que formiga a boca!) e camarão seco.", "wikiUrl": "https://pt.wikipedia.org/wiki/Tacac%C3%A1"}, {"num": 4, "dir": "V", "row": 2, "col": 7, "answer": "CIRIO", "display": "Círio de Nazaré", "cat": "Cultura", "clue": "Grande procissão religiosa de Belém em outubro", "meaning": "Uma das maiores manifestações religiosas do mundo, realizada todo segundo domingo de outubro em Belém em homenagem a Nossa Senhora de Nazaré.", "wikiUrl": "https://pt.wikipedia.org/wiki/C%C3%ADrio_de_Nazar%C3%A9"}, {"num": 5, "dir": "H", "row": 3, "col": 0, "answer": "BELEM", "display": "Belém", "cat": "Geografia", "clue": "Capital do Pará, sede do famoso Mercado Ver-o-Peso", "meaning": "A 'Cidade das Mangueiras', porta de entrada da Amazônia Oriental e berço da gastronomia paraense, onde ficam o Ver-o-Peso e a Estação das Docas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Bel%C3%A9m"}, {"num": 6, "dir": "V", "row": 3, "col": 3, "answer": "EGUA", "display": "Égua!", "cat": "Gíria", "clue": "Expressão paraense curinga de espanto, surpresa ou ênfase", "meaning": "Talvez a gíria mais versátil do Pará! Pode expressar espanto ('Égua, tá chovendo!'), admiração ('Égua do prato bom!') ou apenas reforçar uma frase.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dialeto_paraense"}, {"num": 7, "dir": "V", "row": 5, "col": 5, "answer": "PIRARUCU", "display": "Pirarucu", "cat": "Peixes", "clue": "Um dos maiores peixes de água doce da Amazônia", "meaning": "Conhecido como o 'gigante das águas' (e às vezes o 'bacalhau da Amazônia'), tem carne firme e saborosa, muito presente em moquecas, bolinhos e assados.", "wikiUrl": "https://pt.wikipedia.org/wiki/Pirarucu"}, {"num": 8, "dir": "V", "row": 5, "col": 9, "answer": "JAMBU", "display": "Jambu", "cat": "Ingredientes", "clue": "Erva amazônica que dá um gostoso formigamento na boca", "meaning": "Erva típica do Norte que contém espilantol, causando uma leve e divertida dormência/formigamento nos lábios e na língua. Estrela do tacacá, pato no tucupi e cachaça de jambu.", "wikiUrl": "https://pt.wikipedia.org/wiki/Jambu"}, {"num": 9, "dir": "V", "row": 5, "col": 12, "answer": "MARAJO", "display": "Marajó", "cat": "Geografia", "clue": "Maior ilha fluviomarítima do mundo, terra dos búfalos", "meaning": "Famosa pela cerâmica marajoara milenar, pelos rebanhos de búfalos, pelo queijo do Marajó e pelas praias banhadas por rio e mar.", "wikiUrl": "https://pt.wikipedia.org/wiki/Ilha_de_Maraj%C3%B3"}, {"num": 10, "dir": "H", "row": 6, "col": 2, "answer": "MANICOBA", "display": "Maniçoba", "cat": "Culinária", "clue": "Prato típico de folhas de maniva cozidas por 7 dias", "meaning": "Apelidada de 'feijoada sem feijão' do Pará: leva folha de maniva moída e cozida por sete dias com carnes salgadas e defumadas.", "wikiUrl": "https://pt.wikipedia.org/wiki/Mani%C3%A7oba"}, {"num": 10, "dir": "V", "row": 6, "col": 2, "answer": "MURUCI", "display": "Muruci", "cat": "Frutas", "clue": "Frutinha amarela azedinha muito usada em sucos no Pará", "meaning": "Fruta amazônica pequena, perfumada e marcante — faz sucesso em sucos gelados, sorvetes e batidas no Norte do Brasil.", "wikiUrl": "https://pt.wikipedia.org/wiki/Byrsonima_crassifolia"}, {"num": 11, "dir": "H", "row": 8, "col": 7, "answer": "BUBUIA", "display": "Bubuia", "cat": "Gíria", "clue": "Expressão paraense: boiar no rio ou ficar à deriva/tranquilo", "meaning": "De origem indígena, 'ir de bubuia' significa deixar-se levar pela correnteza do rio — e no dia a dia virou sinônimo de relaxar, ficar tranquilo ou pegar carona.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dialeto_paraense"}, {"num": 12, "dir": "H", "row": 9, "col": 1, "answer": "CUMARU", "display": "Cumaru", "cat": "Ingredientes", "clue": "Semente perfumada conhecida como a 'baunilha da Amazônia'", "meaning": "Semente aromática (fava tonka) com notas doces de baunilha, amêndoa e especiarias. Dá perfume inesquecível aos sorvetes AMÔ e drinks com gin.", "wikiUrl": "https://pt.wikipedia.org/wiki/Dipteryx_odorata"}, {"num": 13, "dir": "H", "row": 11, "col": 5, "answer": "CUPUACU", "display": "Cupuaçu", "cat": "Frutas", "clue": "Fruta amazônica perfumada, prima do cacau", "meaning": "De polpa cremosa e ácido-adocicada, o cupuaçu é um dos grandes tesouros do Pará em sucos, doces, sorvetes, caipirinhas e gins.", "wikiUrl": "https://pt.wikipedia.org/wiki/Cupua%C3%A7u"}];
+    const I18N_GAMES = {"pt": {"eyebrow": "Passatempo Paraense", "title": "Jogos Interativos", "sub": "Divirta-se com palavras cruzadas cheias de cultura paraense ou desafie alguém numa partida de damas!", "tabCw": "📝 Palavras Cruzadas", "tabDm": "♛ Damas (2 Jogadores)", "across": "Horizontais (→)", "down": "Verticais (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Verificar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar tudo", "clear": "↺ Limpar", "startHint": "Clique em uma casa ou dica para começar!", "meaningBtn": "Significado", "wikiBtn": "Wikipédia ↗", "okBtn": "Entendi!", "winCw": "Égua, parabéns! Você completou todas as palavras cruzadas do Pará!", "turnRed": "● Vez das Vermelhas", "turnYellow": "● Vez das Amarelas", "mustContinue": "Continue a captura com a mesma peça!", "winRed": "🏆 Vermelhas venceram!", "winYellow": "🏆 Amarelas venceram!", "undo": "↶ Desfazer", "reset": "↺ Nova Partida", "mandatory": "Captura obrigatória", "scoreTitle": "Placar da Partida", "redLabel": "Vermelhas", "yellowLabel": "Amarelas", "captured": "Capturadas:", "rulesTitle": "Regras (Damas Brasileiras · 8×8)", "rules": ["Peças comuns andam na diagonal para frente, mas capturam para frente e para trás.", "Ao chegar à última linha, a peça vira Dama (♛) e pode voar livremente pelas diagonais.", "Capturas em sequência são encadeadas automaticamente com a mesma peça."]}, "en": {"eyebrow": "Pará Pastimes", "title": "Interactive Games", "sub": "Enjoy a crossword packed with Pará culture or challenge a friend to a 2-player game of Checkers!", "tabCw": "📝 Crossword", "tabDm": "♛ Checkers (2 Players)", "across": "Across (→)", "down": "Down (↓)", "dirH": "↔ Across", "dirV": "↕ Down", "check": "✓ Check", "revealLetter": "💡 Reveal letter", "revealAll": "👁 Reveal all", "clear": "↺ Clear", "startHint": "Click a square or clue to start!", "meaningBtn": "Meaning", "wikiBtn": "Wikipedia ↗", "okBtn": "Got it!", "winCw": "Égua, congrats! You solved the entire Pará crossword!", "turnRed": "● Red's Turn", "turnYellow": "● Yellow's Turn", "mustContinue": "Keep capturing with the same piece!", "winRed": "🏆 Red wins!", "winYellow": "🏆 Yellow wins!", "undo": "↶ Undo", "reset": "↺ New Game", "mandatory": "Mandatory capture", "scoreTitle": "Match Score", "redLabel": "Red", "yellowLabel": "Yellow", "captured": "Captured:", "rulesTitle": "Rules (Brazilian Checkers · 8×8)", "rules": ["Regular pieces move diagonally forward, and capture both forward and backward.", "Reaching the back row crowns a King (♛) that flies diagonally across open squares.", "Multi-jump captures chain automatically with the same piece."]}, "es": {"eyebrow": "Pasatiempos de Pará", "title": "Juegos Interactivos", "sub": "¡Diviértete con el crucigrama de la cultura paraense o reta a alguien a una partida de damas!", "tabCw": "📝 Crucigrama", "tabDm": "♛ Damas (2 Jugadores)", "across": "Horizontales (→)", "down": "Verticales (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Comprobar", "revealLetter": "💡 Revelar letra", "revealAll": "👁 Revelar todo", "clear": "↺ Limpiar", "startHint": "¡Haz clic en una casilla o pista para empezar!", "meaningBtn": "Significado", "wikiBtn": "Wikipedia ↗", "okBtn": "¡Entendido!", "winCw": "¡Égua, felicidades! ¡Completaste el crucigrama de Pará!", "turnRed": "● Turno de las Rojas", "turnYellow": "● Turno de las Amarillas", "mustContinue": "¡Sigue capturando con la misma ficha!", "winRed": "🏆 ¡Ganan las Rojas!", "winYellow": "🏆 ¡Ganan las Amarillas!", "undo": "↶ Deshacer", "reset": "↺ Nueva Partida", "mandatory": "Captura obligatoria", "scoreTitle": "Marcador", "redLabel": "Rojas", "yellowLabel": "Amarillas", "captured": "Capturadas:", "rulesTitle": "Reglas (Damas Brasileñas · 8×8)", "rules": ["Las fichas avanzan en diagonal hacia adelante, pero capturan hacia adelante y atrás.", "Al llegar al final, la ficha se corona Dama (♛) y vuela por las diagonales.", "Las capturas múltiples se encadenan con la misma ficha."]}, "fr": {"eyebrow": "Loisirs du Pará", "title": "Jeux Interactifs", "sub": "Amusez-vous avec des mots croisés sur la culture du Pará ou défiez un ami aux dames !", "tabCw": "📝 Mots croisés", "tabDm": "♛ Dames (2 Joueurs)", "across": "Horizontal (→)", "down": "Vertical (↓)", "dirH": "↔ Horizontal", "dirV": "↕ Vertical", "check": "✓ Vérifier", "revealLetter": "💡 Révéler lettre", "revealAll": "👁 Tout révéler", "clear": "↺ Effacer", "startHint": "Cliquez sur une case ou un indice pour commencer !", "meaningBtn": "Sens", "wikiBtn": "Wikipédia ↗", "okBtn": "Compris !", "winCw": "Égua, bravo ! Vous avez terminé les mots croisés du Pará !", "turnRed": "● Tour des Rouges", "turnYellow": "● Tour des Jaunes", "mustContinue": "Continuez la prise avec la même pièce !", "winRed": "🏆 Les Rouges gagnent !", "winYellow": "🏆 Les Jaunes gagnent !", "undo": "↶ Annuler", "reset": "↺ Nouvelle Partie", "mandatory": "Prise obligatoire", "scoreTitle": "Score", "redLabel": "Rouges", "yellowLabel": "Jaunes", "captured": "Prises :", "rulesTitle": "Règles (Dames Brésiliennes · 8×8)", "rules": ["Les pions avancent en diagonale mais prennent en avant et en arrière.", "En atteignant la dernière ligne, le pion devient Dame (♛) volante.", "Les prises multiples s'enchaînent avec la même pièce."]}, "ar": {"eyebrow": "ألعاب بارا", "title": "ألعاب تفاعلية", "sub": "استمتع بالكلمات المتقاطعة المستوحاة من ثقافة بارا أو تحدَّ صديقاً في لعبة الداما!", "tabCw": "📝 كلمات متقاطعة", "tabDm": "♛ الداما (لاعبان)", "across": "أفقي (→)", "down": "عمودي (↓)", "dirH": "↔ أفقي", "dirV": "↕ عمودي", "check": "✓ تحقق", "revealLetter": "💡 كشف حرف", "revealAll": "👁 كشف الكل", "clear": "↺ مسح", "startHint": "انقر على مربع أو تلميح للبدء!", "meaningBtn": "المعنى", "wikiBtn": "ويكيبيديا ↗", "okBtn": "فهمت!", "winCw": "مبروك! أكملت كلمات بارا المتقاطعة بالكامل!", "turnRed": "● دور الأحمر", "turnYellow": "● دور الأصفر", "mustContinue": "واصل الأسر بنفس القطعة!", "winRed": "🏆 فاز الأحمر!", "winYellow": "🏆 فاز الأصفر!", "undo": "↶ تراجع", "reset": "↺ لعبة جديدة", "mandatory": "الأسر إلزامي", "scoreTitle": "نتيجة المباراة", "redLabel": "الأحمر", "yellowLabel": "الأصفر", "captured": "المأسورة:", "rulesTitle": "القواعد (الداما البرازيلية · 8×8)", "rules": ["تتحرك القطع العادية قطرياً للأمام، وتأسر للأمام والخلف.", "عند الوصول للصف الأخير تصبح ملكة (♛) تطير بحرية عبر الأقطار.", "الأسر المتتالي يتم تلقائياً بنفس القطعة."]}, "zh": {"eyebrow": "帕拉趣味时光", "title": "互动小游戏", "sub": "挑战充满帕拉文化的填字游戏，或与朋友来一局双人跳棋（Damas）！", "tabCw": "📝 填字游戏", "tabDm": "♛ 双人跳棋 (Damas)", "across": "横向 (→)", "down": "纵向 (↓)", "dirH": "↔ 横向", "dirV": "↕ 纵向", "check": "✓ 检查", "revealLetter": "💡 提示字母", "revealAll": "👁 显示答案", "clear": "↺ 清空", "startHint": "点击格子或提示开始游戏！", "meaningBtn": "词义", "wikiBtn": "维基百科 ↗", "okBtn": "知道了！", "winCw": "恭喜！你完成了全部帕拉文化填字！", "turnRed": "● 红方回合", "turnYellow": "● 黄方回合", "mustContinue": "请用同一枚棋子继续连跳吃子！", "winRed": "🏆 红方获胜！", "winYellow": "🏆 黄方获胜！", "undo": "↶ 悔棋", "reset": "↺ 重新开始", "mandatory": "强制吃子", "scoreTitle": "当前比分", "redLabel": "红方", "yellowLabel": "黄方", "captured": "已吃：", "rulesTitle": "规则（巴西跳棋 · 8×8）", "rules": ["普通棋子只能向前斜走，但可以向前或向后吃子。", "到达对方底线后升级为王（♛），可沿对角线自由飞行。", "可连续吃子时，必须用同一枚棋子继续。"]}, "ja": {"eyebrow": "パラ州お楽しみコーナー", "title": "インタラクティブゲーム", "sub": "パラ州の文化が詰まったクロスワードや、2人対戦のチェッカー（Damas）を楽しもう！", "tabCw": "📝 クロスワード", "tabDm": "♛ チェッカー（2人用）", "across": "ヨコ (→)", "down": "タテ (↓)", "dirH": "↔ ヨコ", "dirV": "↕ タテ", "check": "✓ 答え合わせ", "revealLetter": "💡 1文字表示", "revealAll": "👁 すべて表示", "clear": "↺ クリア", "startHint": "マスまたはヒントをクリックして開始！", "meaningBtn": "意味", "wikiBtn": "Wikipedia ↗", "okBtn": "OK！", "winCw": "おめでとう！パラ州クロスワード完全クリア！", "turnRed": "● 赤の番", "turnYellow": "● 黄の番", "mustContinue": "同じ駒で連続して取ってください！", "winRed": "🏆 赤の勝ち！", "winYellow": "🏆 黄の勝ち！", "undo": "↶ 1手戻す", "reset": "↺ 新規ゲーム", "mandatory": "取れる時は必ず取る", "scoreTitle": "スコア", "redLabel": "赤", "yellowLabel": "黄", "captured": "獲得：", "rulesTitle": "ルール（ブラジル式チェッカー · 8×8）", "rules": ["通常の駒は斜め前に進みますが、前後どちらにも駒を取れます。", "相手陣の奥に着くとキング（♛）になり、斜めに自由に動けます。", "連続取りができる場合は同じ駒で続けます。"]}, "hi": {"eyebrow": "पारा मनोरंजन", "title": "इंटरएक्टिव खेल", "sub": "पारा संस्कृति से भरे क्रॉसवर्ड का मज़ा लें या दो खिलाड़ियों के चेकर्स (Damas) में चुनौती दें!", "tabCw": "📝 क्रॉसवर्ड", "tabDm": "♛ चेकर्स (2 खिलाड़ी)", "across": "आड़ा (→)", "down": "खड़ा (↓)", "dirH": "↔ आड़ा", "dirV": "↕ खड़ा", "check": "✓ जाँचें", "revealLetter": "💡 अक्षर दिखाएँ", "revealAll": "👁 सब दिखाएँ", "clear": "↺ साफ़ करें", "startHint": "शुरू करने के लिए किसी खाने या संकेत पर क्लिक करें!", "meaningBtn": "अर्थ", "wikiBtn": "विकिपीडिया ↗", "okBtn": "समझ गया!", "winCw": "बधाई! आपने पूरा पारा क्रॉसवर्ड हल कर लिया!", "turnRed": "● लाल की बारी", "turnYellow": "● पीले की बारी", "mustContinue": "उसी मोहरे से आगे पकड़ें!", "winRed": "🏆 लाल जीता!", "winYellow": "🏆 पीला जीता!", "undo": "↶ पूर्ववत", "reset": "↺ नया खेल", "mandatory": "अनिवार्य पकड़", "scoreTitle": "मैच स्कोर", "redLabel": "लाल", "yellowLabel": "पीला", "captured": "पकड़े गए:", "rulesTitle": "नियम (ब्राज़ीलियाई चेकर्स · 8×8)", "rules": ["सामान्य मोहरे तिरछे आगे चलते हैं, पर आगे और पीछे दोनों ओर पकड़ सकते हैं।", "आख़िरी पंक्ति पर पहुँचते ही मोहरा राजा (♛) बन जाता है और तिरछा दूर तक चलता है।", "लगातार पकड़ अपने आप उसी मोहरे से जारी रहती है।"]}};
+    const gTxt = (k) => (I18N_GAMES[currentLang] && I18N_GAMES[currentLang][k]) || I18N_GAMES.pt[k];
+
+    let activeGameTab = 'crossword';
+    let cwGridData = []; // [r][c] = { char, num, words: [idx] } | null
+    let cwUser = [];     // [r][c] = '' | 'A'
+    let cwSelected = null; // { r, c }
+    let cwDir = 'H';       // 'H' | 'V'
+    let cwChecked = false;
+
+    function switchGameTab(tab) {
+      activeGameTab = tab;
+      document.getElementById('gamePanelCrossword').classList.toggle('hidden', tab !== 'crossword');
+      document.getElementById('gamePanelCheckers').classList.toggle('hidden', tab !== 'checkers');
+      const bCw = document.getElementById('tabBtnCrossword');
+      const bDm = document.getElementById('tabBtnCheckers');
+      bCw.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'crossword' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
+      bDm.className = `btn-ink px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ${tab === 'checkers' ? 'bg-marajo text-creme' : 'bg-creme-card text-tinta'}`;
+    }
+
+    function applyGamesI18n() {
+      const setId = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setId('gamesEyebrow', gTxt('eyebrow'));
+      setId('gamesTitle', gTxt('title'));
+      setId('gamesSub', gTxt('sub'));
+      setId('tabBtnCrossword', gTxt('tabCw'));
+      setId('tabBtnCheckers', gTxt('tabDm'));
+      setId('cwAcrossTitle', gTxt('across'));
+      setId('cwDownTitle', gTxt('down'));
+      setId('cwBtnDir', cwDir === 'H' ? gTxt('dirH') : gTxt('dirV'));
+      setId('cwBtnCheck', gTxt('check'));
+      setId('cwBtnRevealLetter', gTxt('revealLetter'));
+      setId('cwBtnRevealAll', gTxt('revealAll'));
+      setId('cwBtnClear', gTxt('clear'));
+      setId('wmOkBtn', gTxt('okBtn'));
+      setId('wmWikiLink', gTxt('wikiBtn'));
+      setId('dmBtnUndo', gTxt('undo'));
+      setId('dmBtnReset', gTxt('reset'));
+      setId('dmMandatoryLabel', gTxt('mandatory'));
+      setId('dmScoreTitle', gTxt('scoreTitle'));
+      setId('dmRedLabel', gTxt('redLabel'));
+      setId('dmYellowLabel', gTxt('yellowLabel'));
+      setId('dmRulesTitle', gTxt('rulesTitle'));
+      const rList = document.getElementById('dmRulesList');
+      if (rList) rList.innerHTML = gTxt('rules').map(r => `<li>${escapeHtml(r)}</li>`).join('');
+      if (cwGridData.length) {
+        renderCwClues();
+        updateCwActiveClue();
+      }
+      if (dmBoard.length) {
+        updateDmHud();
+      }
+    }
+
+    // --- Palavras Cruzadas ---
+    function initCrossword() {
+      cwGridData = Array.from({ length: CW_SIZE }, () => Array(CW_SIZE).fill(null));
+      cwUser = Array.from({ length: CW_SIZE }, () => Array(CW_SIZE).fill(''));
+      CW_WORDS.forEach((w, wIdx) => {
+        const dr = w.dir === 'H' ? 0 : 1;
+        const dc = w.dir === 'H' ? 1 : 0;
+        for (let i = 0; i < w.answer.length; i++) {
+          const r = w.row + dr * i;
+          const c = w.col + dc * i;
+          if (!cwGridData[r][c]) cwGridData[r][c] = { char: w.answer[i], num: null, words: [] };
+          if (i === 0) cwGridData[r][c].num = w.num;
+          cwGridData[r][c].words.push(wIdx);
+        }
+      });
+      cwSelected = { r: CW_WORDS[0].row, c: CW_WORDS[0].col };
+      cwDir = 'H';
+      cwChecked = false;
+      renderCwGrid();
+      renderCwClues();
+      updateCwActiveClue();
+      updateCwProgress();
+    }
+
+    function getActiveWordIdx() {
+      if (!cwSelected) return -1;
+      const cell = cwGridData[cwSelected.r][cwSelected.c];
+      if (!cell) return -1;
+      const exact = cell.words.find(i => CW_WORDS[i].dir === cwDir);
+      return exact !== undefined ? exact : cell.words[0];
+    }
+
+    function renderCwGrid() {
+      const gridEl = document.getElementById('cwGrid');
+      const activeIdx = getActiveWordIdx();
+      const activeSet = new Set();
+      if (activeIdx >= 0) {
+        const w = CW_WORDS[activeIdx];
+        const dr = w.dir === 'H' ? 0 : 1;
+        const dc = w.dir === 'H' ? 1 : 0;
+        for (let i = 0; i < w.answer.length; i++) {
+          activeSet.add(`${w.row + dr * i},${w.col + dc * i}`);
+        }
+      }
+      let html = '';
+      for (let r = 0; r < CW_SIZE; r++) {
+        for (let c = 0; c < CW_SIZE; c++) {
+          const cell = cwGridData[r][c];
+          if (!cell) {
+            html += `<div class="cw-cell"></div>`;
+            continue;
+          }
+          const isAct = cwSelected && cwSelected.r === r && cwSelected.c === c;
+          const isWord = activeSet.has(`${r},${c}`);
+          const val = cwUser[r][c];
+          let cls = 'cw-cell is-open';
+          if (cwChecked && val) {
+            cls += val === cell.char ? ' is-correct' : ' is-wrong';
+          } else if (isAct) {
+            cls += ' is-active';
+          } else if (isWord) {
+            cls += ' is-word';
+          }
+          html += `<div class="${cls}" data-cwr="${r}" data-cwc="${c}">
+            ${cell.num ? `<span class="cw-num">${cell.num}</span>` : ''}
+            <input type="text" maxlength="1" class="cw-input" value="${escapeHtml(val)}" data-ir="${r}" data-ic="${c}" aria-label="Linha ${r+1} coluna ${c+1}" />
+          </div>`;
+        }
+      }
+      gridEl.innerHTML = html;
+
+      gridEl.querySelectorAll('.cw-input').forEach(inp => {
+        const r = Number(inp.dataset.ir), c = Number(inp.dataset.ic);
+        inp.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (cwSelected && cwSelected.r === r && cwSelected.c === c) {
+            const cell = cwGridData[r][c];
+            if (cell.words.length > 1) cwDir = cwDir === 'H' ? 'V' : 'H';
+          } else {
+            cwSelected = { r, c };
+            const cell = cwGridData[r][c];
+            if (!cell.words.some(i => CW_WORDS[i].dir === cwDir)) {
+              cwDir = CW_WORDS[cell.words[0]].dir;
+            }
+          }
+          updateCwHighlights();
+        });
+        inp.addEventListener('input', (e) => {
+          const raw = (e.target.value || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]/g, '');
+          const ch = raw ? raw[raw.length - 1] : '';
+          cwUser[r][c] = ch;
+          e.target.value = ch;
+          cwChecked = false;
+          if (ch) moveCwStep(1);
+          updateCwProgress();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !cwUser[r][c]) {
+            e.preventDefault();
+            moveCwStep(-1);
+          } else if (e.key === 'ArrowRight') { e.preventDefault(); cwDir = 'H'; moveCwCoord(0, 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); cwDir = 'H'; moveCwCoord(0, -1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); cwDir = 'V'; moveCwCoord(1, 0); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); cwDir = 'V'; moveCwCoord(-1, 0); }
+        });
+      });
+    }
+
+    function updateCwHighlights() {
+      renderCwGrid();
+      updateCwActiveClue();
+      renderCwClues();
+      document.getElementById('cwBtnDir').textContent = cwDir === 'H' ? gTxt('dirH') : gTxt('dirV');
+      if (cwSelected) {
+        const el = document.querySelector(`.cw-input[data-ir="${cwSelected.r}"][data-ic="${cwSelected.c}"]`);
+        if (el) el.focus();
+      }
+    }
+
+    function moveCwStep(delta) {
+      if (!cwSelected) return;
+      const dr = cwDir === 'H' ? 0 : delta;
+      const dc = cwDir === 'H' ? delta : 0;
+      const nr = cwSelected.r + dr, nc = cwSelected.c + dc;
+      if (nr >= 0 && nr < CW_SIZE && nc >= 0 && nc < CW_SIZE && cwGridData[nr][nc]) {
+        cwSelected = { r: nr, c: nc };
+        updateCwHighlights();
+      } else {
+        updateCwProgress();
+      }
+    }
+
+    function moveCwCoord(dr, dc) {
+      if (!cwSelected) return;
+      let nr = cwSelected.r + dr, nc = cwSelected.c + dc;
+      while (nr >= 0 && nr < CW_SIZE && nc >= 0 && nc < CW_SIZE) {
+        if (cwGridData[nr][nc]) {
+          cwSelected = { r: nr, c: nc };
+          updateCwHighlights();
+          return;
+        }
+        nr += dr; nc += dc;
+      }
+    }
+
+    function isWordComplete(w) {
+      const dr = w.dir === 'H' ? 0 : 1;
+      const dc = w.dir === 'H' ? 1 : 0;
+      for (let i = 0; i < w.answer.length; i++) {
+        if (cwUser[w.row + dr * i][w.col + dc * i] !== w.answer[i]) return false;
+      }
+      return true;
+    }
+
+    function updateCwProgress() {
+      let solved = 0;
+      CW_WORDS.forEach(w => { if (isWordComplete(w)) solved++; });
+      document.getElementById('cwProgress').textContent = `${solved} / ${CW_WORDS.length}`;
+      const banner = document.getElementById('cwBanner');
+      if (solved === CW_WORDS.length) {
+        banner.textContent = gTxt('winCw');
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function updateCwActiveClue() {
+      const idx = getActiveWordIdx();
+      const box = document.getElementById('cwActiveClue');
+      if (idx < 0) { box.textContent = gTxt('startHint'); return; }
+      const w = CW_WORDS[idx];
+      box.innerHTML = `<span class="font-black text-marajo">${w.num}${w.dir === 'H' ? '→' : '↓'}</span> ${escapeHtml(w.clue)} <button type="button" data-wm-open="${idx}" class="ms-2 underline text-floresta font-extrabold">${escapeHtml(gTxt('meaningBtn'))}?</button>`;
+      const b = box.querySelector('[data-wm-open]');
+      if (b) b.addEventListener('click', () => openWordMeaning(idx));
+    }
+
+    function renderCwClues() {
+      const activeIdx = getActiveWordIdx();
+      const makeItem = (w, idx) => {
+        const done = isWordComplete(w);
+        const isAct = idx === activeIdx;
+        return `<li class="flex items-start justify-between gap-2 p-1.5 rounded-lg border ${isAct ? 'bg-tucupi/45 border-tinta' : 'bg-creme/60 border-tinta/15'}">
+          <button type="button" data-cw-clue="${idx}" class="text-start flex-1 leading-snug ${done ? 'line-through text-floresta font-bold' : 'text-tinta'}">
+            <span class="font-black text-marajo">${w.num}.</span> ${escapeHtml(w.clue)}
+          </button>
+          <button type="button" data-wm-open="${idx}" title="${escapeHtml(gTxt('meaningBtn'))}" class="shrink-0 w-5 h-5 rounded-full border border-tinta bg-tucupi text-tinta text-[10px] font-black leading-none flex items-center justify-center hover:bg-tucupi-light">?</button>
+        </li>`;
+      };
+      document.getElementById('cwAcrossList').innerHTML = CW_WORDS.map((w, i) => w.dir === 'H' ? makeItem(w, i) : '').join('');
+      document.getElementById('cwDownList').innerHTML = CW_WORDS.map((w, i) => w.dir === 'V' ? makeItem(w, i) : '').join('');
+      document.querySelectorAll('[data-cw-clue]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = CW_WORDS[Number(btn.dataset.cwClue)];
+          cwDir = w.dir;
+          cwSelected = { r: w.row, c: w.col };
+          updateCwHighlights();
+        });
+      });
+      document.querySelectorAll('#view-jogos [data-wm-open]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openWordMeaning(Number(btn.dataset.wmOpen));
+        });
+      });
+    }
+
+    function openWordMeaning(idx) {
+      const w = CW_WORDS[idx];
+      if (!w) return;
+      document.getElementById('wmCat').textContent = w.cat;
+      document.getElementById('wmTitle').textContent = w.display;
+      document.getElementById('wmBody').textContent = w.meaning;
+      const wl = document.getElementById('wmWikiLink');
+      if (w.wikiUrl) {
+        wl.href = w.wikiUrl;
+        wl.textContent = gTxt('wikiBtn');
+        wl.classList.remove('hidden');
+      } else {
+        wl.classList.add('hidden');
+      }
+      const m = document.getElementById('wordMeaningModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeWordMeaning() {
+      const m = document.getElementById('wordMeaningModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // --- Damas Brasileiras (2 Jogadores) ---
+    let dmBoard = [];     // [8][8]: null | { color: 'red'|'yellow', king: bool }
+    let dmTurn = 'red';   // 'red' (bottom, goes up) | 'yellow' (top, goes down)
+    let dmSelected = null; // { r, c }
+    let dmMustContinueFrom = null; // { r, c } during multi-capture chain
+    let dmHistory = [];
+    let dmWinner = null;
+
+    function cloneDmState() {
+      return {
+        board: dmBoard.map(row => row.map(cell => cell ? { ...cell } : null)),
+        turn: dmTurn,
+        mustContinueFrom: dmMustContinueFrom ? { ...dmMustContinueFrom } : null,
+        winner: dmWinner
+      };
+    }
+
+    function initCheckers() {
+      dmBoard = Array.from({ length: 8 }, () => Array(8).fill(null));
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if ((r + c) % 2 === 1) {
+            if (r < 3) dmBoard[r][c] = { color: 'yellow', king: false };
+            else if (r > 4) dmBoard[r][c] = { color: 'red', king: false };
+          }
+        }
+      }
+      dmTurn = 'red';
+      dmSelected = null;
+      dmMustContinueFrom = null;
+      dmHistory = [];
+      dmWinner = null;
+      renderDmBoard();
+      updateDmHud();
+    }
+
+    function getMovesForPiece(r, c, board = dmBoard) {
+      const p = board[r][c];
+      if (!p) return { moves: [], captures: [] };
+      const moves = [];
+      const captures = [];
+      const dirs = [[-1,-1],[-1,1],[1,-1],[1,1]];
+      if (p.king) {
+        for (const [dr, dc] of dirs) {
+          let nr = r + dr, nc = c + dc;
+          let enemy = null;
+          while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+            const sq = board[nr][nc];
+            if (!sq) {
+              if (!enemy) moves.push({ r: nr, c: nc });
+              else captures.push({ r: nr, c: nc, capR: enemy.r, capC: enemy.c });
+            } else if (sq.color === p.color) {
+              break;
+            } else {
+              if (enemy) break;
+              enemy = { r: nr, c: nc };
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      } else {
+        const fwd = p.color === 'red' ? -1 : 1;
+        // Normal moves: forward diagonal 1 step
+        for (const dc of [-1, 1]) {
+          const nr = r + fwd, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && !board[nr][nc]) {
+            moves.push({ r: nr, c: nc });
+          }
+        }
+        // Captures (Brazilian rule): any diagonal direction
+        for (const [dr, dc] of dirs) {
+          const mr = r + dr, mc = c + dc;
+          const lr = r + dr * 2, lc = c + dc * 2;
+          if (lr >= 0 && lr < 8 && lc >= 0 && lc < 8 && board[mr][mc] && board[mr][mc].color !== p.color && !board[lr][lc]) {
+            captures.push({ r: lr, c: lc, capR: mr, capC: mc });
+          }
+        }
+      }
+      return { moves, captures };
+    }
+
+    function getAllLegalMoves(color) {
+      const mandatory = document.getElementById('dmMandatoryToggle')?.checked ?? true;
+      let hasCapture = false;
+      const byPiece = new Map();
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = dmBoard[r][c];
+          if (!p || p.color !== color) continue;
+          if (dmMustContinueFrom && (dmMustContinueFrom.r !== r || dmMustContinueFrom.c !== c)) continue;
+          const res = getMovesForPiece(r, c);
+          if (res.captures.length > 0) hasCapture = true;
+          byPiece.set(`${r},${c}`, res);
+        }
+      }
+      const out = new Map();
+      byPiece.forEach((res, key) => {
+        if (dmMustContinueFrom) {
+          out.set(key, { moves: [], captures: res.captures });
+        } else if (mandatory && hasCapture) {
+          if (res.captures.length > 0) out.set(key, { moves: [], captures: res.captures });
+        } else {
+          if (res.moves.length > 0 || res.captures.length > 0) out.set(key, res);
+        }
+      });
+      return out;
+    }
+
+    function renderDmBoard() {
+      const boardEl = document.getElementById('dmBoard');
+      const legal = getAllLegalMoves(dmTurn);
+      const selKey = dmSelected ? `${dmSelected.r},${dmSelected.c}` : null;
+      const selMoves = (selKey && legal.has(selKey)) ? legal.get(selKey) : { moves: [], captures: [] };
+      const moveSet = new Set(selMoves.moves.map(m => `${m.r},${m.c}`));
+      const capMap = new Map(selMoves.captures.map(m => [`${m.r},${m.c}`, m]));
+
+      let html = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isDark = (r + c) % 2 === 1;
+          const key = `${r},${c}`;
+          const isSel = dmSelected && dmSelected.r === r && dmSelected.c === c;
+          const isTarget = moveSet.has(key);
+          const isCapTarget = capMap.has(key);
+          let cls = `dm-sq ${isDark ? 'dark' : 'light'}`;
+          if (isSel) cls += ' selected';
+          if (isCapTarget) cls += ' target capture-target';
+          else if (isTarget) cls += ' target';
+          const p = dmBoard[r][c];
+          html += `<div class="${cls}" data-dmr="${r}" data-dmc="${c}">`;
+          if (p) {
+            html += `<div class="dm-piece ${p.color} ${isSel ? 'selected-piece' : ''}" data-dmr="${r}" data-dmc="${c}">${p.king ? '♛' : ''}</div>`;
+          }
+          html += `</div>`;
+        }
+      }
+      boardEl.innerHTML = html;
+
+      boardEl.querySelectorAll('.dm-sq').forEach(sq => {
+        sq.addEventListener('click', () => {
+          if (dmWinner) return;
+          const r = Number(sq.dataset.dmr), c = Number(sq.dataset.dmc);
+          const key = `${r},${c}`;
+          if (capMap.has(key)) {
+            executeDmMove(dmSelected.r, dmSelected.c, capMap.get(key), true);
+            return;
+          }
+          if (moveSet.has(key)) {
+            executeDmMove(dmSelected.r, dmSelected.c, { r, c }, false);
+            return;
+          }
+          const p = dmBoard[r][c];
+          if (p && p.color === dmTurn && legal.has(key)) {
+            dmSelected = { r, c };
+            renderDmBoard();
+          } else if (!dmMustContinueFrom) {
+            dmSelected = null;
+            renderDmBoard();
+          }
+        });
+      });
+    }
+
+    function executeDmMove(fr, fc, target, isCapture) {
+      dmHistory.push(cloneDmState());
+      const piece = dmBoard[fr][fc];
+      dmBoard[fr][fc] = null;
+      dmBoard[target.r][target.c] = piece;
+      if (isCapture) {
+        dmBoard[target.capR][target.capC] = null;
+        // Check if same piece can continue capturing
+        const more = getMovesForPiece(target.r, target.c).captures;
+        if (more.length > 0) {
+          dmMustContinueFrom = { r: target.r, c: target.c };
+          dmSelected = { r: target.r, c: target.c };
+          renderDmBoard();
+          updateDmHud();
+          return;
+        }
+      }
+      // Promote at end of turn
+      if (!piece.king) {
+        if (piece.color === 'red' && target.r === 0) piece.king = true;
+        if (piece.color === 'yellow' && target.r === 7) piece.king = true;
+      }
+      dmMustContinueFrom = null;
+      dmSelected = null;
+      dmTurn = dmTurn === 'red' ? 'yellow' : 'red';
+
+      // Check victory
+      const nextLegal = getAllLegalMoves(dmTurn);
+      if (nextLegal.size === 0) {
+        dmWinner = dmTurn === 'red' ? 'yellow' : 'red';
+      }
+      renderDmBoard();
+      updateDmHud();
+    }
+
+    function updateDmHud() {
+      let rCnt = 0, yCnt = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (dmBoard[r][c]) {
+            if (dmBoard[r][c].color === 'red') rCnt++;
+            else yCnt++;
+          }
+        }
+      }
+      document.getElementById('dmRedCount').textContent = rCnt;
+      document.getElementById('dmYellowCount').textContent = yCnt;
+      document.getElementById('dmRedCaptured').textContent = `${gTxt('captured')} ${12 - yCnt}`;
+      document.getElementById('dmYellowCaptured').textContent = `${gTxt('captured')} ${12 - rCnt}`;
+
+      const badge = document.getElementById('dmTurnBadge');
+      const status = document.getElementById('dmStatusMsg');
+      if (dmWinner) {
+        badge.textContent = dmWinner === 'red' ? gTxt('winRed') : gTxt('winYellow');
+        badge.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 border-tinta text-xs sm:text-sm font-extrabold ${dmWinner === 'red' ? 'bg-marajo text-creme' : 'bg-tucupi text-tinta'}`;
+        status.textContent = '';
+      } else {
+        badge.textContent = dmTurn === 'red' ? gTxt('turnRed') : gTxt('turnYellow');
+        badge.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 border-tinta text-xs sm:text-sm font-extrabold ${dmTurn === 'red' ? 'bg-marajo text-creme' : 'bg-tucupi text-tinta'}`;
+        status.textContent = dmMustContinueFrom ? gTxt('mustContinue') : '';
+      }
+    }
+
     // Inicialização
     document.addEventListener('DOMContentLoaded', () => {
       const langSel = document.getElementById('langSelect');
@@ -1668,6 +2449,75 @@
       renderDict();
       renderGallery();
       renderAmo();
+
+      // Jogos event listeners
+      document.getElementById('tabBtnCrossword').addEventListener('click', () => switchGameTab('crossword'));
+      document.getElementById('tabBtnCheckers').addEventListener('click', () => switchGameTab('checkers'));
+      document.getElementById('cwBtnDir').addEventListener('click', () => {
+        cwDir = cwDir === 'H' ? 'V' : 'H';
+        updateCwHighlights();
+      });
+      document.getElementById('cwBtnCheck').addEventListener('click', () => {
+        cwChecked = true;
+        renderCwGrid();
+        updateCwProgress();
+      });
+      document.getElementById('cwBtnRevealLetter').addEventListener('click', () => {
+        if (!cwSelected) return;
+        const cell = cwGridData[cwSelected.r][cwSelected.c];
+        if (!cell) return;
+        cwUser[cwSelected.r][cwSelected.c] = cell.char;
+        cwChecked = true;
+        renderCwGrid();
+        updateCwProgress();
+        renderCwClues();
+      });
+      document.getElementById('cwBtnRevealAll').addEventListener('click', () => {
+        for (let r = 0; r < CW_SIZE; r++) {
+          for (let c = 0; c < CW_SIZE; c++) {
+            if (cwGridData[r][c]) cwUser[r][c] = cwGridData[r][c].char;
+          }
+        }
+        cwChecked = true;
+        renderCwGrid();
+        updateCwProgress();
+        renderCwClues();
+      });
+      document.getElementById('cwBtnClear').addEventListener('click', () => {
+        cwUser = Array.from({ length: CW_SIZE }, () => Array(CW_SIZE).fill(''));
+        cwChecked = false;
+        renderCwGrid();
+        updateCwProgress();
+        renderCwClues();
+      });
+      document.getElementById('closeWmBtn').addEventListener('click', closeWordMeaning);
+      document.getElementById('wmOkBtn').addEventListener('click', closeWordMeaning);
+      document.getElementById('wordMeaningModal').addEventListener('click', e => {
+        if (e.target.id === 'wordMeaningModal') closeWordMeaning();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeWordMeaning();
+      });
+
+      document.getElementById('dmBtnReset').addEventListener('click', initCheckers);
+      document.getElementById('dmBtnUndo').addEventListener('click', () => {
+        if (!dmHistory.length) return;
+        const prev = dmHistory.pop();
+        dmBoard = prev.board;
+        dmTurn = prev.turn;
+        dmMustContinueFrom = prev.mustContinueFrom;
+        dmWinner = prev.winner;
+        dmSelected = dmMustContinueFrom ? { ...dmMustContinueFrom } : null;
+        renderDmBoard();
+        updateDmHud();
+      });
+      document.getElementById('dmMandatoryToggle').addEventListener('change', () => {
+        renderDmBoard();
+      });
+
+      initCrossword();
+      initCheckers();
+      applyGamesI18n();
     });
   </script>
 </body>
